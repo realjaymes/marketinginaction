@@ -1,6 +1,6 @@
 {
   "source": "Exported from the MIA Notion calendar on 2026-10-20, then researched and verified on official pages.",
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "count": 82,
   "items": [
     {
@@ -325,7 +325,7 @@
       "tickets": "https://admarp.com/digital-product-growth-summit-2026/",
       "organiser": "ADMARP",
       "description": "One-day free summit for marketing, product and growth teams with the first Digital Product Growth Awards.",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://admarp.com/digital-product-growth-summit-2026/",
       "verified": "2026-10-20",
       "mia_event": false,
@@ -347,7 +347,7 @@
       "tickets": "https://www.laif.com.ng/",
       "organiser": "Association of Advertising Agencies of Nigeria (AAAN), per press coverage",
       "description": "Nigeria's main advertising and creative awards festival, 21st edition, themed 'Glitch to Great'.",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://brandcom.ng/2026/07/31/laif-holds-nov-27-28-unfolds-new-board-plans-to-celebrate-21-years-of-creativity/",
       "verified": "2026-10-21",
       "mia_event": false,
@@ -1482,7 +1482,7 @@
       "name": "Lagos AI Summit 2026",
       "start_date": "2026-11-23",
       "end_date": "2026-11-23",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://lagosaisummit.com/?utm_source=chatgpt.com",
       "verified": "2026-11-10",
       "website": "https://lagosaisummit.com/?utm_source=chatgpt.com",
