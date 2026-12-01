@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:AI Expo Africa 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:ai-expo-africa-2027-2027-10-27@marketinginaction.xyz
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271029
+SUMMARY:AI Expo Africa 2027
+LOCATION:Sandton Convention Centre\, Johannesburg\, South Africa
+DESCRIPTION:An enterprise artificial intelligence and automation exhibition featuring startup showcases\, technology demonstrations\, investor matchmaking and commercial AI applications. aiexpoafrica.com+1 https://aiexpoafrica.com/?utm_source=chatgpt.com
+URL:https://aiexpoafrica.com/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR

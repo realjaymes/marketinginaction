@@ -135,6 +135,16 @@ DESCRIPTION:A summit connecting green economy entrepreneurs\, project developers
 URL:https://wearevuka.com/press-release/81167/?utm_source=chatgpt.com
 END:VEVENT
 BEGIN:VEVENT
+UID:africa-startup-congress-2027-2027-02-24@marketinginaction.xyz
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270227
+SUMMARY:Africa Startup Congress 2027
+LOCATION:Kigali Convention Center\, Kigali\, Rwanda
+DESCRIPTION:A pan-African entrepreneurship conference connecting startup founders\, investors\, policymakers and ecosystem builders through investment opportunities and business partnerships. Africa Startup Congress https://africastartupcongress.org/?utm_source=chatgpt.com
+URL:https://africastartupcongress.org/?utm_source=chatgpt.com
+END:VEVENT
+BEGIN:VEVENT
 UID:tech-revolution-africa-2027-02-25@marketinginaction.xyz
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270225
@@ -485,6 +495,16 @@ DESCRIPTION:Two-day digital marketing\, media and advertising conference and exh
 URL:https://digimarconafrica.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:ai-expo-africa-2027-2027-10-27@marketinginaction.xyz
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271029
+SUMMARY:AI Expo Africa 2027
+LOCATION:Sandton Convention Centre\, Johannesburg\, South Africa
+DESCRIPTION:An enterprise artificial intelligence and automation exhibition featuring startup showcases\, technology demonstrations\, investor matchmaking and commercial AI applications. aiexpoafrica.com+1 https://aiexpoafrica.com/?utm_source=chatgpt.com
+URL:https://aiexpoafrica.com/?utm_source=chatgpt.com
+END:VEVENT
+BEGIN:VEVENT
 UID:web-summit-2027-11-08@marketinginaction.xyz
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20271108
@@ -493,5 +513,15 @@ SUMMARY:Web Summit
 LOCATION:Lisbon\, Portugal
 DESCRIPTION:Large global tech conference with founders\, investors and marketers in Lisbon. https://websummit.com/
 URL:https://websummit.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:africa-tech-festival-2027-11-16@marketinginaction.xyz
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271119
+SUMMARY:Africa Tech Festival
+LOCATION:Cape Town International Convention Centre\, Cape Town\, South Africa
+DESCRIPTION:Telecoms\, AI\, cybersecurity\, startups and digital transformation show in Cape Town. https://africatechfestival.com/?utm_source=chatgpt.com
+URL:https://africatechfestival.com/?utm_source=chatgpt.com
 END:VEVENT
 END:VCALENDAR

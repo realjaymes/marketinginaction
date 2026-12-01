@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Africa Startup Congress 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:africa-startup-congress-2027-2027-02-24@marketinginaction.xyz
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270227
+SUMMARY:Africa Startup Congress 2027
+LOCATION:Kigali Convention Center\, Kigali\, Rwanda
+DESCRIPTION:A pan-African entrepreneurship conference connecting startup founders\, investors\, policymakers and ecosystem builders through investment opportunities and business partnerships. Africa Startup Congress https://africastartupcongress.org/?utm_source=chatgpt.com
+URL:https://africastartupcongress.org/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR
