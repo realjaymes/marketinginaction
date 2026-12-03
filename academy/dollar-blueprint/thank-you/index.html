@@ -211,18 +211,17 @@ h1,h2,h3{text-wrap:balance}
       <div class="confirm__check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
       <h1>Payment <span class="band">confirmed</span>.</h1>
       <p>Thank you for joining The Dollar Offer Blueprint. Your receipt is on its way to the email you used at checkout.</p>
-      <p class="lead">Your course opens in MIA Academy on 10 December 2026.</p>
+      <p class="lead">The course is open now in MIA Academy.</p>
     </section>
   </div></header>
   <main>
   <section class="blk"><div class="wrap">
     <div class="card start">
-      <span class="eyebrow">What happens next</span>
-      <h2>This is a pre-sale, so the course is not open yet</h2>
-      <ol class="steps">
-        <li><b>MIA Academy emails you on 10 December 2026</b><span>The course opens in MIA Academy that day. Sign in with the email you paid with, and the app emails you a 6-digit code. The email also has the link to join the private Telegram community.</span></li>
-        <li><b>You start by setting up your AI kit</b><span>Module 1 installs the seven skills, and the first one interviews you about the work you gather below.</span></li>
-      </ol>
+      <span class="eyebrow">Start Here</span>
+      <h2>Open your Dollar Offer Blueprint</h2>
+      <p>Start with module 1. It sets up the kit before you use it, and the app saves your progress as you go.</p>
+      <a href="https://academy.marketinginaction.xyz/#/login" id="mia-app-btn" class="btn btn-primary">Open MIA Academy &rarr;</a>
+      <p class="app-note" id="mia-app-note" style="margin:14px 0 0;font-size:.92rem">Sign in with the email you paid with. The app emails you a 6-digit code.</p>
     </div>
   </div></section>
   <section class="blk"><div class="wrap">
@@ -235,23 +234,23 @@ h1,h2,h3{text-wrap:balance}
   </div></section>
   <section class="blk"><div class="wrap">
     <div class="pair"><div class="card quickwin">
-      <span class="eyebrow">Before 10 December</span>
-      <h2>Three things you can do now</h2>
+      <span class="eyebrow">Before module 2</span>
+      <h2>Three things to get ready</h2>
       <ol class="steps">
-        <li><b>Get Claude ready</b><span>The AI kit runs on a paid Claude plan, from about $20 a month. If your bank card is declined on Claude's website, use a virtual dollar card or subscribe inside the Claude app on your phone.</span></li>
+        <li><b>Get Claude ready</b><span>The kit runs on a paid Claude plan, from about $20 a month. If Claude's website declines your bank card, use a virtual dollar card or subscribe inside the Claude app on your phone.</span></li>
         <li><b>Gather your best work</b><span>Two or three pieces you are proud of, with a result attached where you have one. The kit writes your pitches from them.</span></li>
         <li><b>Write down your buyers</b><span>The skill you will sell, and three kinds of foreign businesses you think would pay for it. Module 2 starts from this list.</span></li>
       </ol>
     </div><div class="card inside">
       <span class="eyebrow">What you get</span>
-      <p>Five video modules with assignments, the AI kit (seven Claude skills with setup guides), the Source Map (updated every quarter for 12 months), the tracker, contract checklist and invoice templates, live group sessions with me every two weeks for 3 months, and the private community.</p>
+      <p>Five video modules with assignments, the AI kit (seven Claude skills with setup guides), the Source Map (updated every quarter for 12 months), the tracker, contract checklist and invoice templates, and live group sessions with me every two weeks for 3 months.</p>
     </div></div>
   </div></section>
   <section class="blk"><div class="wrap">
     <div class="card guarantee">
       <span class="eyebrow">The Pitch Review Guarantee</span>
       <h2>Your guarantee starts with your first pitch</h2>
-      <p>Bring your pitches to the live sessions or post them in the community review thread, and I keep reviewing them until your tracker shows 20 sent pitches.</p>
+      <p>Bring your pitches to the live sessions, and I keep reviewing them until your tracker shows 20 sent pitches.</p>
     </div>
     <div class="longgame"><div><div class="t">Know someone who should see this?</div><div class="d">Join our partner program and earn 40% of every sale you refer, &#8358;8,000 on each &#8358;20,000 sale.</div></div><a href="/affiliate/">Learn more</a></div>
   </div></section>
@@ -260,6 +259,22 @@ h1,h2,h3{text-wrap:balance}
       <p>A problem with your payment or your email? Write to <a href="mailto:james@marketinginaction.xyz?subject=Dollar%20Offer%20Blueprint%20%E2%80%94%20Payment%20or%20Email&body=Hi%20James%2C%0A%0AEmail%20I%20used%20on%20Selar%3A%20%0AWhat%20went%20wrong%3A%20%0A%0AThanks%21">james@marketinginaction.xyz</a> and include the email address you used on Selar.</p>
       <p>&copy; <span id="yr">2026</span> Marketing In Action. All rights reserved.</p>
     </div></footer>
+
+  <script>
+  (function(){
+    var APP='https://academy.marketinginaction.xyz/';
+    var btn=document.getElementById('mia-app-btn'),note=document.getElementById('mia-app-note');
+    if(!btn)return;
+    var o=null,t=null;
+    try{o=sessionStorage.getItem('mia_order');t=sessionStorage.getItem('mia_t');}catch(e){}
+    if(o&&t){
+      btn.href=APP+'#/welcome/'+encodeURIComponent(o)+'/'+encodeURIComponent(t);
+      if(note)note.textContent='This button signs you in automatically, with no code needed.';
+    }else{
+      btn.href=APP+'#/login';
+    }
+  })();
+  </script>
 
   <!-- No client-side Purchase event: Selar's Conversions API sends Purchase server-side, and the Selar export is the source of truth. -->
 </body>
