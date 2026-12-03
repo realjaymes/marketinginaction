@@ -231,7 +231,7 @@ h1,h2,h3{text-wrap:balance}
     try{o=sessionStorage.getItem('mia_order');t=sessionStorage.getItem('mia_t');}catch(e){}
     if(o&&t){
       btn.href=APP+'#/welcome/'+encodeURIComponent(o)+'/'+encodeURIComponent(t);
-      if(note)note.textContent='You are signed in automatically. Your access is being set up.';
+      if(note)note.textContent='This button signs you in automatically, with no code needed.';
     }else{
       btn.href=APP+'#/login';
     }
