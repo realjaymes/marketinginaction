@@ -27,6 +27,11 @@
     <meta name="twitter:image:alt" content="DIME by MIA Academy: Digital Income Made Easy">
     <link rel="icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <!-- Keep order id and token out of analytics: stash them for this tab, then clear the hash before the tag manager runs -->
+    <script>
+    (function(){try{var m=location.hash.match(/^#(.*)$/);if(!m)return;var p=new URLSearchParams(m[1]);var o=p.get('order'),t=p.get('t');if(o&&t){sessionStorage.setItem('mia_order',o);sessionStorage.setItem('mia_t',t);history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();
+    </script>
+
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KRT2BT27');</script>
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
@@ -180,7 +185,7 @@ h1,h2,h3{text-wrap:balance}
     <section class="confirm">
       <div class="confirm__check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
       <h1>Payment <span class="band">confirmed</span>.</h1>
-      <p>Your access is unlocked below, start whenever you're ready. Your receipt is on its way to the email you used at checkout.</p>
+      <p>Your Masterclass is in MIA Academy, start whenever you're ready. Your receipt is on its way to the email you used at checkout.</p>
       <p class="lead">You made a smart decision.</p>
     </section>
   </div></header>
@@ -189,12 +194,13 @@ h1,h2,h3{text-wrap:balance}
     <div class="card start">
       <span class="eyebrow">Start Here</span>
       <h2>Watch the masterclass, then follow the playbook</h2>
-      <p>Start with the masterclass, it walks you through the whole thing on screen, then open the Affiliate Playbook and follow it top to bottom. Your 30-day first-sale guarantee starts today.</p>
-      <a href="https://docs.google.com/document/d/1KhTL08P7zgqjnDF6BkQNbD2EQhw08akvtnnNNuwO4b0/copy" target="_blank" rel="noopener" class="btn btn-primary">Open your Masterclass &amp; Playbook &rarr;</a>
+      <p>Start with the masterclass. It walks you through the whole thing on screen. Then follow the Affiliate Playbook from the top. Your 30-day first-sale guarantee starts today.</p>
+      <a href="https://academy.marketinginaction.xyz/#/login" id="mia-app-btn" class="btn btn-primary">Open MIA Academy &rarr;</a>
+      <p class="app-note" id="mia-app-note" style="margin:14px 0 0;font-size:.92rem">Sign in with the email you paid with. The app emails you a 6-digit code.</p>
     </div>
   </div></section>
   <section class="blk"><div class="wrap">
-    <div class="pair"><div class="card inside"><span class="eyebrow">What's inside</span><p>You have the DIME Masterclass, the Affiliate Playbook, the done-for-you promo kit (posts, images, videos), the AI content prompts, your 7-day first-sale plan, and the Partner Challenge. Everything is behind the button above and in your email.</p></div><div class="card quickwin"><h2>Your first 24 hours</h2><p>Watch the masterclass, then grab your affiliate link and post your first promo today. The link plus one honest post is all it takes to start.</p></div></div>
+    <div class="pair"><div class="card inside"><span class="eyebrow">What's inside</span><p>You have the DIME Masterclass, the Affiliate Playbook, the done-for-you promo kit (posts, images, videos), the AI content prompts, your 7-day first-sale plan, and the Partner Challenge. They are all in MIA Academy, with your progress saved as you go.</p></div><div class="card quickwin"><h2>Your first 24 hours</h2><p>Watch the masterclass, then grab your affiliate link and post your first promo today. The link plus one honest post is all it takes to start.</p></div></div>
   </div></section>
   <section class="blk"><div class="wrap">
     <div class="card community"><span class="eyebrow">Your community</span><h2>You're not doing this alone</h2><p>Join the DIME community for help the moment you're stuck, and to share your first win.</p><a href="https://t.me/+9OFyf88EDR9mMjdk" target="_blank" rel="noopener" class="btn btn-green">Join the community &rarr;</a></div>
@@ -215,6 +221,22 @@ h1,h2,h3{text-wrap:balance}
       <p>Questions about your access? Email <a href="mailto:support@marketinginaction.xyz?subject=DIME%20Masterclass%20%E2%80%94%20Access%20Question&body=Hi%20James%2C%0A%0AI%20have%20a%20question%20about%20my%20DIME%20Masterclass%20access.%0A%0AOrder%20email%3A%20%0AQuestion%3A%20%0A%0AThanks%21">support@marketinginaction.xyz</a></p>
       <p>&copy; <span id="yr">2026</span> Marketing In Action. All rights reserved.</p>
     </div></footer>
+
+  <script>
+  (function(){
+    var APP='https://academy.marketinginaction.xyz/';
+    var btn=document.getElementById('mia-app-btn'),note=document.getElementById('mia-app-note');
+    if(!btn)return;
+    var o=null,t=null;
+    try{o=sessionStorage.getItem('mia_order');t=sessionStorage.getItem('mia_t');}catch(e){}
+    if(o&&t){
+      btn.href=APP+'#/welcome/'+encodeURIComponent(o)+'/'+encodeURIComponent(t);
+      if(note)note.textContent='You are signed in automatically. Your access is being set up.';
+    }else{
+      btn.href=APP+'#/login';
+    }
+  })();
+  </script>
 
   <!-- Purchase event removed 2026-06-19: the client-side fire counted ANY page load (QA, refresh, direct/bookmarked visits, bots) as a purchase, with no Selar transaction check. Meta Purchase now comes from Selar's CAPI (server-side, accurate); Selar export is source of truth. -->
 </body>
