@@ -890,14 +890,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         </ul>
                         <a href="https://selar.com/dollarblueprint?add_to_cart=1&email=&fullname=&mobile=" class="btn">Get the Blueprint for &#8358;20,000</a>
                     </div>
-                    <p class="win__note">Secure checkout on Selar/Bachs/Paystack. Access opens on 10 December 2026.</p>
+                    <p class="win__note">Secure checkout on Bachs. Access opens on 10 December 2026.</p>
                 </div>
                 <div class="seal">Pitch Review Guarantee</div>
             </div>
         </div>
     </header>
 
-    <div class="truststrip"><div class="wrap"><span>Secure checkout on Selar/Bachs/Paystack</span><span>One payment</span><span>The Pitch Review Guarantee</span></div></div>
+    <div class="truststrip"><div class="wrap"><span>Secure checkout on Bachs</span><span>One payment</span><span>The Pitch Review Guarantee</span></div></div>
 
     <!-- PROOF -->
     <section id="proof">
@@ -1157,7 +1157,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
                     <div class="tier__tot">One payment. Launch price.</div>
                     <p class="win__note" style="margin:6px 0 0">You also need a paid Claude plan to run the kit, from about $20 a month.</p>
                     <a href="https://selar.com/dollarblueprint?add_to_cart=1&email=&fullname=&mobile=" class="btn btn-ink btn-lg">Get the Blueprint for &#8358;20,000</a>
-                    <p class="pricecard__under">Secure checkout on Selar/Bachs/Paystack. Access opens on 10 December 2026.</p>
+                    <p class="pricecard__under">Secure checkout on Bachs. Access opens on 10 December 2026.</p>
                 </div>
             </div>
         </div>
@@ -1287,7 +1287,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <input type="tel" id="prefillPhone" name="phone" autocomplete="tel" placeholder="e.g. 08012345678">
                     </div>
                     <button type="submit" class="prefill-modal__btn">Proceed to Payment &rarr;</button>
-                    <p class="prefill-modal__trust">Secure checkout on Selar/Bachs/Paystack</p>
+                    <p class="prefill-modal__trust">Secure checkout on Bachs</p>
                 </form>
             </div>
         </div>
@@ -1311,6 +1311,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         .prefill-modal__btn:hover{opacity:0.9;}
         .prefill-modal__trust{font-size:0.75rem;color:#999;text-align:center;margin:10px 0 0;}
     </style>
+    <script src="/assets/bachs-pay.js?v=20261204"></script>
     <script>
     (function(){
         var prefillUrl='';
@@ -1337,9 +1338,10 @@ html.lb-open,html.lb-open body{overflow:hidden}
             var name=document.getElementById('prefillName').value.trim();
             var email=document.getElementById('prefillEmail').value.trim();
             var phone=document.getElementById('prefillPhone').value.trim();if(email){try{localStorage.setItem('mia_lead',JSON.stringify({name:name,email:email,phone:phone,ts:Date.now()}));}catch(_e){}}
+            if(window.miaBachsGate&&window.miaBachsGate(prefillUrl,phone)){return;}
             var url=prefillUrl+'&email='+encodeURIComponent(email)+'&fullname='+encodeURIComponent(name);
             if(phone){phone=phone.replace(/\D/g,'');if(phone.startsWith('234'))phone=phone.substring(3);if(phone.startsWith('0'))phone=phone.substring(1);phone='234'+phone;url+='&mobile=0'+phone.substring(3);}
-            var PRODUCTS={'dollarblueprint':'The Dollar Offer Blueprint: Find and Win Dollar Clients','marketingprogram':'Product & Growth Marketing with AI for Modern Marketers','marketingprogramcore':'Product & Growth Marketing with AI for Modern Marketers Core','productmarketingcourse':'The Complete Product Marketing Training Course for Product Marketers & PMMs','techsalescourse':'The Complete Tech Sales Training Course for Sales Reps, Account Executives & Account Managers','marketingresources':'Product Marketing Templates & Resources','aipromptplaybook':'AI Prompt Frameworks & Templates for Marketers','growthmarketinghandbook':'The Complete Growth Marketing Handbook for Growth Marketers','digitalmarketingguide':'The Complete Digital Marketing Guide for Brand & Product Success','onlinemarketingbundle':'Online Marketing Mentorship for Business Owners','metaadssolutions':'Meta Ads Simplified for Business Owners','tiktokadssolutions':'TikTok Ads Simplified for Business Owners','socialoptimizationsolutions':'Business Page Optimization Simplified for Business Owners','socialautomationsolutions':'Social Automation Simplified for Business Owners','metaaccountsolutions':'Meta Account Recovery Handbook for FB & IG','onlinemarketingconsulting':'Online Marketing Consulting for Business Owners'};var slug=(prefillUrl.match(/selar\.com\/([^?]+)/)||[])[1]||'';var productName=PRODUCTS[slug]||'The Dollar Offer Blueprint';var PRICES={'dollarblueprint':20000,'marketingprogram':75000,'marketingprogramcore':45000,'productmarketingcourse':15000,'techsalescourse':15000,'marketingresources':20000,'aipromptplaybook':20000,'growthmarketinghandbook':10000,'digitalmarketingguide':5000,'onlinemarketingbundle':45000,'metaadssolutions':15000,'tiktokadssolutions':15000,'socialoptimizationsolutions':15000,'socialautomationsolutions':15000,'metaaccountsolutions':15000,'onlinemarketingconsulting':500000};var productValue=PRICES[slug]||20000;var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function')fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});if(typeof ttq!=='undefined')ttq.track('SubmitForm',{content_id:slug,content_name:productName,value:productValue,currency:'NGN'});window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}setTimeout(function(){window.location.href=url;},500);
+            var PRODUCTS={'dollarblueprint':'The Dollar Offer Blueprint: Find and Win Dollar Clients','marketingprogram':'Product & Growth Marketing with AI for Modern Marketers','marketingprogramcore':'Product & Growth Marketing with AI for Modern Marketers Core','productmarketingcourse':'The Complete Product Marketing Training Course for Product Marketers & PMMs','techsalescourse':'The Complete Tech Sales Training Course for Sales Reps, Account Executives & Account Managers','marketingresources':'Product Marketing Templates & Resources','aipromptplaybook':'AI Prompt Frameworks & Templates for Marketers','growthmarketinghandbook':'The Complete Growth Marketing Handbook for Growth Marketers','digitalmarketingguide':'The Complete Digital Marketing Guide for Brand & Product Success','onlinemarketingbundle':'Online Marketing Mentorship for Business Owners','metaadssolutions':'Meta Ads Simplified for Business Owners','tiktokadssolutions':'TikTok Ads Simplified for Business Owners','socialoptimizationsolutions':'Business Page Optimization Simplified for Business Owners','socialautomationsolutions':'Social Automation Simplified for Business Owners','metaaccountsolutions':'Meta Account Recovery Handbook for FB & IG','onlinemarketingconsulting':'Online Marketing Consulting for Business Owners'};var slug=(prefillUrl.match(/selar\.com\/([^?]+)/)||[])[1]||'';var productName=PRODUCTS[slug]||'The Dollar Offer Blueprint';var PRICES={'dollarblueprint':20000,'marketingprogram':75000,'marketingprogramcore':45000,'productmarketingcourse':15000,'techsalescourse':15000,'marketingresources':20000,'aipromptplaybook':20000,'growthmarketinghandbook':10000,'digitalmarketingguide':5000,'onlinemarketingbundle':45000,'metaadssolutions':15000,'tiktokadssolutions':15000,'socialoptimizationsolutions':15000,'socialautomationsolutions':15000,'metaaccountsolutions':15000,'onlinemarketingconsulting':500000};var productValue=PRICES[slug]||20000;var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function')fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});if(typeof ttq!=='undefined')ttq.track('SubmitForm',{content_id:slug,content_name:productName,value:productValue,currency:'NGN'});window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}if(window.miaBachsPay&&window.miaBachsPay(prefillUrl,name,email,url)){return;}setTimeout(function(){window.location.href=url;},500);
         };
         document.getElementById('prefillModal').addEventListener('click',function(e){
             if(e.target===this)closePrefill();

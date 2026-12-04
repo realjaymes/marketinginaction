@@ -634,13 +634,13 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <ul><li>The Full Masterclass Recording</li><li>The Affiliate Playbook</li><li>The Done-For-You Promo Kit</li><li>The AI Content Prompts</li><li>Free Traffic With Faceless AI Content</li><li>Your 7-Day First-Sale Plan</li><li>A Product to Promote Today</li><li>The Partner Challenge</li><li>The DIME Community</li></ul>
                         <a href="https://selar.com/dimemasterclass?add_to_cart=1&amp;email=&amp;fullname=&amp;mobile=" class="btn btn-accent js-buy" target="_blank" rel="noopener">Get the Masterclass &mdash; &#8358;10,000</a>
                     </div>
-                    <p class="win__note">Secure checkout on Selar/Bachs/Paystack. If you do not make your first sale within 30 days, you are refunded in full.</p>
+                    <p class="win__note">Secure checkout on Bachs. If you do not make your first sale within 30 days, you are refunded in full.</p>
                 </div>
                 <div class="seal">30-Day First-Sale Guarantee</div>
             </div>
         </div>
     </header>
-    <div class="truststrip"><div class="wrap"><span>From MIA Academy &middot; 30-Day First-Sale Guarantee &middot; Lifetime access + private community</span><span>&#x1F512; Secure checkout on Selar/Bachs/Paystack</span><span>&#x1F30D; Sell to buyers anywhere</span></div></div>
+    <div class="truststrip"><div class="wrap"><span>From MIA Academy &middot; 30-Day First-Sale Guarantee &middot; Lifetime access + private community</span><span>&#x1F512; Secure checkout on Bachs</span><span>&#x1F30D; Sell to buyers anywhere</span></div></div>
     <section>
         <div class="wrap center">
             <span class="tag">Proof</span>
@@ -681,7 +681,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <div class="wrap center">
             <div class="video"><iframe src="https://iframe.mediadelivery.net/embed/685418/21ccd46f-a08f-468f-83d0-87e0f42c7bc5?autoplay=false&preload=true&responsive=true" title="DIME &mdash; how the machine works (8-minute walkthrough)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
             <div style="margin-top:28px"><a href="https://selar.com/dimemasterclass?add_to_cart=1&amp;email=&amp;fullname=&amp;mobile=" class="btn btn-accent js-buy" target="_blank" rel="noopener">Get the Masterclass &mdash; &#8358;10,000</a></div>
-            <p style="font-size:.8rem;color:var(--muted);margin:12px 0 0">&#x1F512; Secure checkout on Selar/Bachs/Paystack &middot; 30-Day First-Sale Guarantee</p>
+            <p style="font-size:.8rem;color:var(--muted);margin:12px 0 0">&#x1F512; Secure checkout on Bachs &middot; 30-Day First-Sale Guarantee</p>
         </div>
     </section>
     <section>
@@ -888,7 +888,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
                 <h2>Make Your First Sale <span class="band">This Week</span></h2>
                 <p>&#8358;10,000 today. The masterclass, the playbook, the kit, the prompts, and a 30-day first-sale guarantee.</p>
                 <div id="finalCtas"><a href="https://selar.com/dimemasterclass?add_to_cart=1&amp;email=&amp;fullname=&amp;mobile=" class="btn btn-accent btn-lg js-buy" target="_blank" rel="noopener">Get the Masterclass &mdash; &#8358;10,000</a></div>
-                <p class="final__trust">&#x1F512; Secure checkout on Selar/Bachs/Paystack &middot; &#x1F6E1; 30-day first-sale guarantee, the risk is on me</p>
+                <p class="final__trust">&#x1F512; Secure checkout on Bachs &middot; &#x1F6E1; 30-day first-sale guarantee, the risk is on me</p>
             </div>
         </div>
     </section>
@@ -987,7 +987,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <input type="tel" id="prefillPhone" name="phone" autocomplete="tel" placeholder="e.g. 08012345678">
                     </div>
                     <button type="submit" class="prefill-modal__btn">Proceed to Payment &rarr;</button>
-                    <p class="prefill-modal__trust">Secure checkout on Selar/Bachs/Paystack</p>
+                    <p class="prefill-modal__trust">Secure checkout on Bachs</p>
                 </form>
             </div>
         </div>
@@ -1011,6 +1011,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         .prefill-modal__btn:hover{opacity:0.9;}
         .prefill-modal__trust{font-size:0.75rem;color:#999;text-align:center;margin:10px 0 0;}
     </style>
+    <script src="/assets/bachs-pay.js?v=20261204"></script>
     <script>
     (function(){
         var prefillUrl='';
@@ -1037,10 +1038,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
             var name=document.getElementById('prefillName').value.trim();
             var email=document.getElementById('prefillEmail').value.trim();
             var phone=document.getElementById('prefillPhone').value.trim();if(email){try{localStorage.setItem('mia_lead',JSON.stringify({name:name,email:email,phone:phone,ts:Date.now()}));}catch(_e){}}
+            if(window.miaBachsGate&&window.miaBachsGate(prefillUrl,phone)){return;}
             var url=prefillUrl+'&email='+encodeURIComponent(email)+'&fullname='+encodeURIComponent(name);
             if(phone){phone=phone.replace(/\D/g,'');if(phone.startsWith('234'))phone=phone.substring(3);if(phone.startsWith('0'))phone=phone.substring(1);phone='234'+phone;url+='&mobile=0'+phone.substring(3);}
             var productName='DIME Masterclass';var productValue=10000;
-            var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function'){fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});fbq('track','InitiateCheckout',{content_name:productName,value:productValue,currency:'NGN'});}if(typeof ttq!=='undefined'){ttq.track('SubmitForm',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});ttq.track('InitiateCheckout',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});}window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});window.dataLayer.push({event:'begin_checkout',value:productValue,currency:'NGN'});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}setTimeout(function(){window.location.href=url;},500);
+            var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function'){fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});fbq('track','InitiateCheckout',{content_name:productName,value:productValue,currency:'NGN'});}if(typeof ttq!=='undefined'){ttq.track('SubmitForm',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});ttq.track('InitiateCheckout',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});}window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});window.dataLayer.push({event:'begin_checkout',value:productValue,currency:'NGN'});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}if(window.miaBachsPay&&window.miaBachsPay(prefillUrl,name,email,url)){return;}setTimeout(function(){window.location.href=url;},500);
         };
         document.getElementById('prefillModal').addEventListener('click',function(e){
             if(e.target===this)closePrefill();

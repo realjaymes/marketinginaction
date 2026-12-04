@@ -637,13 +637,13 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <ul><li>9-module system</li><li>The workbook</li><li>AI prompts</li><li>Templates, tools &amp; resources</li><li>Lifetime updates</li><li>Private community</li><li>30-Day First-Sale Guarantee</li><li>Lifetime access</li></ul>
                         <a href="https://selar.com/digitalincomemadeeasy?add_to_cart=1&amp;email=&amp;fullname=&amp;mobile=" class="btn btn-accent js-buy" target="_blank" rel="noopener">Get Instant Access &mdash; &#8358;45,000</a>
                     </div>
-                    <p class="win__note">Secure checkout on Selar/Bachs/Paystack. If you do not make your first sale within 30 days, you are refunded in full.</p>
+                    <p class="win__note">Secure checkout on Bachs. If you do not make your first sale within 30 days, you are refunded in full.</p>
                 </div>
                 <div class="seal">30-Day First-Sale Guarantee</div>
             </div>
         </div>
     </header>
-    <div class="truststrip"><div class="wrap"><span>From MIA Academy &middot; 30-Day First-Sale Guarantee &middot; Lifetime access + private community</span><span>&#x1F512; Secure checkout on Selar/Bachs/Paystack</span><span>&#x1F30D; Sell worldwide, earn in dollars</span></div></div>
+    <div class="truststrip"><div class="wrap"><span>From MIA Academy &middot; 30-Day First-Sale Guarantee &middot; Lifetime access + private community</span><span>&#x1F512; Secure checkout on Bachs</span><span>&#x1F30D; Sell worldwide, earn in dollars</span></div></div>
     <section>
         <div class="wrap center">
             <span class="tag">Proof</span>
@@ -909,7 +909,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
                 <h2>Make Your First Sale <span class="band">This Week</span></h2>
                 <p>Just &#8358;45,000 today, going up to &#8358;55,000. 30-Day First-Sale Guarantee. Lifetime access + private community.</p>
                 <div id="finalCtas"><a href="https://selar.com/digitalincomemadeeasy?add_to_cart=1&amp;email=&amp;fullname=&amp;mobile=" class="btn btn-accent btn-lg js-buy" target="_blank" rel="noopener">Join DIME Now &mdash; &#8358;45,000</a></div>
-                <p class="final__trust">&#x1F512; Secure checkout on Selar/Bachs/Paystack &middot; &#x1F6E1; 30-day first-sale guarantee, the risk is on me</p>
+                <p class="final__trust">&#x1F512; Secure checkout on Bachs &middot; &#x1F6E1; 30-day first-sale guarantee, the risk is on me</p>
             </div>
         </div>
     </section>
@@ -1006,7 +1006,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <input type="tel" id="prefillPhone" name="phone" autocomplete="tel" placeholder="e.g. 08012345678">
                     </div>
                     <button type="submit" class="prefill-modal__btn">Proceed to Payment &rarr;</button>
-                    <p class="prefill-modal__trust">Secure checkout on Selar/Bachs/Paystack</p>
+                    <p class="prefill-modal__trust">Secure checkout on Bachs</p>
                 </form>
             </div>
         </div>
@@ -1030,6 +1030,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         .prefill-modal__btn:hover{opacity:0.9;}
         .prefill-modal__trust{font-size:0.75rem;color:#999;text-align:center;margin:10px 0 0;}
     </style>
+    <script src="/assets/bachs-pay.js?v=20261204"></script>
     <script>
     (function(){
         var prefillUrl='';
@@ -1056,10 +1057,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
             var name=document.getElementById('prefillName').value.trim();
             var email=document.getElementById('prefillEmail').value.trim();
             var phone=document.getElementById('prefillPhone').value.trim();if(email){try{localStorage.setItem('mia_lead',JSON.stringify({name:name,email:email,phone:phone,ts:Date.now()}));}catch(_e){}}
+            if(window.miaBachsGate&&window.miaBachsGate(prefillUrl,phone)){return;}
             var url=prefillUrl+'&email='+encodeURIComponent(email)+'&fullname='+encodeURIComponent(name);
             if(phone){phone=phone.replace(/\D/g,'');if(phone.startsWith('234'))phone=phone.substring(3);if(phone.startsWith('0'))phone=phone.substring(1);phone='234'+phone;url+='&mobile=0'+phone.substring(3);}
             var productName='DIME – Digital Income Made Easy';var productValue=45000;
-            var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function'){fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});}if(typeof ttq!=='undefined'){ttq.track('SubmitForm',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});}window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}setTimeout(function(){window.location.href=url;},500);
+            var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function'){fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});}if(typeof ttq!=='undefined'){ttq.track('SubmitForm',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});}window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}if(window.miaBachsPay&&window.miaBachsPay(prefillUrl,name,email,url)){return;}setTimeout(function(){window.location.href=url;},500);
         };
         document.getElementById('prefillModal').addEventListener('click',function(e){
             if(e.target===this)closePrefill();

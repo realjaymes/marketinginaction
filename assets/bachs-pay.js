@@ -1,0 +1,125 @@
+/* MIA Academy: Bachs checkout for the programs that live in the learning app.
+ *
+ * The program sales pages keep their Selar buy links and their prefill modal. This script sits behind the modal.
+ * After the buyer's details are captured (and every analytics event has fired), the page calls miaBachsPay().
+ * It asks the learning app for a Bachs checkout (POST /checkout) and sends the buyer to the Bachs payment page.
+ * If the app cannot make one within 8 seconds, the buyer goes to the program's Selar link instead, so no sale is lost.
+ *
+ * A link stays on Selar when it carries a coupon or an affiliate code, because the app sells at list price only.
+ * Selar slug -> app catalog id is the table below. The app (mia-academy-app, src/bachs-catalog.js) holds the prices.
+ */
+(function () {
+  'use strict';
+  var API = 'https://academy.marketinginaction.xyz/checkout';
+  var TIMEOUT_MS = 8000;
+  var ON_BACHS = {
+    onlinemarketingbundle: 'mentorship',
+    marketingprogram: 'bootcamp-pro',
+    digitalincomemadeeasy: 'dime',
+    dimemasterclass: 'dime-masterclass',
+    dollarblueprint: 'blueprint'
+  };
+  var SELAR_ONLY_PARAM = /(^|&)(coupon|ref|aff|affiliate|discount|promo)=/i;
+
+  /* The catalog id for a Selar buy link, or '' when the link stays on Selar. */
+  function route(href) {
+    var m = /selar\.(?:com|co)\/([^/?#]+)/i.exec(href || '');
+    var program = m && ON_BACHS[m[1].toLowerCase()];
+    if (!program) return '';
+    var query = (String(href).split('#')[0].split('?')[1]) || '';
+    return SELAR_ONLY_PARAM.test(query) ? '' : program;
+  }
+
+  /* +234... for a Nigerian number, or the number as typed when it starts with + or 00. */
+  function e164(raw) {
+    var s = String(raw || '').trim(), d = s.replace(/\D/g, '');
+    if (!d) return '';
+    if (s.charAt(0) === '+') return '+' + d;
+    if (d.indexOf('00') === 0) return '+' + d.slice(2);
+    if (d.indexOf('234') === 0 && d.length >= 13) return '+' + d;
+    if (d.charAt(0) === '0') return '+234' + d.slice(1);
+    return '+234' + d;
+  }
+  function phoneOk(raw) { var n = e164(raw).replace(/\D/g, ''); return n.length >= 8 && n.length <= 15; }
+
+  function byId(id) { return document.getElementById(id); }
+  var labelHtml = null;
+  /* The modal's phone field is required on the Bachs route (the payment page needs a number) and optional on Selar. */
+  function setMode(bachs) {
+    var input = byId('prefillPhone'), label = input && input.parentNode && input.parentNode.querySelector('label');
+    if (input) { if (bachs) input.setAttribute('required', ''); else input.removeAttribute('required'); }
+    if (label) {
+      if (labelHtml === null) labelHtml = label.innerHTML;
+      label.innerHTML = bachs ? 'Phone Number (WhatsApp) *' : labelHtml;
+    }
+    var trust = document.querySelector('.prefill-modal__trust');
+    if (trust) trust.textContent = bachs ? 'Secure checkout on Bachs' : 'Secure checkout on Selar';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="selar.com"][href*="add_to_cart"]');
+    if (a) setMode(!!route(a.href));
+  }, true);
+
+  function openModal() {
+    var m = byId('prefillModal');
+    if (m && !m.classList.contains('open')) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  }
+  function note(msg) {
+    var input = byId('prefillPhone'), n = byId('prefillPhoneNote');
+    if (!input) return;
+    if (!n) {
+      n = document.createElement('p'); n.id = 'prefillPhoneNote'; n.setAttribute('role', 'alert');
+      n.style.cssText = 'margin:6px 0 0;font-size:.8rem;font-weight:700;color:#B3261E;';
+      input.parentNode.appendChild(n);
+    }
+    n.textContent = msg; n.style.display = msg ? '' : 'none';
+  }
+
+  /* Called at the top of the page's submit. Returns true when the buyer must add a phone number first. */
+  window.miaBachsGate = function (selarHref, phoneRaw) {
+    if (!route(selarHref)) return false;
+    var input = byId('prefillPhone'), typed = input ? input.value : phoneRaw;
+    if (phoneOk(typed)) { note(''); return false; }
+    setMode(true); openModal();
+    note('Add your WhatsApp number so we can send your access.');
+    try { input.focus(); } catch (err) {}
+    return true;
+  };
+
+  function busy(on) {
+    var b = document.querySelector('#prefillForm .prefill-modal__btn');
+    if (!b) return;
+    if (on) { b.setAttribute('data-label', b.innerHTML); b.innerHTML = 'Opening checkout...'; b.disabled = true; }
+    else { if (b.hasAttribute('data-label')) b.innerHTML = b.getAttribute('data-label'); b.disabled = false; }
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) busy(false); });
+
+  /* Sends the buyer to Bachs, or to the Selar link on any failure. Returns true when the program is on Bachs. */
+  window.miaBachsPay = function (selarHref, name, email, selarFallbackUrl) {
+    var program = route(selarHref);
+    if (!program) return false;
+    var input = byId('prefillPhone'), phone = e164(input ? input.value : '');
+    var left = false;
+    function go(u) { if (left) return; left = true; window.location.href = u; }
+    function fallback() { go(selarFallbackUrl); }
+    openModal(); busy(true);
+    var timer = setTimeout(fallback, TIMEOUT_MS);
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    try {
+      fetch(API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ program: program, name: name, email: email, phone: phone })
+      }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok || !j || typeof j.checkout_url !== 'string') throw j; return j; });
+      }).then(function (j) {
+        var host = ''; try { host = new URL(j.checkout_url).hostname; } catch (err) {}
+        if (!/(^|\.)bachs\.io$/.test(host)) throw j;
+        clearTimeout(timer);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'bachs_checkout_open', item_id: program, value: Number(j.amount), currency: j.currency, transaction_id: j.order_id });
+        go(j.checkout_url);
+      }).catch(function () { clearTimeout(timer); if (ctl) { try { ctl.abort(); } catch (err) {} } fallback(); });
+    } catch (err) { clearTimeout(timer); fallback(); }
+    return true;
+  };
+})();

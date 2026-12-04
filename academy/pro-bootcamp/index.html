@@ -746,7 +746,7 @@ html[data-tone="mono"] section:nth-of-type(even){background:var(--sec-b)}
         </div>
     </header>
 
-    <div class="truststrip"><div class="wrap"><span>Secure checkout on Selar/Bachs/Paystack</span><span>WhatsApp support</span><span>90-day job guarantee</span></div></div>
+    <div class="truststrip"><div class="wrap"><span>Secure checkout on Bachs</span><span>WhatsApp support</span><span>90-day job guarantee</span></div></div>
 
     <!-- PROOF -->
     <section class="bg-white">
@@ -947,7 +947,7 @@ html[data-tone="mono"] section:nth-of-type(even){background:var(--sec-b)}
                     <li>I've personally worked with students past 90 days to deliver results</li>
                 </ul>
                 <p>This is a real guarantee with real consequences. If you put in the work and don't get results, support doesn't stop. I can make this because I've done it myself and seen students do the same.</p>
-                <div class="guar__r"><span class="chip tick">Secure checkout on Selar/Bachs/Paystack</span><span class="chip tick">WhatsApp support included</span><span class="chip tick">Everything documented</span></div>
+                <div class="guar__r"><span class="chip tick">Secure checkout on Bachs</span><span class="chip tick">WhatsApp support included</span><span class="chip tick">Everything documented</span></div>
             </div>
         </div>
     </section>
@@ -1113,7 +1113,7 @@ html[data-tone="mono"] section:nth-of-type(even){background:var(--sec-b)}
                 <h2>12 Weeks From Now, You Could Be <span class="band" style="background-image:linear-gradient(180deg,transparent 62%,var(--white) 62%,var(--white) 92%,transparent 92%)">Job-Ready.</span></h2>
                 <p>Get instant access today. No degree required. No experience required. Just commitment.</p>
                 <div id="finalCtas"><a href="#pricing" class="btn btn-lg">See What's Included</a></div>
-                <p class="final__trust">Secure checkout on Selar/Bachs/Paystack, 90-day job guarantee</p>
+                <p class="final__trust">Secure checkout on Bachs, 90-day job guarantee</p>
             </div>
         </div>
     </section>
@@ -1412,7 +1412,7 @@ html[data-tone="mono"] section:nth-of-type(even){background:var(--sec-b)}
                         <input type="tel" id="prefillPhone" name="phone" autocomplete="tel" placeholder="e.g. 08012345678">
                     </div>
                     <button type="submit" class="prefill-modal__btn">Proceed to Payment &rarr;</button>
-                    <p class="prefill-modal__trust">Secure checkout on Selar/Bachs/Paystack</p>
+                    <p class="prefill-modal__trust">Secure checkout on Bachs</p>
                 </form>
             </div>
         </div>
@@ -1436,6 +1436,7 @@ html[data-tone="mono"] section:nth-of-type(even){background:var(--sec-b)}
         .prefill-modal__btn:hover{opacity:0.9;}
         .prefill-modal__trust{font-size:0.75rem;color:#999;text-align:center;margin:10px 0 0;}
     </style>
+    <script src="/assets/bachs-pay.js?v=20261204"></script>
     <script>
     (function(){
         var prefillUrl='';
@@ -1462,9 +1463,10 @@ html[data-tone="mono"] section:nth-of-type(even){background:var(--sec-b)}
             var name=document.getElementById('prefillName').value.trim();
             var email=document.getElementById('prefillEmail').value.trim();
             var phone=document.getElementById('prefillPhone').value.trim();if(email){try{localStorage.setItem('mia_lead',JSON.stringify({name:name,email:email,phone:phone,ts:Date.now()}));}catch(_e){}}
+            if(window.miaBachsGate&&window.miaBachsGate(prefillUrl,phone)){return;}
             var url=prefillUrl+'&email='+encodeURIComponent(email)+'&fullname='+encodeURIComponent(name);
             if(phone){phone=phone.replace(/\D/g,'');if(phone.startsWith('234'))phone=phone.substring(3);if(phone.startsWith('0'))phone=phone.substring(1);phone='234'+phone;url+='&mobile=0'+phone.substring(3);}
-            var PRODUCTS={'marketingprogram':'AI Marketing Bootcamp'};var slug=(prefillUrl.match(/selar\.com\/([^?]+)/)||[])[1]||'';var productName=PRODUCTS[slug]||document.title;var productValue=75000;var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function')fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});if(typeof ttq!=='undefined')ttq.track('SubmitForm',{content_id:slug,content_name:productName,value:productValue,currency:'NGN'});window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}setTimeout(function(){window.location.href=url;},500);
+            var PRODUCTS={'marketingprogram':'AI Marketing Bootcamp'};var slug=(prefillUrl.match(/selar\.com\/([^?]+)/)||[])[1]||'';var productName=PRODUCTS[slug]||document.title;var productValue=75000;var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function')fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});if(typeof ttq!=='undefined')ttq.track('SubmitForm',{content_id:slug,content_name:productName,value:productValue,currency:'NGN'});window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}if(window.miaBachsPay&&window.miaBachsPay(prefillUrl,name,email,url)){return;}setTimeout(function(){window.location.href=url;},500);
         };
         document.getElementById('prefillModal').addEventListener('click',function(e){
             if(e.target===this)closePrefill();
