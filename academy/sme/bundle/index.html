@@ -235,7 +235,7 @@ section:nth-of-type(even){background:var(--sec-b)}
 .tab{font-family:var(--font);font-weight:800;font-size:.86rem;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:6px 15px;cursor:pointer;color:var(--ink);white-space:nowrap;min-height:40px;transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out}
 .tab:active{transform:scale(.96)}
 .tab[aria-selected="true"]{background:var(--ink);color:#fff}
-.panel{padding:16px 18px 38px;animation:swap .22s cubic-bezier(.23,1,.32,1)}
+.panel{padding:16px 18px 12px;animation:swap .22s cubic-bezier(.23,1,.32,1)}
 .panel[hidden]{display:none}
 @keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .res{display:grid;grid-template-columns:1fr;gap:12px}
@@ -266,7 +266,7 @@ section:nth-of-type(even){background:var(--sec-b)}
 .tierrow span{font-size:1.1rem;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
 .tierrow.rec{background:var(--gold)}
 .tierrow.rec small{color:var(--ink)}
-.seal{position:absolute;left:-26px;bottom:-24px;transform:rotate(-6deg);background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:800;font-size:.85rem;box-shadow:var(--st-sm)}
+.seal{display:inline-block;margin:4px 16px 16px;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:800;font-size:.85rem;box-shadow:var(--st-sm)}
 .truststrip{background:var(--sec-b);border-bottom:2px solid var(--ink)}
 .truststrip .container{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding-top:14px;padding-bottom:14px;font-weight:800;font-size:.9rem}
 
@@ -477,7 +477,6 @@ section:nth-of-type(even){background:var(--sec-b)}
  section{padding:56px 0}
  .hero .container,.coach-intro__grid{grid-template-columns:1fr;gap:36px}
  .hero h1{font-size:clamp(1.65rem,5.2vw,2.4rem)}
- .seal{left:12px}
  .transform-grid,.choices__grid,.achievement-grid{grid-template-columns:1fr}
  .pricing__tiers{grid-template-columns:1fr;max-width:480px}
  .pricing__compare{grid-template-columns:1fr;max-width:380px}
@@ -497,7 +496,7 @@ section:nth-of-type(even){background:var(--sec-b)}
  .value-item__badge{flex-direction:row;align-items:center}
  .guarantee__box{padding:24px 18px}
  .win__top{padding:12px 14px}
- .panel{padding:14px 14px 50px}
+ .panel{padding:14px 14px 12px}
  .tab{min-height:44px}
  .truststrip .container{flex-direction:column;align-items:center;gap:4px}
  .purchase-notification{left:50%;bottom:90px;max-width:260px;transform:translateX(-50%) translateY(20px);z-index:1000}
@@ -590,9 +589,8 @@ img[src*="weave-loft-pair-compact"]{aspect-ratio:800/529}
  .tab{min-height:36px;padding:4px 14px}
  .panel{padding:12px 16px 16px}
  .res figcaption{padding:7px 10px}
- .seal{display:none}
 }
-@media(max-width:900px){.seal{position:static;transform:none;display:inline-block;margin:10px 0 0 16px}.win{margin-bottom:0}}
+@media(max-width:900px){.win{margin-bottom:0}}
 </style>
 <style id="lb-css">
 html.lb-open,html.lb-open body{overflow:hidden}

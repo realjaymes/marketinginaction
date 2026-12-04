@@ -296,7 +296,7 @@ h2.t{font-size:clamp(1.9rem,3.8vw,2.8rem);max-width:26ch}
 .tab{font-family:var(--font);font-weight:800;font-size:.86rem;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:6px 15px;cursor:pointer;color:var(--ink);white-space:nowrap;min-height:40px;transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out}
 .tab[aria-selected="true"]{background:var(--ink);color:#fff}
 .tab:active{transform:scale(.96)}
-.panel{padding:16px 18px 38px;animation:swap .22s cubic-bezier(.23,1,.32,1)}
+.panel{padding:16px 18px 12px;animation:swap .22s cubic-bezier(.23,1,.32,1)}
 html.js .panel[hidden]{display:none}
 .rs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .rs figure{margin:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
@@ -319,7 +319,7 @@ html.js .panel[hidden]{display:none}
 .plan li::before{content:"";position:absolute;left:3px;top:4px;width:5px;height:9px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .plan .btn{width:100%}
 .win__note{font-size:.78rem;color:var(--muted);margin:12px 2px 0;line-height:1.45}
-.seal{position:absolute;left:-26px;bottom:-24px;transform:rotate(-6deg);background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:800;font-size:.85rem;box-shadow:var(--st-sm)}
+.seal{display:inline-block;margin:4px 16px 16px;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:800;font-size:.85rem;box-shadow:var(--st-sm)}
 /* proof gallery */
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:10px auto 0}
 .pgrid figure{margin:0;border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:var(--st);background:var(--white);display:flex;flex-direction:column}
@@ -484,7 +484,6 @@ html.js .panel[hidden]{display:none}
  section{padding:56px 0}
  .hero .wrap,.coach{grid-template-columns:1fr;gap:36px}
  .hero h1{font-size:clamp(1.65rem,5.2vw,2.4rem)}
- .seal{left:12px}
  .choices,.pcards{grid-template-columns:1fr}
  .coach__photo{max-width:260px}
 }
@@ -504,7 +503,7 @@ html.js .panel[hidden]{display:none}
  .final .card{padding:40px 18px}
  .final .btn{width:100%}
  .win__top{padding:12px 14px}
- .panel{padding:14px 14px 50px}
+ .panel{padding:14px 14px 12px}
  .tab{min-height:44px}
  .truststrip .wrap{flex-direction:column;align-items:center;gap:4px}
  .calc{padding:16px}
