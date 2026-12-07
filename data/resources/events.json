@@ -1,6 +1,6 @@
 {
   "source": "Exported from the MIA Notion calendar on 2026-10-20, then researched and verified on official pages.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "count": 84,
   "items": [
     {
@@ -292,8 +292,8 @@
     {
       "slug": "slush",
       "name": "Slush",
-      "start_date": "2026-11-18",
-      "end_date": "2026-11-19",
+      "start_date": "2027-12-01",
+      "end_date": "2027-12-01",
       "city": "Helsinki",
       "country": "Finland",
       "venue": null,
@@ -303,13 +303,13 @@
       "tickets": "https://slush.org/",
       "organiser": "Slush",
       "description": "Founder-focused startup event in Helsinki.",
-      "status": "past-awaiting-next",
+      "status": "scheduled",
       "date_source": "https://slush.org/",
-      "verified": "2026-10-20",
+      "verified": "2026-12-07",
       "mia_event": false,
       "region": "global",
       "origin": "global",
-      "notes": "Global."
+      "notes": "Next edition date read from the official site's page title."
     },
     {
       "slug": "admarp-digital-product-growth-summit",
@@ -369,7 +369,7 @@
       "tickets": "https://aotlagos.com/",
       "organiser": "Eko Innovation Centre",
       "description": "One-day Lagos conference on tech adoption, ethics and governance for startups, investors and policymakers.",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://aotlagos.com/",
       "verified": "2026-10-20",
       "mia_event": false,
@@ -1614,7 +1614,7 @@
       "name": "AfroFutureTech iFest 2026",
       "start_date": "2026-12-03",
       "end_date": "2026-12-06",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://aftifest.com/?utm_source=chatgpt.com",
       "verified": "2026-11-10",
       "website": "https://aftifest.com/?utm_source=chatgpt.com",

@@ -29,14 +29,84 @@
       "slug": "atinuda-7-0",
       "name": "Atinuda 7.0",
       "message": "Its page no longer shows 2027-10-06. Check whether the date moved: https://www.atinuda.africa/?utm_source=chatgpt.com"
-    }
-  ],
-  "tools": [
+    },
+    {
+      "kind": "event-date-unconfirmed",
+      "slug": "techcon-2027",
+      "name": "TechCon 2027",
+      "message": "Its page no longer shows 2027-02-28. Check whether the date moved: https://www.techcon.tech/?utm_source=chatgpt.com"
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "argil",
+      "name": "Argil",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Argil - The video production studio for teams and agents\", now \"Argil - You are the media now\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "ava-studio",
+      "name": "Ava Studio",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Avastudio — Automate Content, Grow Everywhere\", now \"Ava Studio: AI content team for video ads\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "creatify",
+      "name": "Creatify",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Creatify - The AI Ad Generator | Create Winning Ads with AI\", now \"AI Ads That Win | Creatify Max, the AI Ad Agent\". Keep, rewrite or remove it."
+    },
     {
       "kind": "tool-pivot",
       "slug": "delphi-ai",
       "name": "Delphi AI",
-      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Discover • Delphi\", now \"Delphi - Ask The World's Experts\". Keep, rewrite or remove it."
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Discover • Delphi\", now \"Delphi - Home for Human Knowledge\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "dify",
+      "name": "Dify",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Dify - The Platform for Production-Ready Agentic Workflows\", now \"Dify - AI Agent Management Platform That Puts You in Control\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "expandi",
+      "name": "Expandi",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"The #1 LinkedIn Automation Tool | Try Expandi Free for 7 Days\", now \"Samochody i pojazdy — PSI PATROL MIX BETONIARKA POJAZD BETONIARKA RUBBLE I JEGO EKIPA + FIGURKA\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "fireflies",
+      "name": "Fireflies",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Fireflies.ai | #1 AI Teammate for Meetings, Email, Chat & CRM\", now \"Fireflies.ai | AI Teammate for Meetings, Email & Slack\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "google-stitch",
+      "name": "Google Stitch",
+      "message": "Possible pivot or acquisition: now redirects to google.com. Was \"Stitch - Design with AI\", now \"Stitch - Design with AI\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "hermes-agent",
+      "name": "Hermes Agent",
+      "message": "Possible pivot or acquisition: now redirects to hermesagent.com. Was \"Hermes AI Agent by Nous Research | Official Site\", now \"Hermes AI Agent by Nous Research | Official Site\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "improvado",
+      "name": "Improvado",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Improvado, Your Marketing Runs Itself. The AI Agent That Connects, Analyzes, Creates & Optimizes.\", now \"Improvado: AI Marketing Analytics Platform, Attribution, MMM\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "kiro",
+      "name": "Kiro",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Kiro: Move beyond AI coding to agentic engineering\", now \"Kiro: Ship quality software\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "landbase",
+      "name": "Landbase",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"The World's GTM Data Inside Your AI\", now \"Landbase | People & Company Data for AI Agents\". Keep, rewrite or remove it."
     },
     {
       "kind": "tool-pivot",
@@ -46,9 +116,63 @@
     },
     {
       "kind": "tool-pivot",
+      "slug": "letterdrop",
+      "name": "Letterdrop",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Letterdrop - Competitor Intent\", now \"See Who's Evaluating Your Competitors | Letterdrop\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "magic-patterns",
+      "name": "Magic Patterns",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"AI Design Tool for Product Teams | Magic Patterns\", now \"The Design Layer of Your Software Factory | Magic Patterns\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "marketmuse",
+      "name": "MarketMuse",
+      "message": "Possible pivot or acquisition: now redirects to siteimprove.com. Was \"AI Content Planning and Optimization Software - MarketMuse\", now \"MarketMuse is now part of Siteimprove.ai\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
       "slug": "microsoft-365-copilot",
       "name": "Microsoft 365 Copilot",
       "message": "Possible pivot or acquisition: now redirects to cloud.microsoft. Was \"Sign in to your account\", now \"Microsoft 365 - Sign into Copilot\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "modash",
+      "name": "Modash",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Modash.io | Influencer Marketing Platform\", now \"Modash.io | Influencer Marketing Platform\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "nestuge",
+      "name": "Nestuge",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Nestuge - Monetize your expertise with ease\", now \"Nestuge, go from idea to income\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "oncrawl",
+      "name": "Oncrawl",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Oncrawl | Technical SEO Data for Competitive Websites\", now \"Oncrawl | SEO and AI search platform for large websites\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "opal",
+      "name": "Opal",
+      "message": "Possible pivot or acquisition: now redirects to google.com. Was \"Opal [Experiment]\", now \"Frequently asked questions | Opal | Google for Developers\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "origami-agents",
+      "name": "Origami Agents",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Origami gets customers for you.\", now \"Origami | AI outbound for small teams\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "pause",
+      "name": "Pause",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Pause\", now \"Pause | AI Video Editor for Gaming YouTube Videos\". Keep, rewrite or remove it."
     },
     {
       "kind": "tool-pivot",
@@ -64,11 +188,301 @@
     },
     {
       "kind": "tool-pivot",
+      "slug": "reason",
+      "name": "Reason",
+      "message": "Possible pivot or acquisition: now redirects to reason.bot. Was \"Reason Machines: Make All Your AI Agents Work Together\", now \"Reason | Your AI teammate\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "regie-ai",
+      "name": "Regie.ai",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Regie.ai - The AI Sales Assistant for Sellers\", now \"Regie.ai: AI Sales Prospecting Platform\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "relevance-ai",
+      "name": "Relevance AI",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Specialist AI Agents for Every Task | Relevance AI\", now \"AI Factories for GTM & Revenue Teams | Relevance AI\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "reoon",
+      "name": "Reoon",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Reoon - Boost Your Business With Us\", now \"Reoon - Email Verifier, Web Scrapers & Business Tools\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "replit",
+      "name": "Replit",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"AI App and Website Builder | Replit\", now \"Transform your business and become a Self-Driving Company | Replit\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "rockerbox",
+      "name": "Rockerbox",
+      "message": "Possible pivot or acquisition: now redirects to doubleverify.com. Was \"Rockerbox: Multi-Touch Attribution, Marketing Mix Modeling, & Testing | Rockerbox\", now \"DV Rockerbox: Prove That Your Advertising is Effective\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "submagic",
+      "name": "Submagic",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Submagic - Edit shorts 10x faster with AI\", now \"Submagic - AI captions and edits for viral shorts\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "synthflowai",
+      "name": "SynthflowAI",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"AI Voice Agent Platform to Automate Your Phone Calls | Synthflow\", now \"Enterprise AI Voice Agents for Phone Calls | Synthflow\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
       "slug": "textcortex",
       "name": "TextCortex",
       "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"TextCortex: Enterprise AI Infrastructure That Delivers ROI\", now \"AI agents your teams actually use | TextCortex\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "triple-whale",
+      "name": "Triple Whale",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Triple Whale — Make waves.\", now \"AI Platform for Ecommerce Growth · Triple Whale\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "wellsaid-labs",
+      "name": "WellSaid Labs",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Most Realistic AI Voice Generator | WellSaid\", now \"Voiceover Production Platform for Teams | WellSaid\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "zoho-crm",
+      "name": "Zoho CRM",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Zoho CRM | Built-in AI Agents\", now \"Zoho CRM | Top-rated Sales CRM Software by Customers\". Keep, rewrite or remove it."
     }
   ],
-  "as_of": "2026-11-30",
+  "tools": [
+    {
+      "kind": "tool-pivot",
+      "slug": "argil",
+      "name": "Argil",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Argil - The video production studio for teams and agents\", now \"Argil - You are the media now\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "ava-studio",
+      "name": "Ava Studio",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Avastudio — Automate Content, Grow Everywhere\", now \"Ava Studio: AI content team for video ads\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "creatify",
+      "name": "Creatify",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Creatify - The AI Ad Generator | Create Winning Ads with AI\", now \"AI Ads That Win | Creatify Max, the AI Ad Agent\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "delphi-ai",
+      "name": "Delphi AI",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Discover • Delphi\", now \"Delphi - Home for Human Knowledge\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "dify",
+      "name": "Dify",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Dify - The Platform for Production-Ready Agentic Workflows\", now \"Dify - AI Agent Management Platform That Puts You in Control\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "expandi",
+      "name": "Expandi",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"The #1 LinkedIn Automation Tool | Try Expandi Free for 7 Days\", now \"Samochody i pojazdy — PSI PATROL MIX BETONIARKA POJAZD BETONIARKA RUBBLE I JEGO EKIPA + FIGURKA\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "fireflies",
+      "name": "Fireflies",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Fireflies.ai | #1 AI Teammate for Meetings, Email, Chat & CRM\", now \"Fireflies.ai | AI Teammate for Meetings, Email & Slack\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "google-stitch",
+      "name": "Google Stitch",
+      "message": "Possible pivot or acquisition: now redirects to google.com. Was \"Stitch - Design with AI\", now \"Stitch - Design with AI\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "hermes-agent",
+      "name": "Hermes Agent",
+      "message": "Possible pivot or acquisition: now redirects to hermesagent.com. Was \"Hermes AI Agent by Nous Research | Official Site\", now \"Hermes AI Agent by Nous Research | Official Site\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "improvado",
+      "name": "Improvado",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Improvado, Your Marketing Runs Itself. The AI Agent That Connects, Analyzes, Creates & Optimizes.\", now \"Improvado: AI Marketing Analytics Platform, Attribution, MMM\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "kiro",
+      "name": "Kiro",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Kiro: Move beyond AI coding to agentic engineering\", now \"Kiro: Ship quality software\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "landbase",
+      "name": "Landbase",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"The World's GTM Data Inside Your AI\", now \"Landbase | People & Company Data for AI Agents\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "latenode",
+      "name": "Latenode",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Latenode — AI Workflow Automation with 335+ LLMs Built In\", now \"AI Tools for Business — No-Code Agents, Automations & Apps | Latenode\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "letterdrop",
+      "name": "Letterdrop",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Letterdrop - Competitor Intent\", now \"See Who's Evaluating Your Competitors | Letterdrop\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "magic-patterns",
+      "name": "Magic Patterns",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"AI Design Tool for Product Teams | Magic Patterns\", now \"The Design Layer of Your Software Factory | Magic Patterns\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "marketmuse",
+      "name": "MarketMuse",
+      "message": "Possible pivot or acquisition: now redirects to siteimprove.com. Was \"AI Content Planning and Optimization Software - MarketMuse\", now \"MarketMuse is now part of Siteimprove.ai\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "microsoft-365-copilot",
+      "name": "Microsoft 365 Copilot",
+      "message": "Possible pivot or acquisition: now redirects to cloud.microsoft. Was \"Sign in to your account\", now \"Microsoft 365 - Sign into Copilot\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "modash",
+      "name": "Modash",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Modash.io | Influencer Marketing Platform\", now \"Modash.io | Influencer Marketing Platform\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "nestuge",
+      "name": "Nestuge",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Nestuge - Monetize your expertise with ease\", now \"Nestuge, go from idea to income\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "oncrawl",
+      "name": "Oncrawl",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Oncrawl | Technical SEO Data for Competitive Websites\", now \"Oncrawl | SEO and AI search platform for large websites\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "opal",
+      "name": "Opal",
+      "message": "Possible pivot or acquisition: now redirects to google.com. Was \"Opal [Experiment]\", now \"Frequently asked questions | Opal | Google for Developers\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "origami-agents",
+      "name": "Origami Agents",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Origami gets customers for you.\", now \"Origami | AI outbound for small teams\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "pause",
+      "name": "Pause",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Pause\", now \"Pause | AI Video Editor for Gaming YouTube Videos\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "pictory",
+      "name": "Pictory",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Pictory - Text to Video AI\", now \"Pictory: Your AI Video Agent and AI Video Generator\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "pika-labs",
+      "name": "Pika Labs",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Pika\", now \"Pika: AI Creative Tools for Video, Image & Audio\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "reason",
+      "name": "Reason",
+      "message": "Possible pivot or acquisition: now redirects to reason.bot. Was \"Reason Machines: Make All Your AI Agents Work Together\", now \"Reason | Your AI teammate\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "regie-ai",
+      "name": "Regie.ai",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Regie.ai - The AI Sales Assistant for Sellers\", now \"Regie.ai: AI Sales Prospecting Platform\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "relevance-ai",
+      "name": "Relevance AI",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Specialist AI Agents for Every Task | Relevance AI\", now \"AI Factories for GTM & Revenue Teams | Relevance AI\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "reoon",
+      "name": "Reoon",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Reoon - Boost Your Business With Us\", now \"Reoon - Email Verifier, Web Scrapers & Business Tools\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "replit",
+      "name": "Replit",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"AI App and Website Builder | Replit\", now \"Transform your business and become a Self-Driving Company | Replit\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "rockerbox",
+      "name": "Rockerbox",
+      "message": "Possible pivot or acquisition: now redirects to doubleverify.com. Was \"Rockerbox: Multi-Touch Attribution, Marketing Mix Modeling, & Testing | Rockerbox\", now \"DV Rockerbox: Prove That Your Advertising is Effective\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "submagic",
+      "name": "Submagic",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Submagic - Edit shorts 10x faster with AI\", now \"Submagic - AI captions and edits for viral shorts\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "synthflowai",
+      "name": "SynthflowAI",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"AI Voice Agent Platform to Automate Your Phone Calls | Synthflow\", now \"Enterprise AI Voice Agents for Phone Calls | Synthflow\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "textcortex",
+      "name": "TextCortex",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"TextCortex: Enterprise AI Infrastructure That Delivers ROI\", now \"AI agents your teams actually use | TextCortex\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "triple-whale",
+      "name": "Triple Whale",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Triple Whale — Make waves.\", now \"AI Platform for Ecommerce Growth · Triple Whale\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "wellsaid-labs",
+      "name": "WellSaid Labs",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Most Realistic AI Voice Generator | WellSaid\", now \"Voiceover Production Platform for Teams | WellSaid\". Keep, rewrite or remove it."
+    },
+    {
+      "kind": "tool-pivot",
+      "slug": "zoho-crm",
+      "name": "Zoho CRM",
+      "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Zoho CRM | Built-in AI Agents\", now \"Zoho CRM | Top-rated Sales CRM Software by Customers\". Keep, rewrite or remove it."
+    }
+  ],
+  "as_of": "2026-12-07",
   "leaders": []
 }

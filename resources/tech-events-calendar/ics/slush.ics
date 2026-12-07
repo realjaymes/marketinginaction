@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Slush
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:slush-2027-12-01@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Slush
+LOCATION:Helsinki\, Finland
+DESCRIPTION:Founder-focused startup event in Helsinki. https://slush.org/
+URL:https://slush.org/
+END:VEVENT
+END:VCALENDAR
