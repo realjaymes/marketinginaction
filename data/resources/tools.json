@@ -850,6 +850,31 @@
       "group": "Outbound and sales"
     },
     {
+      "created": "2026-12-01",
+      "last_edited": "2026-12-01",
+      "name": "Autotouch",
+      "overview": "Autotouch is an AI sales engagement platform where agents research accounts, enrich contacts and draft multichannel sequences, with a parallel dialer, all in one workspace.",
+      "product_type": [
+        "AI Tool",
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "Sales Engagement",
+        "GTM Automation",
+        "Data Enrichment"
+      ],
+      "use_cases": [
+        "Track buying signals such as job changes, hiring, funding, news and LinkedIn posts.",
+        "Research and score target companies and contacts row by row with AI agents.",
+        "Find verified emails and mobile numbers through a waterfall of data providers.",
+        "Run email, LinkedIn and call sequences that adapt when contact data is missing.",
+        "Dial up to four lines at once and connect only to people, not voicemail.",
+        "Approve every agent draft before it sends, so the system learns your voice."
+      ],
+      "website": "https://www.autotouch.ai/",
+      "slug": "autotouch"
+    },
+    {
       "created": "2026-10-21",
       "last_edited": "2026-10-21",
       "name": "Ava Studio",
@@ -10684,6 +10709,30 @@
       "slug": "surveymonkey"
     },
     {
+      "created": "2026-12-01",
+      "last_edited": "2026-12-01",
+      "name": "Syften",
+      "overview": "Syften is a keyword alert tool that watches Reddit, Hacker News, X, forums, community Slacks and other online communities, and sends matching posts in near real time.",
+      "product_type": [
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "Social Media",
+        "Reputation Management",
+        "Sales Intelligence"
+      ],
+      "use_cases": [
+        "Get alerts when your brand, competitors or category terms are mentioned.",
+        "Find buyers asking for recommendations on Reddit and in forums.",
+        "Send matching posts to Slack, email, RSS or a webhook within minutes.",
+        "Filter noise with boolean keyword rules and source filters.",
+        "Feed community mentions into a social listening or competitor log.",
+        "Spot questions to answer for SEO and AI search visibility."
+      ],
+      "website": "https://syften.com/",
+      "slug": "syften"
+    },
+    {
       "notion_id": "24ca6d41-709c-8036-8a99-f919e9440c91",
       "created": "2025-08-11",
       "last_edited": "2025-08-11",
@@ -11989,55 +12038,6 @@
       ],
       "website": "https://www.zoominfo.com",
       "slug": "zoominfo"
-    },
-    {
-      "created": "2026-12-01",
-      "last_edited": "2026-12-01",
-      "name": "Autotouch",
-      "overview": "Autotouch is an AI sales engagement platform where agents research accounts, enrich contacts and draft multichannel sequences, with a parallel dialer, all in one workspace.",
-      "product_type": [
-        "AI Tool",
-        "Marketing Tool"
-      ],
-      "notion_categories": [
-        "Sales Engagement",
-        "GTM Automation",
-        "Data Enrichment"
-      ],
-      "use_cases": [
-        "Track buying signals such as job changes, hiring, funding, news and LinkedIn posts.",
-        "Research and score target companies and contacts row by row with AI agents.",
-        "Find verified emails and mobile numbers through a waterfall of data providers.",
-        "Run email, LinkedIn and call sequences that adapt when contact data is missing.",
-        "Dial up to four lines at once and connect only to people, not voicemail.",
-        "Approve every agent draft before it sends, so the system learns your voice."
-      ],
-      "website": "https://www.autotouch.ai/",
-      "slug": "autotouch"
-    },
-    {
-      "created": "2026-12-01",
-      "last_edited": "2026-12-01",
-      "name": "Syften",
-      "overview": "Syften is a keyword alert tool that watches Reddit, Hacker News, X, forums, community Slacks and other online communities, and sends matching posts in near real time.",
-      "product_type": [
-        "Marketing Tool"
-      ],
-      "notion_categories": [
-        "Social Media",
-        "Reputation Management",
-        "Sales Intelligence"
-      ],
-      "use_cases": [
-        "Get alerts when your brand, competitors or category terms are mentioned.",
-        "Find buyers asking for recommendations on Reddit and in forums.",
-        "Send matching posts to Slack, email, RSS or a webhook within minutes.",
-        "Filter noise with boolean keyword rules and source filters.",
-        "Feed community mentions into a social listening or competitor log.",
-        "Spot questions to answer for SEO and AI search visibility."
-      ],
-      "website": "https://syften.com/",
-      "slug": "syften"
     }
   ]
 }
