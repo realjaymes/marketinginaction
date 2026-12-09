@@ -1029,7 +1029,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         .prefill-modal__btn:hover{opacity:0.9;}
         .prefill-modal__trust{font-size:0.75rem;color:#999;text-align:center;margin:10px 0 0;}
     </style>
-    <script src="/assets/bachs-pay.js?v=20261204"></script>
+    <script src="/assets/bachs-pay.js?v=20261209"></script>
     <script>
     (function(){
         var prefillUrl='';
@@ -1060,7 +1060,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             var url=prefillUrl+'&email='+encodeURIComponent(email)+'&fullname='+encodeURIComponent(name);
             if(phone){phone=phone.replace(/\D/g,'');if(phone.startsWith('234'))phone=phone.substring(3);if(phone.startsWith('0'))phone=phone.substring(1);phone='234'+phone;url+='&mobile=0'+phone.substring(3);}
             var productName='DIME – Digital Income Made Easy';var productValue=45000;
-            var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function'){fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});}if(typeof ttq!=='undefined'){ttq.track('SubmitForm',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});}window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href})});}catch(err){}if(window.miaBachsPay&&window.miaBachsPay(prefillUrl,name,email,url)){return;}setTimeout(function(){window.location.href=url;},500);
+            var eid='lead_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);if(typeof fbq==='function'){fbq('track','Lead',{content_name:productName,value:productValue,currency:'NGN'},{eventID:eid});}if(typeof ttq!=='undefined'){ttq.track('SubmitForm',{content_id:'dime',content_name:productName,value:productValue,currency:'NGN'});}window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',event_id:eid,value:productValue,currency:'NGN',lead_email:email,lead_name:name,lead_phone:phone,lead_product:productName});try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:(window.miaBachsIntent?window.miaBachsIntent(prefillUrl,{name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href}):JSON.stringify({name:name,email:email,phone:phone,product:productName,pageUrl:window.location.href}))});}catch(err){}if(window.miaBachsPay&&window.miaBachsPay(prefillUrl,name,email,url)){return;}setTimeout(function(){window.location.href=url;},500);
         };
         document.getElementById('prefillModal').addEventListener('click',function(e){
             if(e.target===this)closePrefill();

@@ -19,6 +19,7 @@
     dimemasterclass: 'dime-masterclass',
     dollarblueprint: 'blueprint'
   };
+  var SHEET = 'https://script.google.com/macros/s/AKfycbxLVrPk0NzVImYcPVo5X_IONzaGzEmwLUpANs-OD2hMCUfMNNZ_WK6QmdSEd0venQc/exec';
   var SELAR_ONLY_PARAM = /(^|&)(coupon|ref|aff|affiliate|discount|promo)=/i;
 
   /* The catalog id for a Selar buy link, or '' when the link stays on Selar. */
@@ -41,6 +42,25 @@
     return '+234' + d;
   }
   function phoneOk(raw) { var n = e164(raw).replace(/\D/g, ''); return n.length >= 8 && n.length <= 15; }
+
+  /* The Checkout Intents row for this buy click, as the JSON the page posts to the sheet. The row says which checkout the buyer is
+   * heading to: `checkout` is bachs or selar, and a Bachs row also carries checkout=bachs on its Page URL, the one column the sheet's
+   * script writes for sure. Bachs carts reach Brevo from the learning app when Bachs reports the checkout expired, so a Zap that adds
+   * cart rows to Brevo must skip rows whose Page URL contains checkout=bachs. A Selar row keeps its plain Page URL. */
+  var selarRow = null;
+  window.miaBachsIntent = function (selarHref, row) {
+    var bachs = !!route(selarHref);
+    selarRow = bachs ? { name: row.name, email: row.email, phone: row.phone, product: row.product, pageUrl: row.pageUrl, checkout: 'selar' } : null;
+    row.checkout = bachs ? 'bachs' : 'selar';
+    if (bachs) { try { var u = new URL(row.pageUrl); u.searchParams.set('checkout', 'bachs'); row.pageUrl = u.toString(); } catch (err) {} }
+    return JSON.stringify(row);
+  };
+  /* The buyer goes to Selar after all, so the cart is Selar's: log a second row without the Bachs tag. */
+  function logSelarFallback() {
+    if (!selarRow) return;
+    var row = selarRow; selarRow = null;
+    try { fetch(SHEET, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(row) }); } catch (err) {}
+  }
 
   function byId(id) { return document.getElementById(id); }
   var labelHtml = null;
@@ -101,7 +121,7 @@
     var input = byId('prefillPhone'), phone = e164(input ? input.value : '');
     var left = false;
     function go(u) { if (left) return; left = true; window.location.href = u; }
-    function fallback() { go(selarFallbackUrl); }
+    function fallback() { if (!left) logSelarFallback(); go(selarFallbackUrl); }
     openModal(); busy(true);
     var timer = setTimeout(fallback, TIMEOUT_MS);
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
