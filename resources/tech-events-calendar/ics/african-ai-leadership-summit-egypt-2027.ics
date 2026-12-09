@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:African AI Leadership Summit Egypt 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:african-ai-leadership-summit-egypt-2027-2027-07-28@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270730
+SUMMARY:African AI Leadership Summit Egypt 2027
+LOCATION:To be announced\, To be announced\, Egypt
+DESCRIPTION:The Egyptian edition of a continental summit connecting artificial intelligence entrepreneurs\, investors and industry leaders. Lagos\, Egypt\, Southern Africa https://africanaisummit.org/?utm_source=chatgpt.com
+URL:https://africanaisummit.org/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR

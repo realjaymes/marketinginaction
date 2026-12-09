@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:African AI Leadership Summit Nigeria 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:african-ai-leadership-summit-nigeria-2027-2027-04-28@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270430
+SUMMARY:African AI Leadership Summit Nigeria 2027
+LOCATION:To be announced\, Lagos\, Nigeria
+DESCRIPTION:A gathering of African AI founders\, investors and technology leaders featuring startup investment showcases and recognition of emerging AI talent. Lagos\, Egypt\, Southern Africa https://africanaisummit.org/?utm_source=chatgpt.com
+URL:https://africanaisummit.org/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Tech Forward Conference 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:tech-forward-conference-2027-2027-11-13@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Tech Forward Conference 2027
+LOCATION:Grand Ballroom\, Lagos Oriental Hotel\, Lagos\, Nigeria
+DESCRIPTION:A technology conference bringing together founders\, fintech companies\, investors and policymakers to discuss Africa's digital economy. Tech Forward Conference https://tech4wardconference.com/faq/?utm_source=chatgpt.com
+URL:https://tech4wardconference.com/faq/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR

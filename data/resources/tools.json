@@ -2,7 +2,7 @@
   "source": "https://www.notion.so/realjaymes/224a6d41709c8106ba43f1731bc9c3b7",
   "exported": "2026-10-20",
   "updated": "2026-12-07",
-  "count": 523,
+  "count": 528,
   "items": [
     {
       "created": "2026-10-20",
@@ -212,6 +212,29 @@
       ],
       "website": "https://www.adobe.com/products/premiere.html",
       "slug": "adobe-premiere-pro"
+    },
+    {
+      "created": "2026-12-09",
+      "last_edited": "2026-12-09",
+      "name": "ADSoar",
+      "overview": "ADSoar is a competitor ads research tool built as an MCP server for AI assistants like Claude. It finds competitors' longest running ads from public ad libraries and breaks down their hook, angle, format and call to action.",
+      "product_type": [
+        "AI Tool",
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "Advertising",
+        "AI Agents"
+      ],
+      "use_cases": [
+        "Find the longest running ads from competitors",
+        "Break down an ad's hook, angle and format",
+        "Draft new ad hooks from winning competitor angles",
+        "Research Meta and TikTok ads from one assistant",
+        "Plan creative tests from competitor patterns"
+      ],
+      "website": "https://adsoar.ai/",
+      "slug": "adsoar"
     },
     {
       "created": "2026-10-20",
@@ -447,6 +470,31 @@
       ],
       "website": "https://alsoasked.com",
       "slug": "alsoasked"
+    },
+    {
+      "created": "2026-12-09",
+      "last_edited": "2026-12-09",
+      "name": "Alsona",
+      "overview": "Alsona is an outbound sales platform that tracks buying signals such as hiring, funding and LinkedIn activity. It scores prospects and drafts personalized LinkedIn and email outreach.",
+      "product_type": [
+        "AI Tool",
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "Sales Engagement",
+        "LinkedIn Automation",
+        "Sales Intelligence"
+      ],
+      "use_cases": [
+        "Spot prospects showing buying signals like hiring or funding",
+        "Score leads against an ideal customer profile",
+        "Write LinkedIn and email outreach in your own voice",
+        "Rotate multiple senders across LinkedIn and email",
+        "Handle replies from one inbox with AI drafted responses",
+        "Sync leads to HubSpot, Salesforce or Pipedrive"
+      ],
+      "website": "https://alsona.com/",
+      "slug": "alsona"
     },
     {
       "created": "2026-10-20",
@@ -2837,6 +2885,27 @@
       "website": "https://discolike.com",
       "slug": "discolike",
       "group": "GTM engineering"
+    },
+    {
+      "created": "2026-12-09",
+      "last_edited": "2026-12-09",
+      "name": "Distribution.dev",
+      "overview": "Distribution.dev is a developer ad network run by daily.dev and DEV. Advertisers run one campaign across developer sites, newsletters, AI chats and coding agents.",
+      "product_type": [
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "Advertising"
+      ],
+      "use_cases": [
+        "Reach developers with one campaign across many sites",
+        "Sponsor developer newsletters",
+        "Place labeled ads inside AI chats and coding agents",
+        "Target by topic, stack and country",
+        "Review each placement and price before launch"
+      ],
+      "website": "https://distribution.dev/",
+      "slug": "distribution-dev"
     },
     {
       "created": "2026-10-20",
@@ -8918,6 +8987,30 @@
       "slug": "rankscale"
     },
     {
+      "created": "2026-12-09",
+      "last_edited": "2026-12-09",
+      "name": "RankSpot",
+      "overview": "RankSpot is an SEO and AI search tool that connects to AI assistants such as Claude and ChatGPT. It tracks rankings and AI visibility, writes and publishes articles, and drafts backlink outreach for the user to approve.",
+      "product_type": [
+        "AI Tool",
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "SEO",
+        "AI SEO",
+        "AI Agents"
+      ],
+      "use_cases": [
+        "Track Google rankings and AI answer visibility against competitors",
+        "Research, write and publish SEO articles to a CMS",
+        "Draft backlink outreach pitches for approval",
+        "Find the sources AI answers cite and reply to them",
+        "Run saved SEO tasks on a schedule from an AI assistant"
+      ],
+      "website": "https://rankspot.ai/",
+      "slug": "rankspot"
+    },
+    {
       "notion_id": "27ba6d41-709c-8098-8f07-eb193b975973",
       "created": "2025-09-27",
       "last_edited": "2025-10-02",
@@ -10848,6 +10941,31 @@
       ],
       "website": "https://www.tavily.com",
       "slug": "tavily"
+    },
+    {
+      "created": "2026-12-09",
+      "last_edited": "2026-12-09",
+      "name": "Templify",
+      "overview": "Templify is a mobile app for making social media videos, carousels and photo edits from ready made templates. It includes a video editor, captions, effects and publishing to several platforms.",
+      "product_type": [
+        "AI Tool",
+        "Marketing Tool"
+      ],
+      "notion_categories": [
+        "Design & Branding",
+        "Video & Audio Editing",
+        "Social Media"
+      ],
+      "use_cases": [
+        "Make short social videos from templates",
+        "Build carousels for social posts",
+        "Add captions and overlays to videos",
+        "Match video clips to trending audio",
+        "Remove photo backgrounds in one tap",
+        "Publish content to several platforms"
+      ],
+      "website": "https://templify.ai/",
+      "slug": "templify"
     },
     {
       "created": "2026-10-20",

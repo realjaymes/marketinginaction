@@ -245,6 +245,16 @@ DESCRIPTION:Large Africa tech and startup show in Marrakech covering AI\, cloud\
 URL:https://gitexafrica.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:african-ai-leadership-summit-nigeria-2027-2027-04-28@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270430
+SUMMARY:African AI Leadership Summit Nigeria 2027
+LOCATION:To be announced\, Lagos\, Nigeria
+DESCRIPTION:A gathering of African AI founders\, investors and technology leaders featuring startup investment showcases and recognition of emerging AI talent. Lagos\, Egypt\, Southern Africa https://africanaisummit.org/?utm_source=chatgpt.com
+URL:https://africanaisummit.org/?utm_source=chatgpt.com
+END:VEVENT
+BEGIN:VEVENT
 UID:west-africa-gaming-convention-2027-2027-04-28@marketinginaction.xyz
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270428
@@ -405,6 +415,16 @@ DESCRIPTION:A technology exhibition showcasing AI\, fintech\, cybersecurity\, sm
 URL:https://africatechshow.com/?utm_source=chatgpt.com
 END:VEVENT
 BEGIN:VEVENT
+UID:african-ai-leadership-summit-egypt-2027-2027-07-28@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270730
+SUMMARY:African AI Leadership Summit Egypt 2027
+LOCATION:To be announced\, To be announced\, Egypt
+DESCRIPTION:The Egyptian edition of a continental summit connecting artificial intelligence entrepreneurs\, investors and industry leaders. Lagos\, Egypt\, Southern Africa https://africanaisummit.org/?utm_source=chatgpt.com
+URL:https://africanaisummit.org/?utm_source=chatgpt.com
+END:VEVENT
+BEGIN:VEVENT
 UID:unbound-2027-09-08@marketinginaction.xyz
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270908
@@ -493,6 +513,16 @@ SUMMARY:Web Summit
 LOCATION:Lisbon\, Portugal
 DESCRIPTION:Large global tech conference with founders\, investors and marketers in Lisbon. https://websummit.com/
 URL:https://websummit.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:tech-forward-conference-2027-2027-11-13@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Tech Forward Conference 2027
+LOCATION:Grand Ballroom\, Lagos Oriental Hotel\, Lagos\, Nigeria
+DESCRIPTION:A technology conference bringing together founders\, fintech companies\, investors and policymakers to discuss Africa's digital economy. Tech Forward Conference https://tech4wardconference.com/faq/?utm_source=chatgpt.com
+URL:https://tech4wardconference.com/faq/?utm_source=chatgpt.com
 END:VEVENT
 BEGIN:VEVENT
 UID:africa-tech-festival-2027-11-16@marketinginaction.xyz
