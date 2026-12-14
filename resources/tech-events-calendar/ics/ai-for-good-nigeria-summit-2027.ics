@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:AI for Good Nigeria Summit 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:ai-for-good-nigeria-summit-2027-2027-04-07@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270409
+SUMMARY:AI for Good Nigeria Summit 2027
+LOCATION:TY Danjuma Foundation Amphitheater\, Abuja\, Nigeria
+DESCRIPTION:A national AI summit connecting entrepreneurs\, investors\, researchers and policymakers to advance artificial intelligence adoption and innovation in Nigeria. AI for Good Nigeria 2027+1 https://www.aiforgood.ng/?utm_source=chatgpt.com
+URL:https://www.aiforgood.ng/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR

@@ -165,6 +165,16 @@ DESCRIPTION:A finance and fintech summit connecting banks\, payment companies\, 
 URL:https://lfsevents.com/?utm_source=chatgpt.com
 END:VEVENT
 BEGIN:VEVENT
+UID:nigeria-2-0-leadership-business-summit-2027-03-15@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Nigeria 2.0 Leadership Business Summit
+LOCATION:Eko Convention Centre\, Lagos\, Nigeria
+DESCRIPTION:A business and technology summit featuring AI adoption\, fintech innovation\, startup exhibitions and investor pitch competitions. Nigeria 2.0 Summit 2027 https://www.nlbs.com.ng/technology/?utm_source=chatgpt.com
+URL:https://www.nlbs.com.ng/technology/?utm_source=chatgpt.com
+END:VEVENT
+BEGIN:VEVENT
 UID:sxsw-2027-03-15@marketinginaction.xyz
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270315
@@ -223,6 +233,16 @@ SUMMARY:Social Media Marketing World 2027
 LOCATION:Anaheim Convention Center\, Anaheim\, United States
 DESCRIPTION:A global marketing conference covering social media strategy\, AI marketing\, content creation\, audience growth and customer acquisition. [Social Media Examiner+1](https://www.socialmediaexaminer.com/smmworld/about/?utm_source=chatgpt.com) https://www.socialmediaexaminer.com/smmworld/?utm_source=chatgpt.com
 URL:https://www.socialmediaexaminer.com/smmworld/?utm_source=chatgpt.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-for-good-nigeria-summit-2027-2027-04-07@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270409
+SUMMARY:AI for Good Nigeria Summit 2027
+LOCATION:TY Danjuma Foundation Amphitheater\, Abuja\, Nigeria
+DESCRIPTION:A national AI summit connecting entrepreneurs\, investors\, researchers and policymakers to advance artificial intelligence adoption and innovation in Nigeria. AI for Good Nigeria 2027+1 https://www.aiforgood.ng/?utm_source=chatgpt.com
+URL:https://www.aiforgood.ng/?utm_source=chatgpt.com
 END:VEVENT
 BEGIN:VEVENT
 UID:the-martech-summit-paris-2027-2027-04-21@marketinginaction.xyz

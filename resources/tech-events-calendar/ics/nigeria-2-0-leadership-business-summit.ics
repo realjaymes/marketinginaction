@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Nigeria 2.0 Leadership Business Summit
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:nigeria-2-0-leadership-business-summit-2027-03-15@marketinginaction.xyz
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Nigeria 2.0 Leadership Business Summit
+LOCATION:Eko Convention Centre\, Lagos\, Nigeria
+DESCRIPTION:A business and technology summit featuring AI adoption\, fintech innovation\, startup exhibitions and investor pitch competitions. Nigeria 2.0 Summit 2027 https://www.nlbs.com.ng/technology/?utm_source=chatgpt.com
+URL:https://www.nlbs.com.ng/technology/?utm_source=chatgpt.com
+END:VEVENT
+END:VCALENDAR
