@@ -1,6 +1,6 @@
 {
   "source": "Exported from the MIA Notion calendar on 2026-10-20, then researched and verified on official pages.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "count": 89,
   "items": [
     {
@@ -1086,7 +1086,7 @@
       "name": "National Summit and Exhibition on the Orange Economy 2026",
       "start_date": "2026-12-08",
       "end_date": "2026-12-10",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://orangeeconomysummitandexhibition.com/?utm_source=chatgpt.com",
       "verified": "2026-10-26",
       "website": "https://orangeeconomysummitandexhibition.com/?utm_source=chatgpt.com",
@@ -1504,7 +1504,7 @@
       "name": "GITEX Global 2026",
       "start_date": "2026-12-07",
       "end_date": "2026-12-11",
-      "status": "scheduled",
+      "status": "past-awaiting-next",
       "date_source": "https://www.gitex.com/?utm_source=chatgpt.com",
       "verified": "2026-11-10",
       "website": "https://www.gitex.com/?utm_source=chatgpt.com",

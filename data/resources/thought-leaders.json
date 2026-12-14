@@ -1,7 +1,7 @@
 {
   "source": "https://www.notion.so/realjaymes/207a6d41709c80e78e22e94c52270e89",
   "exported": "2026-10-20",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "count": 75,
   "items": [
     {
@@ -53,7 +53,12 @@
       "profile_source": "https://adia.substack.com/about",
       "headshot": "img/adia-sowho.jpg",
       "headshot_source": "x:@adiaspeaks",
-      "feed_url": "https://adia.substack.com/feed"
+      "feed_url": "https://adia.substack.com/feed",
+      "latest_post": {
+        "title": "The Reminder Is the Standard",
+        "url": "https://adia.substack.com/p/the-reminder-is-the-standard",
+        "date": "2026-09-10"
+      }
     },
     {
       "notion_id": "207a6d41-709c-80bc-9793-ec5df2dc5142",
@@ -78,9 +83,9 @@
       "headshot_source": "x:@alexanderestner",
       "feed_url": "https://www.mrrunlocked.com/feed",
       "latest_post": {
-        "title": "Your sales calls already know your ICP and positioning",
-        "url": "https://www.mrrunlocked.com/p/sales-calls-icp-positioning",
-        "date": "2026-11-29"
+        "title": "My 7 hottest B2B SaaS GTM predictions for 2027",
+        "url": "https://www.mrrunlocked.com/p/my-7-hottest-b2b-saas-gtm-predictions",
+        "date": "2026-12-13"
       }
     },
     {
@@ -319,9 +324,9 @@
       "headshot_source": "x:@onecaseman",
       "feed_url": "https://www.caseyaccidental.com/feed",
       "latest_post": {
-        "title": "Copying Cope",
-        "url": "https://www.caseyaccidental.com/p/copying-cope",
-        "date": "2026-11-04"
+        "title": "New Podcast Interview with Applied Wizardry",
+        "url": "https://www.caseyaccidental.com/p/new-podcast-interview-with-applied",
+        "date": "2026-12-08"
       }
     },
     {
@@ -349,9 +354,9 @@
       "headshot_source": "x:@mercertweets",
       "feed_url": "https://measureu.com/rss.xml",
       "latest_post": {
-        "title": "Google Analytics Bot Filtering Falls Short: How to Detect AI Agents and Sophisticated Bots",
-        "url": "https://measureu.com/ga4-bot-filtering/",
-        "date": "2026-12-02"
+        "title": "How to Build a Self-Measuring Website with Claude AI, Astro, GitHub, and Cloudflare",
+        "url": "https://measureu.com/self-measuring-website/",
+        "date": "2026-12-09"
       }
     },
     {
@@ -460,9 +465,9 @@
       "headshot_source": "x:@danhockenmaier",
       "feed_url": "https://www.danhock.co/feed",
       "latest_post": {
-        "title": "Introducing StrategyBench",
-        "url": "https://www.danhock.co/p/strategy-bench",
-        "date": "2026-11-24"
+        "title": "Agentic commerce is not for normal people yet",
+        "url": "https://www.danhock.co/p/agentic-commerce",
+        "date": "2026-12-09"
       }
     },
     {
@@ -514,7 +519,12 @@
       "company": "In case you missed it",
       "one_liner": "Curates a weekly list of advertising and marketing picks.",
       "profile_source": "https://domenicoloperfido.substack.com/about",
-      "feed_url": "https://domenicoloperfido.substack.com/feed"
+      "feed_url": "https://domenicoloperfido.substack.com/feed",
+      "latest_post": {
+        "title": "In Case I Missed It",
+        "url": "https://domenicoloperfido.substack.com/p/in-case-i-missed-it",
+        "date": "2026-12-13"
+      }
     },
     {
       "notion_id": "207a6d41-709c-80ba-8f2b-ed56562bbede",
@@ -537,7 +547,12 @@
       "headshot_source": "headshot_url",
       "role": "Writer",
       "company": "Do Epic Sht",
-      "feed_url": "https://doepicsht.substack.com/feed"
+      "feed_url": "https://doepicsht.substack.com/feed",
+      "latest_post": {
+        "title": "Introducing Epic Next: A First Principles Reset",
+        "url": "https://doepicsht.substack.com/p/introducing-epic-next-a-first-principles",
+        "date": "2026-12-06"
+      }
     },
     {
       "notion_id": "207a6d41-709c-80ae-810f-c18c480f20c0",
@@ -592,9 +607,9 @@
       "headshot_source": "x:@emilykramer",
       "feed_url": "https://newsletter.mkt1.co/feed",
       "latest_post": {
-        "title": "New in the MKT1 MCP: Budget, forecast & creator brief skills",
-        "url": "https://newsletter.mkt1.co/p/mkt1-mcp-changelog-december-2026",
-        "date": "2026-12-02"
+        "title": "How to build a brand when your product is “invisible”",
+        "url": "https://newsletter.mkt1.co/p/invisible-products-part-1",
+        "date": "2026-12-09"
       }
     },
     {
@@ -767,7 +782,12 @@
       "profile_source": "https://www.gregisenberg.com/",
       "headshot": "img/greg-isenberg.jpg",
       "headshot_source": "x:@gregisenberg",
-      "feed_url": "https://latecheckout.substack.com/feed"
+      "feed_url": "https://latecheckout.substack.com/feed",
+      "latest_post": {
+        "title": "The Guide to Faceless Brands",
+        "url": "https://latecheckout.substack.com/p/the-guide-to-faceless-brands",
+        "date": "2023-10-22"
+      }
     },
     {
       "notion_id": "207a6d41-709c-8085-9f7a-d4598bc5855b",
@@ -823,9 +843,9 @@
       "company": "Product Market Fit",
       "feed_url": "https://www.productmarketfit.tech/feed",
       "latest_post": {
-        "title": "How to Train Your Own AI Model: The Complete Founder's Guide",
-        "url": "https://www.productmarketfit.tech/p/how-to-train-your-own-ai-model",
-        "date": "2026-12-07"
+        "title": "The AI Roll-Up Playbook: How to Buy Old, Profitable SaaS and Rebuild It With AI",
+        "url": "https://www.productmarketfit.tech/p/the-ai-roll-up-playbook",
+        "date": "2026-12-14"
       }
     },
     {
@@ -933,7 +953,12 @@
       "profile_source": "https://maven.com/gtme-school",
       "headshot": "img/jared-waxman.jpg",
       "headshot_source": "x:@jaredwaxman",
-      "feed_url": "https://gtmengineerschool.substack.com/feed"
+      "feed_url": "https://gtmengineerschool.substack.com/feed",
+      "latest_post": {
+        "title": "Pulse #51: agents get a price and a grade",
+        "url": "https://gtmengineerschool.substack.com/p/pulse-51-agents-get-a-price-and-a",
+        "date": "2026-12-10"
+      }
     },
     {
       "notion_id": "207a6d41-709c-8037-8d2f-cd9551f4b617",
@@ -1033,7 +1058,12 @@
       "profile_source": "https://www.jwby.co/",
       "headshot": "img/jonathan-yagel.jpg",
       "headshot_source": "x:@jwby",
-      "feed_url": "https://jwby.substack.com/feed"
+      "feed_url": "https://jwby.substack.com/feed",
+      "latest_post": {
+        "title": "1, #213 - Never-Betters, Better-Nevers, Ever-Wasers",
+        "url": "https://jwby.substack.com/p/1-213-never-betters-better-nevers",
+        "date": "2026-12-13"
+      }
     },
     {
       "notion_id": "207a6d41-709c-804d-99f9-ca0f6fe226ff",
@@ -1080,9 +1110,9 @@
       "headshot_source": "x:@kevanlee",
       "feed_url": "https://newsletter.aroundthebonfire.com/feed",
       "latest_post": {
-        "title": "The sharp cost of being well-rounded",
-        "url": "https://newsletter.aroundthebonfire.com/p/the-sharp-cost-of-being-well-rounded",
-        "date": "2026-12-07"
+        "title": "We wish you a merry Venn diagram",
+        "url": "https://newsletter.aroundthebonfire.com/p/we-wish-you-a-merry-venn-diagram",
+        "date": "2026-12-14"
       }
     },
     {
@@ -1160,9 +1190,9 @@
       "headshot_source": "x:@searchbrat",
       "feed_url": "https://www.kieranflanagan.io/feed",
       "latest_post": {
-        "title": "The 2027 Marketing Playbook: The Death of Owned Marketing",
-        "url": "https://www.kieranflanagan.io/p/the-2027-marketing-playbook-the-death",
-        "date": "2026-11-13"
+        "title": "Building an AI Native Marketing Team at Viktor.com",
+        "url": "https://www.kieranflanagan.io/p/building-an-ai-native-marketing-team",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1190,9 +1220,9 @@
       "headshot_source": "x:@poyark",
       "feed_url": "https://rss.beehiiv.com/feeds/ypPdTTDhTZ.xml",
       "latest_post": {
-        "title": "Why B2B is betting on Meta",
-        "url": "https://www.growthunhinged.com/p/b2b-meta-ad-playbook",
-        "date": "2026-12-06"
+        "title": "Inside Gamma's creator playbook",
+        "url": "https://www.growthunhinged.com/p/gamma-creator-playbook",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1295,9 +1325,9 @@
       "headshot_source": "x:@majavoje",
       "feed_url": "https://knowledge.gtmstrategist.com/feed",
       "latest_post": {
-        "title": "The Cheapest Pipeline Is the One You Already Paid For",
-        "url": "https://knowledge.gtmstrategist.com/p/clickup-pipeline-recovery-speed-to-lead",
-        "date": "2026-12-04"
+        "title": "Stand Out in the Sea of AI Sameness",
+        "url": "https://knowledge.gtmstrategist.com/p/differentiate-b2b-product-ai",
+        "date": "2026-12-11"
       }
     },
     {
@@ -1355,7 +1385,12 @@
       "profile_source": "http://michaelsaruggia.com",
       "headshot": "img/michael-saruggia.jpg",
       "headshot_source": "x:@michaelsaruggia",
-      "feed_url": "https://claygtmengineering.substack.com/feed"
+      "feed_url": "https://claygtmengineering.substack.com/feed",
+      "latest_post": {
+        "title": "How to use Clay & AI for Segmentation",
+        "url": "https://claygtmengineering.substack.com/p/how-to-use-clay-and-ai-for-segmentation",
+        "date": "2024-10-16"
+      }
     },
     {
       "notion_id": "207a6d41-709c-800a-b1ac-c3a89bb30dd0",
@@ -1401,9 +1436,9 @@
       "headshot_source": "x:@neilpatel",
       "feed_url": "https://neilpatel.com/feed/",
       "latest_post": {
-        "title": "The Authority Paradox: How Smaller Brands Can Win the Game of GEO",
-        "url": "https://neilpatel.com/blog/smaller-brands-geo/",
-        "date": "2026-12-02"
+        "title": "How to Get Your Videos on TikTok’s For You Page (FYP)",
+        "url": "https://neilpatel.com/blog/tiktok-fyp-2/",
+        "date": "2026-12-14"
       }
     },
     {
@@ -1484,7 +1519,12 @@
       "profile_source": "https://www.peaceitimi.com/",
       "headshot": "img/peace-itimi.jpg",
       "headshot_source": "x:@peaceitimi",
-      "feed_url": "https://peaceitimi.substack.com/feed"
+      "feed_url": "https://peaceitimi.substack.com/feed",
+      "latest_post": {
+        "title": "Starting",
+        "url": "https://peaceitimi.substack.com/p/starting",
+        "date": "2026-01-27"
+      }
     },
     {
       "notion_id": "207a6d41-709c-8087-8da6-d42d688a60dd",
@@ -1509,9 +1549,9 @@
       "headshot_source": "x:@petergyang",
       "feed_url": "https://creatoreconomy.so/feed",
       "latest_post": {
-        "title": "How I Built the Most AI-Pilled Company in the World | Jacob Sansbury",
-        "url": "https://creatoreconomy.so/p/how-i-built-the-most-ai-pilled-company-jacob-sansbury",
-        "date": "2026-12-06"
+        "title": "Linear CEO on Why Software Factories Miss the Point | Karri Saarinen",
+        "url": "https://creatoreconomy.so/p/linears-ceo-on-why-software-factories-miss-the-point-karri-saarinen",
+        "date": "2026-12-13"
       }
     },
     {
@@ -1535,7 +1575,12 @@
       "profile_source": "https://moxiegtm.substack.com/about",
       "headshot": "img/richard-purcell.jpg",
       "headshot_source": "x:@moxiegtm",
-      "feed_url": "https://moxiegtm.substack.com/feed"
+      "feed_url": "https://moxiegtm.substack.com/feed",
+      "latest_post": {
+        "title": "How to combine the two highest performing channels: warm intros and in-person events",
+        "url": "https://moxiegtm.substack.com/p/how-to-combine-the-two-highest-performing",
+        "date": "2026-12-11"
+      }
     },
     {
       "notion_id": "207a6d41-709c-800d-abe6-e523de849a48",
@@ -1603,7 +1648,12 @@
       "headshot_url": "https://substack-post-media.s3.amazonaws.com/public/images/4df84eb2-227f-435e-913c-4210fe339229_1203x1203.png",
       "headshot": "img/ruben-hassid.jpg",
       "headshot_source": "headshot_url",
-      "feed_url": "https://ruben.substack.com/feed"
+      "feed_url": "https://ruben.substack.com/feed",
+      "latest_post": {
+        "title": "The prompt to catch the apps recording your screen (without your permission)",
+        "url": "https://ruben.substack.com/p/the-prompt-to-catch-the-apps-recording",
+        "date": "2026-12-14"
+      }
     },
     {
       "notion_id": "296a6d41-709c-80a5-9c80-c124b9a0c1dd",
@@ -1652,9 +1702,9 @@
       "headshot_source": "x:@thisissethsblog",
       "feed_url": "https://seths.blog/feed/",
       "latest_post": {
-        "title": "The way we talk about invisible systems",
-        "url": "https://seths.blog/2026/12/the-way-we-talk-about-invisible-systems/",
-        "date": "2026-12-07"
+        "title": "The selector myth",
+        "url": "https://seths.blog/2026/12/the-selector-myth/",
+        "date": "2026-12-14"
       }
     },
     {
@@ -1713,9 +1763,9 @@
       "headshot_source": "x:@tomorbach",
       "feed_url": "https://www.marketingideas.com/feed",
       "latest_post": {
-        "title": "Spotify’s twin idea was really, REALLY clever 🧠",
-        "url": "https://www.marketingideas.com/p/spotifys-twin-idea-was-really-really",
-        "date": "2026-12-07"
+        "title": "Steal the flywheel behind my 150,000-subscriber newsletter 🛞",
+        "url": "https://www.marketingideas.com/p/steal-the-flywheel-behind-my-150000",
+        "date": "2026-12-14"
       }
     },
     {
@@ -1742,7 +1792,12 @@
       "profile_source": "http://vec.studio",
       "headshot": "img/victor-eduoh.jpg",
       "headshot_source": "x:@v_eduoh",
-      "feed_url": "https://productledstorytelling.substack.com/feed"
+      "feed_url": "https://productledstorytelling.substack.com/feed",
+      "latest_post": {
+        "title": "What Countless Rewrites of Laand’s B2B Story Taught Me About the Hardest Job Left",
+        "url": "https://productledstorytelling.substack.com/p/what-countless-rewrites-of-laands",
+        "date": "2026-12-04"
+      }
     },
     {
       "notion_id": "207a6d41-709c-804c-8509-c35154b7eb71",
@@ -1766,9 +1821,9 @@
       "headshot_source": "x:@wes_bush",
       "feed_url": "https://productled.com/blog/rss.xml",
       "latest_post": {
-        "title": "Generosity Wins",
-        "url": "https://productled.com/blog/generosity-wins",
-        "date": "2026-12-04"
+        "title": "The one meeting you need to 2x your growth rate",
+        "url": "https://productled.com/blog/the-one-meeting-you-need-to-2x-your-growth-rate",
+        "date": "2026-12-14"
       }
     },
     {
@@ -1793,7 +1848,12 @@
       "profile_source": "https://knowyourgrowth.substack.com/about",
       "headshot": "img/yash-tekriwal.jpg",
       "headshot_source": "x:@yash_tek",
-      "feed_url": "https://knowyourgrowth.substack.com/feed"
+      "feed_url": "https://knowyourgrowth.substack.com/feed",
+      "latest_post": {
+        "title": "Selling through Private Equity: The Myths & Mechanics",
+        "url": "https://knowyourgrowth.substack.com/p/selling-through-private-equity-the",
+        "date": "2026-11-16"
+      }
     },
     {
       "notion_id": "",
@@ -1893,9 +1953,9 @@
       "x_verified": true,
       "feed_url": "https://jayyanginspires.com/rss.xml",
       "latest_post": {
-        "title": "A few life updates :)",
-        "url": "https://jayyanginspires.com/essays/a-few-life-updates",
-        "date": "2026-12-07"
+        "title": "I have a gift for you...",
+        "url": "https://jayyanginspires.com/essays/i-have-a-gift-for-you",
+        "date": "2026-11-07"
       },
       "headshot": "img/jay-yang.jpg",
       "headshot_source": "x:@Jayyanginspires"
