@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270303
 DTEND;VALUE=DATE:20270306
 SUMMARY:Lagos Finance Summit 2027
 LOCATION:Landmark Event Centre\, Victoria Island\, Lagos\, Nigeria
-DESCRIPTION:A finance and fintech summit connecting banks\, payment companies\, technology providers\, investors and financial industry executives. [Lagos Finance Summit](https://lfsevents.com/) https://lfsevents.com/?utm_source=chatgpt.com
-URL:https://lfsevents.com/?utm_source=chatgpt.com
+DESCRIPTION:A finance and fintech summit connecting banks\, payment companies\, technology providers\, investors and financial industry executives. https://lfsevents.com/
+URL:https://lfsevents.com/
 END:VEVENT
 END:VCALENDAR

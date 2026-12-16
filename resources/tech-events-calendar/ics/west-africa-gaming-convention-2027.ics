@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270428
 DTEND;VALUE=DATE:20270502
 SUMMARY:West Africa Gaming Convention 2027
 LOCATION:Four Points by Sheraton\, Oriental Hotel and Fahrenheit\, Victoria Island\, Lagos\, Nigeria
-DESCRIPTION:A gaming industry convention bringing together game developers\, esports businesses\, creators\, publishers\, investors and gaming technology companies. [WAGCON 2027](https://wagconvention.com/) https://wagconvention.com/?utm_source=chatgpt.com
-URL:https://wagconvention.com/?utm_source=chatgpt.com
+DESCRIPTION:A gaming industry convention bringing together game developers\, esports businesses\, creators\, publishers\, investors and gaming technology companies. https://wagconvention.com/
+URL:https://wagconvention.com/
 END:VEVENT
 END:VCALENDAR

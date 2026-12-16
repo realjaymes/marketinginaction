@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270618
 SUMMARY:Web Summit Rio 2027
 LOCATION:Riocentro\, Rio de Janeiro\, Brazil
-DESCRIPTION:A global technology conference connecting Latin American startups with international investors\, founders and media. About Web Summit https://rio.websummit.com/?utm_source=chatgpt.com
-URL:https://rio.websummit.com/?utm_source=chatgpt.com
+DESCRIPTION:A global technology conference connecting Latin American startups with international investors\, founders and media. About Web Summit https://rio.websummit.com/
+URL:https://rio.websummit.com/
 END:VEVENT
 END:VCALENDAR

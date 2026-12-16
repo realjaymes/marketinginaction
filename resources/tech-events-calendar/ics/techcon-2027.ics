@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270306
 SUMMARY:TechCon 2027
 LOCATION:The Avenue\, V&A Waterfront\, Cape Town\, South Africa
-DESCRIPTION:A technology conference exploring artificial intelligence\, tokenized assets\, financial innovation and emerging digital infrastructure. [TechCon](https://www.techcon.tech/?utm_source=chatgpt.com) https://www.techcon.tech/?utm_source=chatgpt.com
-URL:https://www.techcon.tech/?utm_source=chatgpt.com
+DESCRIPTION:A technology conference exploring artificial intelligence\, tokenized assets\, financial innovation and emerging digital infrastructure. https://www.techcon.tech/
+URL:https://www.techcon.tech/
 END:VEVENT
 END:VCALENDAR

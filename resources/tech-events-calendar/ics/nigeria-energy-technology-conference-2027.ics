@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270326
 SUMMARY:Nigeria Energy Technology Conference 2027
 LOCATION:Oriental Hotel\, Victoria Island\, Lagos\, Nigeria
-DESCRIPTION:A technology and energy conference exploring AI\, digital transformation\, renewable energy innovation and investment opportunities across Africa's energy sector. [NETCON](https://www.netcon.ng/) https://www.netcon.ng/?utm_source=chatgpt.com
-URL:https://www.netcon.ng/?utm_source=chatgpt.com
+DESCRIPTION:A technology and energy conference exploring AI\, digital transformation\, renewable energy innovation and investment opportunities across Africa's energy sector. https://www.netcon.ng/
+URL:https://www.netcon.ng/
 END:VEVENT
 END:VCALENDAR

@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:The MarTech Summit Berlin 2027
 LOCATION:Grand Hyatt Berlin\, Berlin\, Germany
-DESCRIPTION:A marketing technology summit covering AI agents\, marketing automation\, customer data\, attribution\, lifecycle marketing and customer experience. [The MarTech Summit](https://themartechsummit.com/berlin) https://themartechsummit.com/berlin?utm_source=chatgpt.com
-URL:https://themartechsummit.com/berlin?utm_source=chatgpt.com
+DESCRIPTION:A marketing technology summit covering AI agents\, marketing automation\, customer data\, attribution\, lifecycle marketing and customer experience. https://themartechsummit.com/berlin
+URL:https://themartechsummit.com/berlin
 END:VEVENT
 END:VCALENDAR

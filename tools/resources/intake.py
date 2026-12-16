@@ -88,9 +88,26 @@ def table_rows(md, after=None):
     return out
 
 
+def clean_url(url):
+    """Drop tracking parameters (utm_*, ChatGPT adds utm_source=chatgpt.com to every link it cites)."""
+    if not url or "?" not in url:
+        return url
+    base, _, rest = url.partition("?")
+    query, hash_, frag = rest.partition("#")
+    keep = [q for q in query.split("&") if q and not q.lower().startswith("utm_")]
+    return base + ("?" + "&".join(keep) if keep else "") + (hash_ + frag)
+
+
+def clean_text(text):
+    """Strip ChatGPT citation chips like [Social Media Examiner+1](https://...) and bare links from report prose."""
+    t = re.sub(r"\s*\[[^\]]*\]\(https?://[^)]*\)", "", text or "")
+    t = re.sub(r"\s*\(?https?://\S+", "", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 def link_of(cell):
     m = re.search(r"\((https?://[^)\s]+)\)", cell or "") or re.search(r"https?://[^\s|)>\]]+", cell or "")
-    return (m.group(1) if m and m.lastindex else m.group(0)) if m else ""
+    return clean_url((m.group(1) if m and m.lastindex else m.group(0)) if m else "")
 
 
 def pick(row, *keys):
@@ -146,7 +163,7 @@ def events_from(files, log):
             item = {"slug": slug(name), "name": name, **row, "city": pick(r, "city") or None, "country": country or None,
                     "venue": pick(r, "venue") or None, "format": fmt, "event_type": TYPES.get(pick(r, "type").lower().strip(), "Conference"),
                     "tickets": link_of(pick(r, "ticket")) or None, "organiser": pick(r, "organiser", "organizer") or None,
-                    "description": pick(r, "what", "description") or None, "mia_event": False,
+                    "description": clean_text(pick(r, "what", "description")) or None, "mia_event": False,
                     "region": "africa" if country.lower() in AFRICA else "global", "origin": "chatgpt"}
             if any(i["slug"] == item["slug"] for i in d["items"]):
                 item["slug"] += f"-{s_.year}"

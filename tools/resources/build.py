@@ -80,6 +80,10 @@ def validate_events(d):
             v = i.get(k)
             if v and not re.match(r"https?://[^\s]+$", v):
                 errs.append(f"{s}: {k} is not a link: {v}")
+            if v and re.search(r"[?&]utm_", v):
+                errs.append(f"{s}: {k} carries tracking parameters: {v}")
+        if re.search(r"https?://|\]\(", i.get("description") or ""):
+            errs.append(f"{s}: description contains a link or citation markup")
     return errs
 
 
@@ -312,7 +316,7 @@ def events_files():
         .ev-mia .ev-tag:nth-child(2) {{ background: var(--blue); }}
         .ev-name {{ font-size: 20px; margin: 0 0 4px; }}
         .ev-meta {{ font-weight: 800; margin: 0 0 6px; color: var(--ink); }}
-        .ev-desc, .ev-note, .ev-org {{ margin: 0 0 6px; color: var(--muted); line-height: 1.55; }}
+        .ev-desc, .ev-note, .ev-org {{ margin: 0 0 6px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }}
         .ev-org {{ font-style: italic; font-size: 14px; }}
         .ev-links {{ display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: auto; padding-top: 8px; }}
         .ev-link {{ font-weight: 800; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }}

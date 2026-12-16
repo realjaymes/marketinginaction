@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270624
 DTEND;VALUE=DATE:20270625
 SUMMARY:The MarTech Summit Amsterdam 2027
 LOCATION:To be announced\, Amsterdam\, Netherlands
-DESCRIPTION:A European marketing technology summit connecting marketing\, CRM\, customer experience and data leaders to discuss technology-driven growth. [The MarTech Summit](https://themartechsummit.com/summit-dates/) https://themartechsummit.com/summit-dates/?utm_source=chatgpt.com
-URL:https://themartechsummit.com/summit-dates/?utm_source=chatgpt.com
+DESCRIPTION:A European marketing technology summit connecting marketing\, CRM\, customer experience and data leaders to discuss technology-driven growth. https://themartechsummit.com/summit-dates/
+URL:https://themartechsummit.com/summit-dates/
 END:VEVENT
 END:VCALENDAR

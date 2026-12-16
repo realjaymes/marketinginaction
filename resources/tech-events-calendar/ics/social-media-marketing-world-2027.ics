@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270404
 SUMMARY:Social Media Marketing World 2027
 LOCATION:Anaheim Convention Center\, Anaheim\, United States
-DESCRIPTION:A global marketing conference covering social media strategy\, AI marketing\, content creation\, audience growth and customer acquisition. [Social Media Examiner+1](https://www.socialmediaexaminer.com/smmworld/about/?utm_source=chatgpt.com) https://www.socialmediaexaminer.com/smmworld/?utm_source=chatgpt.com
-URL:https://www.socialmediaexaminer.com/smmworld/?utm_source=chatgpt.com
+DESCRIPTION:A global marketing conference covering social media strategy\, AI marketing\, content creation\, audience growth and customer acquisition. https://www.socialmediaexaminer.com/smmworld/
+URL:https://www.socialmediaexaminer.com/smmworld/
 END:VEVENT
 END:VCALENDAR

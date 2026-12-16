@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20271116
 DTEND;VALUE=DATE:20271119
 SUMMARY:Africa Tech Festival
 LOCATION:Cape Town International Convention Centre\, Cape Town\, South Africa
-DESCRIPTION:Telecoms\, AI\, cybersecurity\, startups and digital transformation show in Cape Town. https://africatechfestival.com/?utm_source=chatgpt.com
-URL:https://africatechfestival.com/?utm_source=chatgpt.com
+DESCRIPTION:Telecoms\, AI\, cybersecurity\, startups and digital transformation show in Cape Town. https://africatechfestival.com/
+URL:https://africatechfestival.com/
 END:VEVENT
 END:VCALENDAR

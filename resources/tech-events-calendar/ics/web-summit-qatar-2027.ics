@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270204
 SUMMARY:Web Summit Qatar 2027
 LOCATION:Doha Exhibition and Convention Center\, Doha\, Qatar
-DESCRIPTION:A major international technology conference connecting startups\, investors\, global technology companies and business leaders. [Web Summit Qatar\, Doha](https://qatar.websummit.com/?utm_source=chatgpt.com) https://qatar.websummit.com/?utm_source=chatgpt.com
-URL:https://qatar.websummit.com/?utm_source=chatgpt.com
+DESCRIPTION:A major international technology conference connecting startups\, investors\, global technology companies and business leaders. https://qatar.websummit.com/
+URL:https://qatar.websummit.com/
 END:VEVENT
 END:VCALENDAR

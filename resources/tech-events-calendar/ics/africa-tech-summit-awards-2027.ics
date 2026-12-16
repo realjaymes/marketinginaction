@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Africa Tech Summit Awards 2027
 LOCATION:Sarit Expo Centre\, Nairobi\, Kenya
-DESCRIPTION:An awards programme recognising African technology companies and innovators across fintech\, AI\, health technology and climate technology. [Africa Tech Summit](https://www.africatechsummit.com/awards/?utm_source=chatgpt.com) https://www.africatechsummit.com/awards/?utm_source=chatgpt.com
-URL:https://www.africatechsummit.com/awards/?utm_source=chatgpt.com
+DESCRIPTION:An awards programme recognising African technology companies and innovators across fintech\, AI\, health technology and climate technology. https://www.africatechsummit.com/awards/
+URL:https://www.africatechsummit.com/awards/
 END:VEVENT
 END:VCALENDAR

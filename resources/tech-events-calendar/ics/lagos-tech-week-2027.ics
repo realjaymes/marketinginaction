@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270621
 SUMMARY:Lagos Tech Week 2027
 LOCATION:To be announced\, Lagos\, Nigeria
-DESCRIPTION:A week-long technology gathering connecting founders\, investors\, developers\, enterprises and policymakers across AI\, fintech\, cybersecurity and digital innovation. [Lagos Tech Week](https://lagostechweek.ng/) https://lagostechweek.ng/?utm_source=chatgpt.com
-URL:https://lagostechweek.ng/?utm_source=chatgpt.com
+DESCRIPTION:A week-long technology gathering connecting founders\, investors\, developers\, enterprises and policymakers across AI\, fintech\, cybersecurity and digital innovation. https://lagostechweek.ng/
+URL:https://lagostechweek.ng/
 END:VEVENT
 END:VCALENDAR

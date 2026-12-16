@@ -11,7 +11,7 @@ DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270506
 SUMMARY:OMR Festival 2027
 LOCATION:Hamburg Messe\, Hamburg\, Germany
-DESCRIPTION:A major European digital marketing festival featuring marketing technology\, AI\, ecommerce\, creator economy discussions and business networking. [OMR](https://omr.com/en/events/festival/?utm_source=chatgpt.com) https://omr.com/en/events/festival/?utm_source=chatgpt.com
-URL:https://omr.com/en/events/festival/?utm_source=chatgpt.com
+DESCRIPTION:A major European digital marketing festival featuring marketing technology\, AI\, ecommerce\, creator economy discussions and business networking. https://omr.com/en/events/festival/
+URL:https://omr.com/en/events/festival/
 END:VEVENT
 END:VCALENDAR
