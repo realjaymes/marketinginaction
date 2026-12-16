@@ -27,14 +27,14 @@ var HEADERS = ['Timestamp', 'Niche', 'Business', 'Name', 'Phone', 'Email', 'ZIP'
 
 // Sheet tab name -> page slug on marketinginaction.xyz/acquisition/[slug]/example/
 var SLUGS = {
-  'Home Care': 'home-care', 'ADU Builders': 'adu-builders', 'Basement Waterproofing': 'basement-waterproofing',
+  'Home Care': 'home-care', 'ADU Builders': 'adu-builders', 'Basement Waterproofing': 'basement-waterproofing', 'Bathroom Remodeling': 'bathroom-remodeling',
   'Electrical': 'electrical', 'Excavation & Septic': 'excavation-septic', 'Fencing': 'fencing',
   'Garage Door': 'garage-door', 'Garage Floor Epoxy': 'garage-floor-epoxy', 'General Contracting': 'general-contracting',
   'HVAC Install': 'hvac', 'Handyman': 'handyman', 'Hearing Aid Practices': 'hearing-aid',
-  'Home Cleaning': 'home-cleaning', 'Junk Removal': 'junk-removal', 'Landscaping': 'landscaping',
+  'Home Cleaning': 'home-cleaning', 'Junk Removal': 'junk-removal', 'Kitchen Remodeling': 'kitchen-remodeling', 'Landscaping': 'landscaping',
   'Medspa': 'medspa', 'Moving Services': 'moving', 'Painting': 'painting', 'Pest Control': 'pest-control',
   'Pet Waste Removal': 'pet-waste-removal', 'Plumbing': 'plumbing', 'Pool Service': 'pool-service',
-  'Pressure Washing': 'pressure-washing', 'Restaurants': 'restaurants', 'Roofing': 'roofing',
+  'Pressure Washing': 'pressure-washing', 'Restaurants': 'restaurants', 'Roofing': 'roofing', 'Siding': 'siding',
   'Spray Foam Insulation': 'spray-foam', 'Waste Management': 'waste-management', 'Water Treatment': 'water-treatment'
 };
 
