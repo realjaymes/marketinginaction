@@ -16,19 +16,19 @@
       "kind": "event-date-unconfirmed",
       "slug": "west-africa-gaming-convention-2027",
       "name": "West Africa Gaming Convention 2027",
-      "message": "Its page no longer shows 2027-04-28. Check whether the date moved: https://wagconvention.com/?utm_source=chatgpt.com"
+      "message": "Its page no longer shows 2027-04-28. Check whether the date moved: https://wagconvention.com/"
     },
     {
       "kind": "event-date-unconfirmed",
       "slug": "atinuda-7-0",
       "name": "Atinuda 7.0",
-      "message": "Its page no longer shows 2027-10-06. Check whether the date moved: https://www.atinuda.africa/?utm_source=chatgpt.com"
+      "message": "Its page no longer shows 2027-10-06. Check whether the date moved: https://www.atinuda.africa/"
     },
     {
       "kind": "event-date-unconfirmed",
       "slug": "techcon-2027",
       "name": "TechCon 2027",
-      "message": "Its page no longer shows 2027-02-28. Check whether the date moved: https://www.techcon.tech/?utm_source=chatgpt.com"
+      "message": "Its page no longer shows 2027-02-28. Check whether the date moved: https://www.techcon.tech/"
     }
   ],
   "tools": [
