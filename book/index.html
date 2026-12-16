@@ -692,7 +692,8 @@
                 email: email,
                 phone: phone,
                 pageUrl: window.location.href,
-                utmSource: getUtm('utm_source'),
+                // Some browsers and privacy extensions strip utm_ tags, so fall back to the referring site
+                utmSource: getUtm('utm_source') || (function(){ try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch(_) { return ''; } })(),
                 utmMedium: getUtm('utm_medium'),
                 utmCampaign: getUtm('utm_campaign'),
                 adBudget: captured.adBudget,
@@ -740,12 +741,21 @@
                 window.location.href = CALENDAR_URL;
             }, 600);
         };
+        // ?path= skips the first question when the link already knows who the visitor is
+        // (jamespraise.xyz/learn/ sends business, mmo, dollar or marketer).
         try {
-            if (new URLSearchParams(window.location.search).get('path') === 'dollar') {
-                var r = document.querySelector('input[name="intent"][value="dollar"]');
+            var PATHS = {
+                business: { intent: 'business-owner', go: function() { show('step2biz'); } },
+                mmo:      { intent: 'make-money-online', go: function() { showRec('dime'); } },
+                dollar:   { intent: 'dollar', go: function() { show('step2dollar'); } },
+                marketer: { intent: 'marketer', go: function() { showRec('bootcamp'); } }
+            };
+            var p = PATHS[new URLSearchParams(window.location.search).get('path')];
+            if (p) {
+                var r = document.querySelector('input[name="intent"][value="' + p.intent + '"]');
                 if (r) { r.checked = true; r.closest('.book-radio').classList.add('book-radio--checked'); }
-                captured.intent = 'dollar';
-                show('step2dollar');
+                captured.intent = p.intent;
+                p.go();
             }
         } catch(_) {}
     })();
