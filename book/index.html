@@ -106,22 +106,9 @@
         .book-header__inner{display:flex;align-items:center;justify-content:space-between;min-height:66px}
         .book-header__logo{display:inline-flex;align-items:center;line-height:0}
         .book-header__logo-img{height:28px;width:auto;display:block}
-        .book-header__nav{display:flex;align-items:center;gap:8px}
-        .book-header__divider{display:none}
-        .book-header__link{
-            font-size:.86rem; font-weight:800; color:var(--ink);
-            background:var(--white); border:2px solid var(--ink); border-radius:999px;
-            padding:6px 15px; min-height:38px; display:inline-flex; align-items:center;
-            transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out;
-        }
-        .book-header__link:hover{background:var(--ink);color:#fff}
-        .book-header__link:active{transform:scale(.96)}
-        .book-header__link:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
         @media (max-width:520px){
             .book-header__logo-img{height:24px}
             .book-header__inner{gap:10px;padding-top:8px;padding-bottom:8px}
-            .book-header__nav{gap:6px}
-            .book-header__link{font-size:.78rem;padding:5px 11px;min-height:34px}
         }
 
         .book-main{
@@ -236,14 +223,10 @@
 
     <header class="book-header">
         <div class="container book-header__inner">
-            <a href="/" class="book-header__logo" aria-label="Marketing In Action — home">
+            <!-- Logo only, not a link, and no nav: the router keeps visitors on one path -->
+            <span class="book-header__logo">
                 <img src="/assets/mia-logo.svg" alt="Marketing In Action" class="book-header__logo-img">
-            </a>
-            <nav class="book-header__nav">
-                <a href="/academy/sme/" class="book-header__link">Business Owners</a>
-                <span class="book-header__divider" aria-hidden="true"></span>
-                <a href="/academy/" class="book-header__link">Marketers</a>
-            </nav>
+            </span>
         </div>
     </header>
 
