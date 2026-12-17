@@ -24,6 +24,7 @@ PAGES = [
     ("academy/dime",                "DIME (Digital Income Made Easy)"),
     ("academy/dime-masterclass",    "DIME Masterclass"),
     ("academy/dime-dfy",            "DIME Done-For-You"),
+    ("academy/dollar-blueprint",    "The Dollar Offer Blueprint"),
     ("academy/pmm-course",          "Complete Product Marketing Course"),
     ("academy/tech-sales",          "Complete Tech Sales Course"),
     ("academy/growth-handbook",     "Complete Growth Marketing Handbook"),

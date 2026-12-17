@@ -6,10 +6,11 @@ price edit. Do not hand-edit this file.
 
 | Product | Price | Page |
 |---|---|---|
-| Product & Growth Marketing with AI Bootcamp | Pro ₦75,000 · Core ₦45,000 | /academy/pro-bootcamp/ |
+| Product & Growth Marketing with AI Bootcamp | ₦75,000 | /academy/pro-bootcamp/ |
 | DIME (Digital Income Made Easy) | ₦45,000 | /academy/dime/ |
 | DIME Masterclass | ₦10,000 | /academy/dime-masterclass/ |
 | DIME Done-For-You | ₦350,000 | /academy/dime-dfy/ |
+| The Dollar Offer Blueprint | — | /academy/dollar-blueprint/ |
 | Complete Product Marketing Course | ₦15,000 | /academy/pmm-course/ |
 | Complete Tech Sales Course | ₦15,000 | /academy/tech-sales/ |
 | Complete Growth Marketing Handbook | ₦10,000 | /academy/growth-handbook/ |
@@ -25,7 +26,7 @@ price edit. Do not hand-edit this file.
 | Online Marketing Mentorship (Bundle) | ₦45,000 | /academy/sme/bundle/ |
 | The Profitable Ads Targeting Setup | ₦100,000 | /academy/sme/targeting-setup/ |
 | Online Marketing Consulting | ₦500,000/mo | /academy/sme/consulting/ |
-| SME Team Training | From ₦950,000 | /academy/sme/team-training/ |
+| SME Team Training | — | /academy/sme/team-training/ |
 
 Notes:
 - DIME founding price is ₦45,000; webinar attendees get a discounted ₦35,000.
