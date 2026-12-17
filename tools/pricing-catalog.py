@@ -15,6 +15,7 @@ Re-run after any pricing edit. Keep PRICING.md committed so skills and the vault
 read one file instead of grepping 20 pages.
 """
 import re, os, sys, glob
+import html as htmllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -49,7 +50,7 @@ PRICE_RE = re.compile(r'(?:Pro\s*' + NGN + r'\s*·\s*Core\s*' + NGN + r'|From\s*
 
 def meta_desc(html):
     m = re.search(r'<meta name="description" content="([^"]*)"', html)
-    return m.group(1) if m else ""
+    return htmllib.unescape(m.group(1)) if m else ""
 
 def extract(path):
     """Prefer the price the page's meta description ends with (authoritative

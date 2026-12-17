@@ -10,7 +10,7 @@ price edit. Do not hand-edit this file.
 | DIME (Digital Income Made Easy) | ₦45,000 | /academy/dime/ |
 | DIME Masterclass | ₦10,000 | /academy/dime-masterclass/ |
 | DIME Done-For-You | ₦350,000 | /academy/dime-dfy/ |
-| The Dollar Offer Blueprint | — | /academy/dollar-blueprint/ |
+| The Dollar Offer Blueprint | ₦20,000 | /academy/dollar-blueprint/ |
 | Complete Product Marketing Course | ₦15,000 | /academy/pmm-course/ |
 | Complete Tech Sales Course | ₦15,000 | /academy/tech-sales/ |
 | Complete Growth Marketing Handbook | ₦10,000 | /academy/growth-handbook/ |
