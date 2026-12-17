@@ -2,7 +2,7 @@
   "source": "https://www.notion.so/realjaymes/224a6d41709c8106ba43f1731bc9c3b7",
   "exported": "2026-10-20",
   "updated": "2026-12-07",
-  "count": 528,
+  "count": 529,
   "items": [
     {
       "created": "2026-10-20",
@@ -7186,6 +7186,30 @@
       ],
       "website": "https://moltsets.com/",
       "slug": "moltsets"
+    },
+    {
+      "created": "2026-12-17",
+      "last_edited": "2026-12-17",
+      "name": "Monid",
+      "overview": "Monid gives an AI agent one key to thousands of data tools from other providers, and you pay per call from a prepaid wallet. Its free tier covers LinkedIn people search, public LinkedIn profiles, and posts and comments from Reddit, TikTok, YouTube, Instagram and X.",
+      "product_type": [
+        "AI Tool"
+      ],
+      "notion_categories": [
+        "Web Data Scraping",
+        "AI Agents",
+        "Lead Generation"
+      ],
+      "use_cases": [
+        "Searching LinkedIn by title, company or location",
+        "Reading public LinkedIn profiles",
+        "Pulling posts and comments from social platforms",
+        "Giving an AI agent many data tools",
+        "Building prospect lists",
+        "Paying per call from one wallet"
+      ],
+      "website": "https://monid.ai",
+      "slug": "monid"
     },
     {
       "notion_id": "284a6d41-709c-8137-9000-e6a5e3401511",
