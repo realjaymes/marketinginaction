@@ -22,6 +22,49 @@
   var SHEET = 'https://script.google.com/macros/s/AKfycbxLVrPk0NzVImYcPVo5X_IONzaGzEmwLUpANs-OD2hMCUfMNNZ_WK6QmdSEd0venQc/exec';
   var SELAR_ONLY_PARAM = /(^|&)(coupon|ref|aff|affiliate|discount|promo)=/i;
 
+  /* Christmas half price. Until OFFER_END every buy link for these programs carries its Selar coupon, so the buyer pays half on
+   * Selar, and a strip at the top of the page says so. From OFFER_END the script does nothing here and the links go back to Bachs
+   * at list price on their own. OFFER_END is 10:59 PM Lagos on 27 December, the end time the Selar dashboard shows for the coupons. */
+  var OFFER_END = Date.parse('2026-12-27T22:59:00+01:00');
+  var OFFER = {
+    digitalincomemadeeasy: { code: 'DIME50', now: '₦22,500', was: '₦45,000' },
+    dimemasterclass: { code: 'MASTERCLASS50', now: '₦5,000', was: '₦10,000' },
+    dollarblueprint: { code: 'BLUEPRINT50', now: '₦10,000', was: '₦20,000' },
+    marketingprogram: { code: 'BOOTCAMP50', now: '₦37,500', was: '₦75,000', note: 'Bootcamp Pro' },
+    onlinemarketingbundle: { code: 'MENTORSHIP50', now: '₦22,500', was: '₦45,000' }
+  };
+  function offerFor(href) {
+    var m = /selar\.(?:com|co)\/([^/?#]+)/i.exec(href || '');
+    return m && OFFER[m[1].toLowerCase()];
+  }
+  function applyOffer() {
+    if (!(Date.now() < OFFER_END)) return;
+    var shown = null;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="selar.com"][href*="add_to_cart"]'), function (a) {
+      var o = offerFor(a.href);
+      if (!o || /[?&]coupon=/i.test(a.href)) return;
+      a.href = a.href.replace(/add_to_cart=1/i, 'add_to_cart=1&coupon=' + o.code);
+      shown = shown || o;
+    });
+    if (!shown || byId('miaXmasStrip')) return;
+    /* The coupon checkout is on Selar, so the page's trust lines say Selar while the offer runs. */
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), t;
+    while ((t = walk.nextNode())) {
+      if (t.nodeValue.indexOf('checkout on Bachs') > -1) t.nodeValue = t.nodeValue.split('checkout on Bachs').join('checkout on Selar');
+    }
+    /* The page's own announcement bar names the list price, so its text is replaced for the offer, or a bar is added when none exists. */
+    var s = document.querySelector('.announcement-bar');
+    if (!s) {
+      s = document.createElement('div');
+      s.style.cssText = 'background:#1C1C1C;color:#fff;text-align:center;font-weight:700;font-size:.9rem;line-height:1.4;padding:10px 16px;';
+      document.body.insertBefore(s, document.body.firstChild);
+    }
+    s.id = 'miaXmasStrip';
+    s.textContent = 'Christmas half price: ' + (shown.note ? shown.note + ' is ' : '') + shown.now + ' instead of ' + shown.was +
+      ' until 27 December. The discount is applied at checkout.';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyOffer); else applyOffer();
+
   /* The catalog id for a Selar buy link, or '' when the link stays on Selar. */
   function route(href) {
     var m = /selar\.(?:com|co)\/([^/?#]+)/i.exec(href || '');
