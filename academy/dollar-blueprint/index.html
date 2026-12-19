@@ -805,6 +805,19 @@ html.lb-open,html.lb-open body{overflow:hidden}
     }</style>
 <link rel="stylesheet" href="/assets/academy-app/inside-app.css?v=20261218">
 <script src="/assets/academy-app/inside-app.js?v=20261218" defer></script>
+<style id="proof-payoneer">
+/* Proof: three screenshots in a row (two contracts and the Payoneer withdrawal), the two stats in a row underneath */
+.proofgrid .pstack{grid-column:1/-1;grid-template-columns:1fr 1fr}
+@media(max-width:900px){
+ .proofgrid .pf-pay{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+ .proofgrid .pf-pay img{border-bottom:0;border-right:3px solid var(--ink)}
+}
+@media(max-width:600px){
+ .proofgrid .pf-pay{grid-column:auto;display:block}
+ .proofgrid .pf-pay img{border-right:0;border-bottom:3px solid var(--ink)}
+ .proofgrid .pstack{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KRT2BT27" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -850,8 +863,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
                     <div class="res">
                         <figure><img src="/assets/credibility/contract-3350-usd.jpg" alt="Contract screen showing a $3,350 monthly rate and a $40,200 estimated annual payment" loading="eager"><figcaption><strong>$3,350 a month</strong>This remote marketing contract paid $40,200 a year, and I earned it while living in Nigeria.</figcaption></figure>
                         <figure><img src="/assets/credibility/contract-1250-usd.jpg" alt="Contract screen showing a $1,250 semi-monthly rate and a $30,000 estimated annual payment" loading="eager"><figcaption><strong>$2,500 a month</strong>Paid as $1,250 twice a month. This contract paid $30,000 a year, and I also earned it from Nigeria.</figcaption></figure>
+                        <figure data-label="$3,642.64 withdrawal"><img src="/assets/credibility/payoneer-transfer-3642-usd.jpg" alt="Payoneer transfer receipt showing $3,642.64 sent from my USD balance to my bank account, with a $109.28 fee" loading="eager" width="870" height="790"><figcaption><strong>$3,642.64 in one withdrawal</strong>Dollars from my freelance and consulting work, moved from my Payoneer balance to my bank in Nigeria.</figcaption></figure>
                     </div>
-                    <p class="win__note">These are my own contracts and my own sales, not student results.</p>
+                    <p class="win__note">These are my own contracts, payments and sales, not student results.</p>
                 </div>
                 <div class="panel" data-p="tst">
                     <div class="tqs">
@@ -901,18 +915,19 @@ html.lb-open,html.lb-open body{overflow:hidden}
     <section id="proof">
         <div class="wrap center">
             <span class="tag">Proof</span>
-            <h2 class="t">My own contracts, earned from Nigeria.</h2>
+            <h2 class="t">My own contracts and payments, earned from Nigeria.</h2>
         </div>
         <div class="wrap">
             <div class="proofgrid">
                 <figure><a href="/assets/credibility/contract-3350-usd.jpg"><img src="/assets/credibility/contract-3350-usd.jpg" alt="Contract screen showing a $3,350 monthly rate and a $40,200 estimated annual payment" loading="lazy"></a><figcaption><strong>$3,350 a month</strong>This remote marketing contract paid $40,200 a year, and I earned it while living in Nigeria.</figcaption></figure>
                 <figure><a href="/assets/credibility/contract-1250-usd.jpg"><img src="/assets/credibility/contract-1250-usd.jpg" alt="Contract screen showing a $1,250 semi-monthly rate and a $30,000 estimated annual payment" loading="lazy"></a><figcaption><strong>$2,500 a month</strong>Paid as $1,250 twice a month. This contract paid $30,000 a year, and I also earned it from Nigeria.</figcaption></figure>
+                <figure class="pf-pay"><a href="/assets/credibility/payoneer-transfer-3642-usd.jpg"><img src="/assets/credibility/payoneer-transfer-3642-usd.jpg" alt="Payoneer transfer receipt showing $3,642.64 sent from my USD balance to my bank account, with a $109.28 fee" loading="lazy" width="870" height="790"></a><figcaption><strong>$3,642.64 in one withdrawal</strong>Dollars from my freelance and consulting work, moved from my Payoneer balance to my bank in Nigeria.</figcaption></figure>
                 <div class="pstack">
                     <div class="pstat"><strong>Over $100,000</strong><span>Over $100,000 earned across my career.</span></div>
                     <div class="pstat"><strong><span data-proof="selar_sales">835</span> sales</strong><span>I have made <span data-proof="selar_sales">835</span> sales and <span data-proof="selar_ngn">&#8358;13,063,850</span> on Selar from my digital products.</span></div>
                 </div>
             </div>
-            <p class="proofnote">These are my own contracts and my own sales, not student results. The course is new, so there are no student results yet.</p>
+            <p class="proofnote">These are my own contracts, payments and sales, not student results. The course is new, so there are no student results yet.</p>
             <p class="disc">Earnings shown are mine, earned over several years of work. They are not typical and they are not a promise of what you will earn. See the full earnings disclaimer at the <a href="#disclaimer">bottom of this page</a>.</p>
         </div>
     </section>
