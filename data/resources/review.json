@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "kind": "event-site-down",
+      "slug": "tech-unite-africa",
+      "name": "Tech Unite Africa",
+      "message": "Its site has failed 2 runs in a row (down). Mark it discontinued or give a new link."
+    },
+    {
       "kind": "event-date-unconfirmed",
       "slug": "ai-everything-kenya-gitex-kenya",
       "name": "AI Everything Kenya x GITEX Kenya",
@@ -255,6 +261,6 @@
       "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Zoho CRM | Built-in AI Agents\", now \"Zoho CRM | Top-rated Sales CRM Software by Customers\". Keep, rewrite or remove it."
     }
   ],
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-21",
   "leaders": []
 }

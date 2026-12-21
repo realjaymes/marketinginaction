@@ -1,6 +1,6 @@
 {
   "source": "Exported from the MIA Notion calendar on 2026-10-20, then researched and verified on official pages.",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "count": 89,
   "items": [
     {
@@ -1502,13 +1502,13 @@
     {
       "slug": "gitex-global-2026",
       "name": "GITEX Global 2026",
-      "start_date": "2026-12-07",
-      "end_date": "2026-12-11",
-      "status": "past-awaiting-next",
+      "start_date": "2027-12-06",
+      "end_date": "2027-12-06",
+      "status": "scheduled",
       "date_source": "https://www.gitex.com/",
-      "verified": "2026-11-10",
+      "verified": "2026-12-21",
       "website": "https://www.gitex.com/",
-      "notes": "Added by the intake from the MIA Events Watch report.",
+      "notes": "Next edition date read from the official site's page title.",
       "city": "Dubai",
       "country": "United Arab Emirates",
       "venue": "Dubai World Trade Centre and Dubai Exhibition Centre",

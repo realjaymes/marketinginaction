@@ -2,347 +2,349 @@
   "events": {
     "lagos-leadership-summit": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-startup-festival": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "no-code-tech-summit-ncts": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "martech-africa": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "apiconf-lagos": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "moonshot-by-techcabal": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "search-africon": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "web-summit": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "devfest-lagos": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "growth-africa-summit": {
-      "fails": 0,
+      "fails": 1,
       "checked": "2026-12-14"
     },
     "africa-tech-festival": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "entertainment-week-africa": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-fintech-summit-kigali": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "slush": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "admarp-digital-product-growth-summit": {
-      "fails": 1,
-      "checked": "2026-12-07"
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "laif-awards": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "aot-lagos-8": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-tech-summit-nairobi": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "lagos-tech-fest": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "tech-revolution-africa": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "sxsw": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "tech-unite-africa": {
-      "fails": 1,
+      "fails": 2,
       "checked": "2026-12-07"
     },
     "iot-west-africa-data-center-cloud-expo-africa": {
-      "fails": 1,
-      "checked": "2026-12-07"
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "gitex-africa": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "saastr-ai-annual": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "ai-everything-kenya-gitex-kenya": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "web-summit-vancouver": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "vivatech": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-technology-expo": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "cannes-lions": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "unbound": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "gitex-nigeria": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "digimarcon-africa": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-revenue-makers-awards-arma": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "african-product-marketing-pioneers-apmp": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africarena-lagos-summit": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "lagos-executive-cloud-tech-summit": {
       "fails": 0
     },
     "lagos-startup-week": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "marketing-chill": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "nigeria-fintech-week": {
-      "fails": 1,
-      "checked": "2026-12-07"
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "product-dive-conference": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "revup-africa": {
       "fails": 0
     },
     "the-builders-summit-by-founders-connect": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "afriff-film-content-market-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "the-martech-summit-london-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "national-advertising-conference-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "neclive-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "national-summit-and-exhibition-on-the-orange-economy-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-prosperity-dialogues-2027": {
-      "fails": 1,
-      "checked": "2026-12-07"
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "web-summit-qatar-2027": {
-      "fails": 0,
+      "fails": 1,
       "checked": "2026-12-14"
     },
     "catalyst-africa-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "learnstar-creative-summit-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "the-martech-summit-berlin-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "lagos-finance-summit-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "modern-marketing-cape-town-expo-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "nigeria-energy-technology-conference-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "social-media-marketing-world-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "the-martech-summit-paris-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "west-africa-gaming-convention-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-energy-technology-conference-2027": {
-      "fails": 0,
+      "fails": 1,
       "checked": "2026-12-14"
     },
     "lagos-tech-week-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "the-martech-summit-amsterdam-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "the-martech-summit-dubai-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "atinuda-7-0": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "smedan-national-msme-conference-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "lagos-ai-summit-2026": {
-      "fails": 1,
-      "checked": "2026-12-07"
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "gitex-global-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-tech-summit-awards-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "omr-festival-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "the-ai-summit-london-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "brightonseo-san-diego-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "afrofuturetech-ifest-2026": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "techcon-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "dmfs-africa-forum-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-fintech-expo-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "sankalp-africa-summit-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-s-green-economy-summit-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "web-summit-rio-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-technology-show-kenya-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "dmexco-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "africa-startup-congress-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "ai-expo-africa-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "african-ai-leadership-summit-nigeria-2027": {
-      "fails": 1
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "african-ai-leadership-summit-egypt-2027": {
-      "fails": 1
+      "fails": 0,
+      "checked": "2026-12-21"
     },
     "tech-forward-conference-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "nigeria-2-0-leadership-business-summit": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "ai-for-good-nigeria-summit-2027": {
       "fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     }
   },
   "tools": {
@@ -3997,341 +3999,341 @@
     "adam-fishman": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "adia-sowho": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "alexander-estner": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "andrei-zinkevich": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "andrew-chen": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "anthony-pierri": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "april-dunford": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "arun-sivashankaran": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "blessing-abeng": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "bolaji-anifowose": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "brian-balfour": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "casey-winters": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "chris-mercer": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "corbin-brown": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "corey-haines": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "craig-zingerline": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "dan-hockenmaier": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "daniel-murray": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "domenico-loperfido": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "elena-madrigal": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "elena-verna": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "emily-kramer": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "eric-nowoslawski": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "eric-siu": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "essam-sleiman": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "fio-dossetto": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "franklin-ozekhome": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "greg-isenberg": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "guillaume-cabane": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "guillermo-flor": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "james-doman-pipe": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "james-praise": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "jan-meinecke": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "jared-waxman": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "jen-allen-knuth": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "john-rush": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "jonathan-m-k": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "jonathan-yagel": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "julian-shapiro": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "kevan-lee": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "kevin-depopas": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "khushi-lunkad": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "kieran-flanagan": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "kyle-poyar": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "lade-falobi": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "leah-tharin": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "lenny-rachitsky": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "maja-voje": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "matteo-tittarelli": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "michael-saruggia": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "nate-herk": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "neil-patel": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "nick-saraev": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "olabinjo-adeniran": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "peace-itimi": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "peter-yang": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "richard-purcell": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "riley-brown": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "robert-kaminski": {
-      "fails": 10,
+      "fails": 11,
       "site_fails": 0
     },
     "ruben-hassid": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "seth-godin": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "simo-ahava": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "tom-orbach": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "victor-eduoh": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "wes-bush": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "yash-tekriwal": {
-      "fails": 0,
+      "fails": 1,
       "site_fails": 0,
       "checked": "2026-12-14"
     },
     "alex-fine": {
-      "fails": 6,
+      "fails": 7,
       "site_fails": 0
     },
     "daniel-johnson": {
-      "fails": 1,
-      "site_fails": 1,
-      "checked": "2026-12-07"
+      "fails": 0,
+      "site_fails": 0,
+      "checked": "2026-12-21"
     },
     "oren-john": {
-      "fails": 5,
+      "fails": 6,
       "site_fails": 0
     },
     "jay-yang": {
       "fails": 0,
       "site_fails": 0,
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     "tuan-le": {
-      "fails": 5,
+      "fails": 6,
       "site_fails": 0
     },
     "juampi": {
-      "fails": 5,
+      "fails": 6,
       "site_fails": 0
     }
   }
