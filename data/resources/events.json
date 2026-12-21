@@ -1,7 +1,7 @@
 {
   "source": "Exported from the MIA Notion calendar on 2026-10-20, then researched and verified on official pages.",
   "updated": "2026-12-21",
-  "count": 89,
+  "count": 91,
   "items": [
     {
       "slug": "lagos-leadership-summit",
@@ -1959,6 +1959,50 @@
       "description": "A national AI summit connecting entrepreneurs, investors, researchers and policymakers to advance artificial intelligence adoption and innovation in Nigeria. AI for Good Nigeria 2027+1",
       "mia_event": false,
       "region": "africa",
+      "origin": "chatgpt"
+    },
+    {
+      "slug": "product-marketing-summit-dublin-2027",
+      "name": "Product Marketing Summit Dublin 2027",
+      "start_date": "2027-03-02",
+      "end_date": "2027-03-02",
+      "status": "scheduled",
+      "date_source": "https://world.productmarketingalliance.com/location/dublin",
+      "verified": "2026-12-21",
+      "website": "https://world.productmarketingalliance.com/location/dublin",
+      "notes": "Added by the intake from the MIA Events Watch report.",
+      "city": "Dublin",
+      "country": "Ireland",
+      "venue": "Dublin Royal Convention Centre",
+      "format": "in-person",
+      "event_type": "Summit",
+      "tickets": "https://world.productmarketingalliance.com/location/dublin",
+      "organiser": "Product Marketing Alliance",
+      "description": "A product marketing summit covering positioning, go-to-market strategy, AI workflows, competitive intelligence and measuring marketing impact. Dublin",
+      "mia_event": false,
+      "region": "global",
+      "origin": "chatgpt"
+    },
+    {
+      "slug": "product-marketing-festival-london-2027",
+      "name": "Product Marketing Festival London 2027",
+      "start_date": "2027-06-17",
+      "end_date": "2027-06-17",
+      "status": "scheduled",
+      "date_source": "https://world.productmarketingalliance.com/location/londonjune",
+      "verified": "2026-12-21",
+      "website": "https://world.productmarketingalliance.com/location/londonjune",
+      "notes": "Added by the intake from the MIA Events Watch report.",
+      "city": "London",
+      "country": "United Kingdom",
+      "venue": "To be announced",
+      "format": "in-person",
+      "event_type": "Festival",
+      "tickets": "https://world.productmarketingalliance.com/location/londonjune",
+      "organiser": "Product Marketing Alliance",
+      "description": "An interactive product marketing festival featuring practical workshops, messaging exercises, product launch discussions and collaborative GTM strategy sessions. London",
+      "mia_event": false,
+      "region": "global",
       "origin": "chatgpt"
     }
   ]

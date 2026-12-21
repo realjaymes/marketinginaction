@@ -135,6 +135,16 @@ DESCRIPTION:A technology conference exploring artificial intelligence\, tokenize
 URL:https://www.techcon.tech/
 END:VEVENT
 BEGIN:VEVENT
+UID:product-marketing-summit-dublin-2027-2027-03-02@marketinginaction.xyz
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Product Marketing Summit Dublin 2027
+LOCATION:Dublin Royal Convention Centre\, Dublin\, Ireland
+DESCRIPTION:A product marketing summit covering positioning\, go-to-market strategy\, AI workflows\, competitive intelligence and measuring marketing impact. Dublin https://world.productmarketingalliance.com/location/dublin
+URL:https://world.productmarketingalliance.com/location/dublin
+END:VEVENT
+BEGIN:VEVENT
 UID:lagos-finance-summit-2027-2027-03-03@marketinginaction.xyz
 DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270303
@@ -383,6 +393,16 @@ SUMMARY:Africa Technology Expo
 LOCATION:ATE Grounds\, Lagos\, Lagos\, Nigeria
 DESCRIPTION:An expo showcasing the latest technological advancements and startups in Africa. https://africatechnologyexpo.com/
 URL:https://africatechnologyexpo.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:product-marketing-festival-london-2027-2027-06-17@marketinginaction.xyz
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:Product Marketing Festival London 2027
+LOCATION:To be announced\, London\, United Kingdom
+DESCRIPTION:An interactive product marketing festival featuring practical workshops\, messaging exercises\, product launch discussions and collaborative GTM strategy sessions. London https://world.productmarketingalliance.com/location/londonjune
+URL:https://world.productmarketingalliance.com/location/londonjune
 END:VEVENT
 BEGIN:VEVENT
 UID:cannes-lions-2027-06-21@marketinginaction.xyz

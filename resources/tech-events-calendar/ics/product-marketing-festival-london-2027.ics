@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Product Marketing Festival London 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:product-marketing-festival-london-2027-2027-06-17@marketinginaction.xyz
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:Product Marketing Festival London 2027
+LOCATION:To be announced\, London\, United Kingdom
+DESCRIPTION:An interactive product marketing festival featuring practical workshops\, messaging exercises\, product launch discussions and collaborative GTM strategy sessions. London https://world.productmarketingalliance.com/location/londonjune
+URL:https://world.productmarketingalliance.com/location/londonjune
+END:VEVENT
+END:VCALENDAR

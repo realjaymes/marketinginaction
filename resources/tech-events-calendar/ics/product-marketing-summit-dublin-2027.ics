@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Product Marketing Summit Dublin 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:product-marketing-summit-dublin-2027-2027-03-02@marketinginaction.xyz
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Product Marketing Summit Dublin 2027
+LOCATION:Dublin Royal Convention Centre\, Dublin\, Ireland
+DESCRIPTION:A product marketing summit covering positioning\, go-to-market strategy\, AI workflows\, competitive intelligence and measuring marketing impact. Dublin https://world.productmarketingalliance.com/location/dublin
+URL:https://world.productmarketingalliance.com/location/dublin
+END:VEVENT
+END:VCALENDAR
