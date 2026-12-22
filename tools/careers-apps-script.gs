@@ -20,7 +20,7 @@
 var TAB = 'Applications';
 var NOTIFY = 'realjaymes@gmail.com';
 var HEADERS = ['Timestamp', 'Role', 'First name', 'Last name', 'Email', 'WhatsApp', 'Area',
-  'Travel time to Akowonjo', 'Five days a week', 'Days they can come', 'Can travel outside Lagos',
+  'Travel time to Akowonjo', 'Four or five days a week', 'Days they can come', 'Can travel outside Lagos',
   'Own page', 'Personal brands filmed for', 'Brands filmed for', 'Videos edited', 'Photos', 'Own idea (story)',
   'Own idea (link)', 'Filming kit', 'Editing apps', 'Expected monthly pay', 'Current or last pay',
   'Can start', 'Notes', 'Page URL', 'UTM Source', 'UTM Medium', 'UTM Campaign', 'Status'];
@@ -79,7 +79,7 @@ function notify_(d) {
     'Email: ' + d.email,
     'WhatsApp: ' + d.whatsapp,
     'Lives in: ' + d.area + ' (' + d.travelTime + ' to Akowonjo)',
-    'Five days a week: ' + d.availability + (d.availabilityDays ? ' (' + d.availabilityDays + ')' : ''),
+    'Four or five days a week: ' + d.availability + (d.availabilityDays ? ' (' + d.availabilityDays + ')' : ''),
     'Can travel outside Lagos: ' + d.canTravel,
     'Expected monthly pay: ' + d.expectedPay + (d.currentPay ? ' (now or last: ' + d.currentPay + ')' : ''),
     'Can start: ' + d.startDate, '',
