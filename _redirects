@@ -13,3 +13,7 @@
 /subscribe  https://newsletter.marketinginaction.xyz/subscribe  301
 /academy/sme/account-recovery/*  /academy/sme/support/:splat  301
 /academy/sme/account-recovery  /academy/sme/support/  301
+
+# Short link for the hiring video (said out loud and shown on screen). Points at the open role; repoint it when the role changes.
+/film  /careers/videographer-photographer/?utm_source=video  302
+/film/  /careers/videographer-photographer/?utm_source=video  302
