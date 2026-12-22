@@ -155,7 +155,6 @@
         .cr-field textarea{min-height:120px;resize:vertical;line-height:1.5}
         .cr-field input:focus,.cr-field select:focus,.cr-field textarea:focus,.cr-repeat input:focus{box-shadow:var(--cr-st-sm)}
         [aria-invalid="true"]{border-color:var(--cr-red) !important;background:#fdeaea !important}
-        .cr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         .cr-choice{display:flex;flex-direction:column;gap:10px;margin-top:8px}
         .cr-choice label{
             display:flex; align-items:center; gap:12px; padding:12px 16px; border:2px solid var(--cr-ink); border-radius:16px;
@@ -180,7 +179,7 @@
             .cr-card{border-radius:22px;box-shadow:var(--cr-st)}
             .cr-head{padding:22px 18px 0}
             .cr-body{padding:18px 18px 24px}
-            .cr-facts,.cr-row{grid-template-columns:1fr}
+            .cr-facts{grid-template-columns:1fr}
             .cr-repeat > .cr-pair{grid-template-columns:1fr auto}
             .cr-repeat > .cr-pair input[data-part="link"]{grid-column:1}
             .cr-repeat > .cr-pair .cr-x{grid-row:1 / span 2;grid-column:2}
@@ -266,10 +265,7 @@
                 <div class="cr-body">
 
                     <fieldset class="cr-step" data-step="0" data-title="About you">
-                        <div class="cr-row">
-                            <label class="cr-field">First name<input name="firstName" autocomplete="given-name" required></label>
-                            <label class="cr-field">Last name<input name="lastName" autocomplete="family-name" required></label>
-                        </div>
+                        <label class="cr-field">Full name<input name="fullName" autocomplete="name" required></label>
                         <label class="cr-field">Email address
                             <small>Use an address you check every day. A Gmail address is best.</small>
                             <input name="email" type="email" autocomplete="email" inputmode="email" data-lc="email" required>
@@ -309,15 +305,10 @@
                             <small>Instagram, TikTok or YouTube.</small>
                             <input name="ownPage" type="url" inputmode="url" placeholder="https://">
                         </label>
-                        <div class="cr-field">Personal brands you have filmed or photographed
-                            <small>Add each person's name and a link to their page. Add as many as you can.</small>
-                            <div class="cr-repeat" data-group="personalBrands" data-min="1" data-kind="pair"></div>
-                            <button type="button" class="cr-add" data-add="personalBrands">+ Add another person</button>
-                        </div>
-                        <div class="cr-field">Brands or businesses you have filmed or photographed (optional)
-                            <small>Add each name and a link. Add as many as you can.</small>
-                            <div class="cr-repeat" data-group="brands" data-min="0" data-kind="pair"></div>
-                            <button type="button" class="cr-add" data-add="brands">+ Add a brand</button>
+                        <div class="cr-field">Who have you filmed or photographed for?
+                            <small>People or businesses. Add each name and a link to their page. Add as many as you can.</small>
+                            <div class="cr-repeat" data-group="filmedFor" data-min="1" data-kind="pair"></div>
+                            <button type="button" class="cr-add" data-add="filmedFor">+ Add another</button>
                         </div>
                         <div class="cr-field">Videos you edited yourself
                             <small>Paste links to at least three, and add as many as you like.</small>
@@ -329,16 +320,15 @@
                             <div class="cr-repeat" data-group="photos" data-min="1" data-kind="link"></div>
                             <button type="button" class="cr-add" data-add="photos">+ Add another link</button>
                         </div>
-                        <label class="cr-field">Tell me about one video idea you came up with yourself
+                        <label class="cr-field">Tell me about one video idea you came up with yourself, in a few lines
                             <small>What was the idea, how did you film and edit it, and how did it perform?</small>
-                            <textarea name="ideaStory" rows="5" required></textarea>
+                            <textarea name="ideaStory" rows="4" required></textarea>
                         </label>
                         <label class="cr-field">Link to that video<input name="ideaLink" type="url" inputmode="url" placeholder="https://" required></label>
-                        <label class="cr-field">What do you film and shoot with? (optional)
-                            <small>Your phone, and any camera, microphone, light or gimbal.</small>
-                            <input name="kit">
+                        <label class="cr-field">What do you film and edit with? (optional)
+                            <small>Your phone, any camera, microphone, light or gimbal, and your editing apps.</small>
+                            <input name="kitApps">
                         </label>
-                        <label class="cr-field">Which editing apps do you use? (optional)<input name="apps"></label>
                     </fieldset>
 
                     <fieldset class="cr-step" data-step="2" data-title="Pay and start">
@@ -445,7 +435,7 @@
       }
       function mark(el, bad) { el.setAttribute("aria-invalid", bad ? "true" : "false"); }
       var MIN_MSG = {
-        personalBrands: "Please add at least one personal brand you have filmed or photographed.",
+        filmedFor: "Please add at least one person or business you have filmed or photographed for.",
         editedVideos: "Please add links to at least three videos you edited.",
         photos: "Please add at least one link to photos you took."
       };
@@ -521,7 +511,7 @@
         }
         var f = new FormData(form), q = new URLSearchParams(location.search), data = { role: ROLE };
         f.forEach(function (v, k) { data[k] = String(v).trim(); });
-        ["personalBrands", "brands", "editedVideos", "photos"].forEach(function (g) {
+        ["filmedFor", "editedVideos", "photos"].forEach(function (g) {
           data[g] = rows(g).filter(function (r) { return r.link; }).map(function (r) { return r.name ? r.name + " | " + r.link : r.link; });
         });
         data.pageUrl = location.href.split("#")[0];

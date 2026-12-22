@@ -19,15 +19,16 @@
 
 var TAB = 'Applications';
 var NOTIFY = 'realjaymes@gmail.com';
-var HEADERS = ['Timestamp', 'Role', 'First name', 'Last name', 'Email', 'WhatsApp', 'Area',
+var HEADERS = ['Timestamp', 'Role', 'Full name', 'Email', 'WhatsApp', 'Area',
   'Travel time to Akowonjo', 'Four or five days a week', 'Days they can come', 'Can travel outside Lagos',
-  'Own page', 'Personal brands filmed for', 'Brands filmed for', 'Videos edited', 'Photos', 'Own idea (story)',
-  'Own idea (link)', 'Filming kit', 'Editing apps', 'Expected monthly pay', 'Current or last pay',
+  'Own page', 'Filmed or photographed for', 'Videos edited', 'Photos', 'Own idea (story)',
+  'Own idea (link)', 'Kit and editing apps', 'Expected monthly pay', 'Current or last pay',
   'Can start', 'Notes', 'Page URL', 'UTM Source', 'UTM Medium', 'UTM Campaign', 'Status'];
 
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB);
+  sh.getRange(1, 1, 1, sh.getMaxColumns()).clearContent();
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sh.setFrozenRows(1);
   // Plain text after the timestamp, so WhatsApp numbers keep their leading zero.
@@ -47,15 +48,24 @@ function list_(v) {
   return clean_(v.slice(0, 30).map(function (x) { return String(x).slice(0, 300); }).join('\n'), 5000);
 }
 
+// Accepts the current form fields, and the older split fields from a page cached before the change.
+function normalise_(d) {
+  if (!d.fullName) d.fullName = [d.firstName, d.lastName].filter(Boolean).join(' ');
+  if (!Array.isArray(d.filmedFor)) d.filmedFor = [].concat(d.personalBrands || [], d.brands || []);
+  if (!d.kitApps) d.kitApps = [d.kit, d.apps].filter(Boolean).join('; ');
+  return d;
+}
+
 function doPost(e) {
   var d = {};
   try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return out_({ ok: false }); }
   if (d.company) return out_({ ok: true }); // honeypot field filled: a bot
-  if (!d.firstName || !d.email || !d.whatsapp) return out_({ ok: false });
-  var row = [new Date(), clean_(d.role), clean_(d.firstName), clean_(d.lastName), clean_(d.email),
+  d = normalise_(d);
+  if (!d.fullName || !d.email || !d.whatsapp) return out_({ ok: false });
+  var row = [new Date(), clean_(d.role), clean_(d.fullName), clean_(d.email),
     "'" + clean_(d.whatsapp).replace(/^'/, ''), clean_(d.area), clean_(d.travelTime), clean_(d.availability),
-    clean_(d.availabilityDays), clean_(d.canTravel), clean_(d.ownPage), list_(d.personalBrands), list_(d.brands),
-    list_(d.editedVideos), list_(d.photos), clean_(d.ideaStory, 3000), clean_(d.ideaLink), clean_(d.kit), clean_(d.apps),
+    clean_(d.availabilityDays), clean_(d.canTravel), clean_(d.ownPage), list_(d.filmedFor),
+    list_(d.editedVideos), list_(d.photos), clean_(d.ideaStory, 3000), clean_(d.ideaLink), clean_(d.kitApps),
     clean_(d.expectedPay), clean_(d.currentPay), clean_(d.startDate), clean_(d.notes, 3000),
     clean_(d.pageUrl), clean_(d.utmSource), clean_(d.utmMedium), clean_(d.utmCampaign), 'New'];
   var lock = LockService.getScriptLock();
@@ -75,7 +85,7 @@ function notify_(d) {
   var lines = function (v) { return Array.isArray(v) && v.length ? v.join('\n') : '(none)'; };
   var body = [
     d.role + ' application', '',
-    'Name: ' + d.firstName + ' ' + d.lastName,
+    'Name: ' + d.fullName,
     'Email: ' + d.email,
     'WhatsApp: ' + d.whatsapp,
     'Lives in: ' + d.area + ' (' + d.travelTime + ' to Akowonjo)',
@@ -84,17 +94,16 @@ function notify_(d) {
     'Expected monthly pay: ' + d.expectedPay + (d.currentPay ? ' (now or last: ' + d.currentPay + ')' : ''),
     'Can start: ' + d.startDate, '',
     'Own page: ' + (d.ownPage || '(none)'), '',
-    'Personal brands filmed for:', lines(d.personalBrands), '',
-    'Brands filmed for:', lines(d.brands), '',
+    'Filmed or photographed for:', lines(d.filmedFor), '',
     'Videos edited:', lines(d.editedVideos), '',
     'Photos:', lines(d.photos), '',
     'Own idea: ' + d.ideaStory, 'Link: ' + d.ideaLink, '',
-    'Kit: ' + (d.kit || '(not given)'), 'Editing apps: ' + (d.apps || '(not given)'),
+    'Kit and editing apps: ' + (d.kitApps || '(not given)'),
     'Notes: ' + (d.notes || '(none)'), '',
     'Came from: ' + d.pageUrl,
     'All applications: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
   ].join('\n');
-  var subject = String(d.role + ' application: ' + d.firstName + ' ' + d.lastName + ', ' + d.area).slice(0, 200);
+  var subject = String(d.role + ' application: ' + d.fullName + ', ' + d.area).slice(0, 200);
   var opts = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email)) ? { replyTo: String(d.email) } : {};
   MailApp.sendEmail(NOTIFY, subject, body, opts);
 }
