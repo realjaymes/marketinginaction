@@ -702,7 +702,7 @@ html.js .panel[hidden]{display:none}
       var POLL_HIDE_SECONDS = 2268;     // results show 30s, then the poll clears — back to the video until the ₦35,000 offer
       var POLL_RESULTS = [ {k:'now',label:"₦45k is a steal for this, I'm ready to start",pct:41}, {k:'discount',label:"I'm in, if I can get a discount",pct:34}, {k:'split',label:"I'm in, if I can pay in two parts",pct:16}, {k:'time',label:"I want it, but I need some more time",pct:9} ];
       var PREVIEW=false; try{ PREVIEW=new URLSearchParams(location.search).has('preview'); }catch(e){}
-      if(PREVIEW){ POLL_REVEAL_SECONDS=3; POLL_RESULTS_SECONDS=9; POLL_HIDE_SECONDS=14; OFFER_REVEAL_SECONDS=18; } // ?preview=1 → compressed: poll 3s · results 9s · clears 14s · offer 18s
+      if(PREVIEW){ POLL_REVEAL_SECONDS=3; POLL_RESULTS_SECONDS=9; POLL_HIDE_SECONDS=14; OFFER_REVEAL_SECONDS=18; } // ?preview=1 → compressed: poll 3s · results 9s · clears 14s · offer and class-ended section (with the Telegram block) 18s
       var COMMENT_DELAY = 2;
 
       // Bunny HLS source (HLS needs hls.js outside Safari). No <source>/controls = no seeking.
@@ -830,7 +830,7 @@ html.js .panel[hidden]{display:none}
       var AV=['#a7a4ad','#9b98a2','#b0adb6','#929099','#a29fa9','#959399'];
       var started=false, startTime=0, shownChat=0, offerShown=false, earlyShown=false, pollShown=false, pollResultsShown=false, pollHidden=false, pollVote=null, ticker=null;
 
-      function revealOffer(){ if(offerShown) return; var p=document.getElementById('pollBlock'); if(p) p.style.display='none'; var ec=document.getElementById('earlyCta'); if(ec) ec.style.display='none'; var o=document.getElementById('offerBlock'); if(o){ offerShown=true; o.style.display='block'; try{o.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){} if(typeof fbq==='function')try{fbq('track','ViewContent',{content_name:'DIME Offer Revealed'});}catch(e){} } }
+      function revealOffer(){ if(offerShown) return; var p=document.getElementById('pollBlock'); if(p) p.style.display='none'; var ec=document.getElementById('earlyCta'); if(ec) ec.style.display='none'; var o=document.getElementById('offerBlock'); if(o){ offerShown=true; o.style.display='block'; if(PREVIEW){ var eb=document.getElementById('endedBlock'); if(eb) eb.style.display='block'; } try{o.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){} if(typeof fbq==='function')try{fbq('track','ViewContent',{content_name:'DIME Offer Revealed'});}catch(e){} } }
       function showEarlyCta(){ if(earlyShown||offerShown) return; earlyShown=true; var b=document.getElementById('earlyCta'); if(b) b.style.display='block'; } // 1:00 — appears without scrolling; pinned to the viewport
       function pollLog(answer){ var lead={}; try{ lead=JSON.parse(localStorage.getItem('dime_lead')||'{}')||{}; }catch(e){} var qp; try{ qp=new URLSearchParams(window.__idq||location.search); }catch(e){ qp=null; } var email=((qp&&(qp.get('email')||qp.get('lead')))||lead.email||'').trim(); var name=((qp&&(qp.get('fullname')||qp.get('name')))||lead.name||'').trim(); try{ fetch("https://script.google.com/macros/s/AKfycbxLVrPk0NzVImYcPVo5X_IONzaGzEmwLUpANs-OD2hMCUfMNNZ_WK6QmdSEd0venQc/exec",{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,phone:(lead.phone||''),product:'DIME webinar poll',dimePoll:({now:'Ready now',discount:'Wants discount',split:'Wants split (2 parts)',time:'Needs more time'}[answer]||answer),answer:answer,pageUrl:location.href,source:'webinar-poll',event:'poll_vote'})}); }catch(e){} }
       function showPoll(){ if(pollShown||offerShown) return; pollShown=true; var b=document.getElementById('pollBlock'); if(b){ b.style.display='block'; try{b.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){} } }
@@ -856,7 +856,7 @@ html.js .panel[hidden]{display:none}
         ticker=setInterval(tick, 1000);
       }
       var so=document.getElementById('startOverlay'); if(so) so.addEventListener('click', startClass);
-      if(PREVIEW){ var pb=document.createElement('div'); pb.textContent='PREVIEW — compressed (poll 3s · results 9s · clears 14s · offer 18s)'; pb.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99998;background:#d4c35e;color:#1c1422;font:600 12px system-ui;text-align:center;padding:6px;'; document.body.appendChild(pb); startClass(); }
+      if(PREVIEW){ var pb=document.createElement('div'); pb.textContent='PREVIEW — compressed (poll 3s · results 9s · clears 14s · offer and class-ended section 18s)'; pb.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99998;background:#d4c35e;color:#1c1422;font:600 12px system-ui;text-align:center;padding:6px;'; document.body.appendChild(pb); startClass(); }
       var cv=document.getElementById('classVideo');
       if(cv){ cv.addEventListener('ended', function(){ revealOffer(); var e=document.getElementById('endedBlock'); if(e) e.style.display='block'; var o=document.getElementById('offerBlock'); if(o){ try{ o.scrollIntoView({behavior:'smooth', block:'center'}); }catch(err){} } }); }
       // === Checkout: details from their own link → straight to Selar; everyone else → prefill modal first ===
