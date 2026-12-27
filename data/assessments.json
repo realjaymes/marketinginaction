@@ -1,0 +1,751 @@
+{
+  "_readme": "On-page needs assessment forms. Edit here, then run: python3 tools/build-assessments.py. The builder rewrites the block between <!-- assessment:start --> and <!-- assessment:end --> on each page. Answers post to the Apps Script in tools/academy-enquiries-apps-script.gs (ENDPOINT in assets/needs-assessment.js), one Sheet tab per form.",
+  "forms": [
+    {
+      "page": "academy/schools/index.html",
+      "form": "Schools",
+      "event": "school_assessment",
+      "title_field": "school",
+      "heading": "School Needs Assessment",
+      "sub": "Tell us about your school and students. We aim to reply within two working days with a recommendation and a time to show you the app.",
+      "intro": {
+        "pill": "About five minutes",
+        "title": "Three short steps",
+        "sub": "There is no cost and no commitment. Your answers help us recommend the right courses for your students.",
+        "button": "Start the assessment"
+      },
+      "submit": "Send the assessment",
+      "done": "We have your answers. We aim to reply within two working days with a recommendation for your students and a time to show you the app.",
+      "steps": [
+        {
+          "title": "Your school",
+          "summary": "Your school and how to reach you",
+          "fields": [
+            {
+              "name": "school",
+              "label": "School name",
+              "type": "text",
+              "auto": "organization"
+            },
+            {
+              "name": "area",
+              "label": "Area and local government area",
+              "sheet": "Area",
+              "type": "text",
+              "placeholder": "For example, Lekki, Eti-Osa"
+            },
+            {
+              "name": "name",
+              "label": "Your name",
+              "sheet": "Name",
+              "type": "text",
+              "auto": "name",
+              "half": true
+            },
+            {
+              "name": "role",
+              "label": "Your role",
+              "sheet": "Role",
+              "type": "select",
+              "half": true,
+              "options": [
+                "Proprietor or owner",
+                "Principal or head teacher",
+                "Vice principal",
+                "Head of ICT or digital skills",
+                "Other staff"
+              ]
+            },
+            {
+              "name": "email",
+              "label": "Email address",
+              "sheet": "Email",
+              "type": "email",
+              "half": true
+            },
+            {
+              "name": "whatsapp",
+              "label": "WhatsApp number",
+              "sheet": "WhatsApp",
+              "type": "tel",
+              "check": "ng",
+              "placeholder": "0803 000 0000",
+              "half": true
+            }
+          ]
+        },
+        {
+          "title": "Your students",
+          "summary": "Your students and what you want them to learn",
+          "fields": [
+            {
+              "name": "students_total",
+              "label": "Students in the school",
+              "sheet": "Students in the school",
+              "type": "number",
+              "min": 1,
+              "hint": "A rough number is fine.",
+              "half": true
+            },
+            {
+              "name": "students_start",
+              "label": "Students you would start with",
+              "sheet": "Students to start with",
+              "type": "number",
+              "min": 50,
+              "hint": "The minimum is 50.",
+              "msg": "Schools start with at least 50 students.",
+              "half": true
+            },
+            {
+              "name": "years",
+              "label": "Which year groups are you thinking of?",
+              "sheet": "Year groups",
+              "type": "checks",
+              "hint": "Choose all that apply.",
+              "msg": "Please choose at least one year group.",
+              "options": [
+                "JSS1 to JSS3",
+                "SS1",
+                "SS2",
+                "SS3",
+                "Not sure yet"
+              ]
+            },
+            {
+              "name": "goals",
+              "label": "What do you most want students to get?",
+              "sheet": "Goals",
+              "type": "checks",
+              "hint": "Choose all that apply.",
+              "msg": "Please choose at least one thing you want students to get.",
+              "options": [
+                "Digital marketing skills",
+                "Using AI tools",
+                "Starting a small business or selling online",
+                "Career exposure and work readiness",
+                "Interest in tech careers"
+              ]
+            },
+            {
+              "name": "current_program",
+              "label": "Does the school run a digital skills or ICT program now?",
+              "sheet": "Current ICT program",
+              "type": "select",
+              "options": [
+                "Yes, as part of the timetable",
+                "Yes, as an after-school club",
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Funding and start",
+          "summary": "Funding, start date and how you would like to see the app",
+          "fields": [
+            {
+              "name": "funding",
+              "label": "How would you fund it?",
+              "sheet": "Funding",
+              "type": "select",
+              "half": true,
+              "options": [
+                "Included in school fees",
+                "An optional extra for parents",
+                "Not sure yet"
+              ]
+            },
+            {
+              "name": "start",
+              "label": "When would you like to start?",
+              "sheet": "Start",
+              "type": "select",
+              "half": true,
+              "options": [
+                "This term",
+                "Next term",
+                "Next session"
+              ]
+            },
+            {
+              "name": "demo",
+              "label": "How would you like to see the app?",
+              "sheet": "Demo",
+              "type": "select",
+              "options": [
+                "A visit to the school",
+                "An online call",
+                "Either is fine"
+              ]
+            },
+            {
+              "name": "other_systems",
+              "label": "Would your school like help with any other systems?",
+              "sheet": "Other systems",
+              "type": "checks",
+              "required": false,
+              "hint": "Optional. Choose all that apply.",
+              "options": [
+                "Student records (a student information system)",
+                "An exam or test portal",
+                "A school website",
+                "No, just the learning app"
+              ]
+            },
+            {
+              "name": "custom",
+              "label": "Would you like live sessions, custom programs or career talks as well?",
+              "sheet": "Custom needs",
+              "type": "textarea",
+              "required": false,
+              "hint": "Optional."
+            },
+            {
+              "name": "announce",
+              "label": "Would your school like to announce the partnership publicly?",
+              "sheet": "Announce the partnership",
+              "type": "select",
+              "required": false,
+              "hint": "Optional. This is your school's choice.",
+              "options": [
+                "Yes",
+                "Maybe, let's discuss",
+                "No"
+              ]
+            },
+            {
+              "name": "notes",
+              "label": "Anything else we should know?",
+              "sheet": "Notes",
+              "type": "textarea",
+              "required": false,
+              "hint": "Optional."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "academy/corporate/index.html",
+      "form": "Corporate",
+      "event": "corporate_assessment",
+      "title_field": "company_name",
+      "heading": "Learning Needs Assessment",
+      "sub": "Tell us about your team's work, challenges and goals. We use your answers to find the gaps and recommend the most relevant training path.",
+      "intro": {
+        "pill": "About ten minutes",
+        "title": "Four short steps",
+        "sub": "Our focus is practical work and results, not general theory. Your answers help us recommend the right program for your team.",
+        "button": "Start the assessment"
+      },
+      "submit": "Send the assessment",
+      "done": "We have your answers. We will review them and come back to you with a recommended training path for your team.",
+      "steps": [
+        {
+          "title": "Your company",
+          "summary": "Your company and how to reach you",
+          "fields": [
+            {
+              "name": "company_name",
+              "label": "Company name",
+              "type": "text",
+              "auto": "organization",
+              "half": true
+            },
+            {
+              "name": "industry",
+              "label": "Company industry",
+              "type": "text",
+              "half": true
+            },
+            {
+              "name": "website",
+              "label": "Company website",
+              "type": "url",
+              "placeholder": "https://"
+            },
+            {
+              "name": "name",
+              "label": "Primary contact name",
+              "sheet": "Contact name",
+              "type": "text",
+              "auto": "name",
+              "half": true
+            },
+            {
+              "name": "role",
+              "label": "Role or department",
+              "type": "text",
+              "half": true
+            },
+            {
+              "name": "email",
+              "label": "Email address",
+              "sheet": "Email",
+              "type": "email",
+              "half": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone number",
+              "sheet": "Phone",
+              "type": "tel",
+              "check": "intl",
+              "placeholder": "+234 812 654 6251",
+              "half": true
+            }
+          ]
+        },
+        {
+          "title": "The training",
+          "summary": "The training you are looking for",
+          "fields": [
+            {
+              "name": "support",
+              "label": "What type of support are you exploring?",
+              "sheet": "Support type",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Corporate training or workshop",
+                "Capability building for a specific initiative",
+                "Ongoing learning or upskilling"
+              ]
+            },
+            {
+              "name": "format",
+              "label": "Preferred delivery format",
+              "sheet": "Delivery format",
+              "type": "radio",
+              "options": [
+                "Virtual",
+                "In-person",
+                "Hybrid"
+              ]
+            },
+            {
+              "name": "duration",
+              "label": "Preferred duration",
+              "sheet": "Duration",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "1-day session",
+                "2-day session",
+                "3-day session",
+                "5-day session",
+                "2 weeks",
+                "1 month",
+                "3 months"
+              ]
+            },
+            {
+              "name": "team_size",
+              "label": "How many team members will participate?",
+              "sheet": "Team size",
+              "type": "number",
+              "min": 1
+            },
+            {
+              "name": "functions",
+              "label": "Which functions will be represented?",
+              "sheet": "Functions",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Product marketing",
+                "Performance or growth marketing",
+                "Digital marketing",
+                "Brand or corporate communications",
+                "CRM or lifecycle marketing",
+                "Content or social media",
+                "Partnerships"
+              ]
+            },
+            {
+              "name": "seniority",
+              "label": "What is the seniority mix of participants?",
+              "sheet": "Seniority",
+              "type": "checks",
+              "hint": "Choose all that apply.",
+              "options": [
+                "Junior team members",
+                "Mid-level managers",
+                "Team leads or heads of function",
+                "Mixed levels",
+                "C-level or executives"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Your team today",
+          "summary": "What is happening in the team now",
+          "fields": [
+            {
+              "name": "prompt",
+              "label": "What prompted this request for training at this time?",
+              "sheet": "What prompted it",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "not_working",
+              "label": "What is currently not working as expected within the team?",
+              "sheet": "Not working",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "impact",
+              "label": "If nothing changes in the next 3 to 6 months, what is the likely impact on performance or outcomes?",
+              "sheet": "Impact if nothing changes",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "success",
+              "label": "At the end of this engagement, what would success look like for you?",
+              "sheet": "Success",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            }
+          ]
+        },
+        {
+          "title": "Goals and channels",
+          "summary": "The results and channels that matter",
+          "fields": [
+            {
+              "name": "areas",
+              "label": "Which areas should this training support improve?",
+              "sheet": "Areas to improve",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Customer acquisition",
+                "Campaign planning and execution",
+                "Lead quality or conversion",
+                "Activation or onboarding",
+                "Retention or lifecycle engagement",
+                "AI and marketing automation",
+                "Internal capability and confidence"
+              ]
+            },
+            {
+              "name": "metrics",
+              "label": "Are there specific business metrics or outcomes this engagement should support?",
+              "sheet": "Metrics",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "channels",
+              "label": "What are your primary marketing or growth channels today?",
+              "sheet": "Channels",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Paid ads (Google, Meta, LinkedIn, others)",
+                "Organic social media",
+                "Content and SEO",
+                "Email marketing or newsletters",
+                "Partnerships, influencers or affiliates",
+                "Sales-led outbound",
+                "Events or community-led growth",
+                "App or product-led channels"
+              ]
+            },
+            {
+              "name": "uncertain",
+              "label": "Where does the team feel most uncertain or inconsistent?",
+              "sheet": "Most uncertain",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Channel strategy and allocation",
+                "Measurement and attribution",
+                "Lifecycle or retention programs",
+                "Using tools effectively",
+                "Using AI and automation tools",
+                "Experimentation and testing",
+                "Aligning execution across the team",
+                "Not sure"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "academy/sme/team-training/index.html",
+      "form": "SME Team",
+      "event": "sme_team_assessment",
+      "title_field": "business_name",
+      "heading": "Learning Needs Assessment",
+      "sub": "Tell us about your business, your team and what you want them to be able to do after training. We use your answers to recommend the right training for your team.",
+      "intro": {
+        "pill": "About ten minutes",
+        "title": "Four short steps",
+        "sub": "Our focus is practical work and results, not general theory. You can fill it in yourself or with the MIA Academy team.",
+        "button": "Start the assessment"
+      },
+      "submit": "Send the assessment",
+      "done": "We have your answers. We will review them and come back to you with a recommended training plan for your team.",
+      "steps": [
+        {
+          "title": "Your business",
+          "summary": "Your business and how to reach you",
+          "fields": [
+            {
+              "name": "business_name",
+              "label": "Business name",
+              "type": "text",
+              "auto": "organization",
+              "half": true
+            },
+            {
+              "name": "sells",
+              "label": "What your business sells",
+              "sheet": "What the business sells",
+              "type": "text",
+              "placeholder": "A product or a service",
+              "half": true
+            },
+            {
+              "name": "website",
+              "label": "Website or main social page",
+              "sheet": "Website or social page",
+              "type": "text",
+              "placeholder": "A link or your handle"
+            },
+            {
+              "name": "name",
+              "label": "Primary contact name",
+              "sheet": "Contact name",
+              "type": "text",
+              "auto": "name",
+              "half": true
+            },
+            {
+              "name": "role",
+              "label": "Role",
+              "type": "text",
+              "half": true
+            },
+            {
+              "name": "email",
+              "label": "Email address",
+              "sheet": "Email",
+              "type": "email",
+              "half": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone number",
+              "sheet": "Phone",
+              "type": "tel",
+              "check": "intl",
+              "placeholder": "+234 812 654 6251",
+              "half": true
+            }
+          ]
+        },
+        {
+          "title": "The training",
+          "summary": "The training you are looking for",
+          "fields": [
+            {
+              "name": "support",
+              "label": "What type of support are you exploring?",
+              "sheet": "Support type",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Training my team to run our marketing",
+                "Building capability for a specific push (a launch, a new channel, a busy season)",
+                "Ongoing learning and upskilling for the team",
+                "Not sure yet, I want a recommendation"
+              ]
+            },
+            {
+              "name": "format",
+              "label": "Preferred delivery format",
+              "sheet": "Delivery format",
+              "type": "radio",
+              "options": [
+                "Virtual (live online sessions)",
+                "In-person",
+                "Hybrid (mix of both)"
+              ]
+            },
+            {
+              "name": "duration",
+              "label": "Preferred duration",
+              "sheet": "Duration",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "1-day session",
+                "2-day session",
+                "3-day session",
+                "5-day session",
+                "2 weeks",
+                "1 month",
+                "3 months"
+              ]
+            },
+            {
+              "name": "team_size",
+              "label": "How many team members will participate?",
+              "sheet": "Team size",
+              "type": "number",
+              "min": 1
+            },
+            {
+              "name": "who",
+              "label": "Who will be in the training?",
+              "sheet": "Who is in the training",
+              "type": "checks",
+              "other": true,
+              "hint": "Roles, not names. Choose all that apply.",
+              "options": [
+                "You, the business owner",
+                "Marketing or social media person",
+                "Sales person",
+                "Customer service or operations",
+                "Content creator or designer",
+                "Virtual, executive or personal assistant"
+              ]
+            },
+            {
+              "name": "experience",
+              "label": "How would you describe the team's current marketing experience?",
+              "sheet": "Marketing experience",
+              "type": "checks",
+              "hint": "Choose all that apply.",
+              "options": [
+                "Mostly beginners",
+                "Some experience, still figuring it out",
+                "Fairly capable, need sharpening in specific areas",
+                "Mixed levels"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Your marketing today",
+          "summary": "What is happening in your marketing now",
+          "fields": [
+            {
+              "name": "prompt",
+              "label": "What made you look into training your team at this point?",
+              "sheet": "What prompted it",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "not_working",
+              "label": "What is currently not working the way you want in your marketing?",
+              "sheet": "Not working",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "impact",
+              "label": "If nothing changes in the next 3 to 6 months, what does that cost your business?",
+              "sheet": "Cost if nothing changes",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            },
+            {
+              "name": "success",
+              "label": "After the training, what should your team be able to do that they can't do well today?",
+              "sheet": "Success",
+              "type": "textarea",
+              "hint": "Write N/A if it doesn't apply."
+            }
+          ]
+        },
+        {
+          "title": "Goals and channels",
+          "summary": "The results and channels that matter",
+          "fields": [
+            {
+              "name": "areas",
+              "label": "Which areas should this training improve?",
+              "sheet": "Areas to improve",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Getting more customers and leads",
+                "Running paid ads (Meta, TikTok)",
+                "Content and social media",
+                "Selling and following up in DMs and WhatsApp",
+                "Turning enquiries into paying customers",
+                "Keeping customers and getting repeat business",
+                "Using AI and automation in marketing",
+                "Planning and running campaigns consistently"
+              ]
+            },
+            {
+              "name": "metrics",
+              "label": "Are there specific numbers or results this should support?",
+              "sheet": "Metrics",
+              "type": "textarea",
+              "hint": "For example: more sales, lower cost per customer, more consistent posting. Write N/A if it doesn't apply."
+            },
+            {
+              "name": "channels",
+              "label": "Which channels do you use to get customers today?",
+              "sheet": "Channels",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Facebook and Instagram (Meta)",
+                "TikTok",
+                "Snapchat",
+                "WhatsApp",
+                "Paid ads",
+                "Content or SEO",
+                "Referrals and word of mouth",
+                "Physical store or offline",
+                "Marketplace or storefront (Selar, Jumia, others)"
+              ]
+            },
+            {
+              "name": "stuck",
+              "label": "Where does the team feel most stuck or inconsistent?",
+              "sheet": "Most stuck",
+              "type": "checks",
+              "other": true,
+              "hint": "Choose all that apply.",
+              "options": [
+                "Knowing what to post and when",
+                "Setting up and running ads",
+                "Targeting the right audience",
+                "Measuring what is working",
+                "Following up and closing sales",
+                "Using tools and automation",
+                "Using AI effectively",
+                "Staying consistent as a team",
+                "Not sure"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

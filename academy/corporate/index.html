@@ -322,6 +322,7 @@ html.js .tp[hidden]{display:none}
               <a href="/academy/" role="menuitem">For Marketers in Tech</a>
               <a href="/academy/sme/" role="menuitem">For SME Business Owners</a>
               <a href="/academy/corporate/" role="menuitem">For Corporate</a>
+              <a href="/academy/schools/" role="menuitem">For Schools</a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -353,7 +354,7 @@ html.js .tp[hidden]{display:none}
             <h1>Build execution&#8209;ready&nbsp;<span class="band">GTM and marketing capability</span> inside your team</h1>
             <p class="nh__sub">MIA Academy Corporate helps companies upskill marketing, growth, product, and GTM teams through execution-first programs designed around real work, real tools, and real operating constraints.</p>
             <div class="nh__ctas">
-              <a class="btn btn-lg" href="https://forms.gle/PB1P3mX7BeZd4mrr9" target="_blank" rel="noreferrer">Complete the Learning Needs Assessment</a>
+              <a class="btn btn-lg" href="#assessment">Complete the Learning Needs Assessment</a>
               <a class="btn btn-lg btn-ghost" href="mailto:hello@marketinginaction.xyz?subject=Corporate%20training%20inquiry%20%E2%80%94%20MIA%20Academy&body=Hi%20James%2C%0A%0AI%27d%20like%20to%20explore%20MIA%20Academy%20Corporate%20training%20for%20my%20team.%0A%0ACompany%3A%20%0ATeam%20size%3A%20%0AWhat%20we%27re%20looking%20to%20build%3A%20%0A%0ALooking%20forward%20to%20hearing%20from%20you.">Or email us</a>
             </div>
           </div>
@@ -450,7 +451,7 @@ html.js .tp[hidden]{display:none}
                 <li><b>Pick up where you stopped.</b><span>The app saves each person&rsquo;s progress, so learning fits around the working day.</span></li>
                 <li><b>Keep it on the home screen.</b><span>Add MIA Academy to the phone like any other app.</span></li>
               </ol>
-              <a class="btn btn-lg" href="https://forms.gle/PB1P3mX7BeZd4mrr9" target="_blank" rel="noreferrer">Complete the Learning Needs Assessment</a>
+              <a class="btn btn-lg" href="#assessment">Complete the Learning Needs Assessment</a>
             </div>
             <figure class="appx-phone"><video muted playsinline loop preload="none" poster="/assets/academy-app/full-tour-poster.jpg" width="720" height="1280" aria-label="A one minute tour of the MIA Academy learning app" data-appx-src="/assets/academy-app/full-tour.mp4?v=20261218b" data-appx-type="video/mp4"></video><figcaption>A one minute tour of MIA Academy</figcaption></figure>
           </div>
@@ -489,7 +490,7 @@ html.js .tp[hidden]{display:none}
               <div><dt>Price</dt><dd><strong>Per user / month:</strong> 1-month &#x20A6;30,000, 3-month &#x20A6;25,000, 6-month &#x20A6;20,000, 12-month &#x20A6;15,000</dd></div></dl></div>
           </div>
           <div class="opt-cta">
-            <a class="btn btn-lg" href="https://forms.gle/PB1P3mX7BeZd4mrr9" target="_blank" rel="noreferrer">Complete the Learning Needs Assessment</a>
+            <a class="btn btn-lg" href="#assessment">Complete the Learning Needs Assessment</a>
             <p>Running a small business team? See <a class="tec-link" href="/academy/sme/team-training/">SME Team Training</a>.</p>
           </div>
         </div>
@@ -522,7 +523,7 @@ html.js .tp[hidden]{display:none}
               <div class="tec-result-value" id="tec-estimate">&#x20A6;1,375,000</div>
               <p class="tec-result-note">Estimate only. Your final quote is confirmed after a short Learning Needs Assessment.</p>
             </div>
-            <div class="tec-cta"><a class="btn" href="https://forms.gle/PB1P3mX7BeZd4mrr9" target="_blank" rel="noopener">Get your custom quote</a></div>
+            <div class="tec-cta"><a class="btn" href="#assessment">Get your custom quote</a></div>
           </div>
         </div>
         <script>
@@ -567,13 +568,92 @@ html.js .tp[hidden]{display:none}
         </script>
       </section>
 
+      <!-- assessment:start -->
+      <!-- Built by tools/build-assessments.py from data/assessments.json. Edit the data file, not this block. -->
+      <section id="assessment">
+        <div class="wrap">
+          <div class="center">
+            <h2 class="t">Learning Needs Assessment</h2>
+            <p class="sub">Tell us about your team&#x27;s work, challenges and goals. We use your answers to find the gaps and recommend the most relevant training path.</p>
+          </div>
+          <div class="sna-card" data-form="Corporate" data-event="corporate_assessment" data-title-field="company_name">
+            <div class="sna-intro">
+              <div class="sna-head">
+                <span class="sna-count">About ten minutes</span>
+                <h3 class="sna-title">Four short steps</h3>
+                <p class="sna-sub">Our focus is practical work and results, not general theory. Your answers help us recommend the right program for your team.</p>
+              </div>
+              <div class="sna-body">
+                <ul class="sna-facts"><li><b>Step 1.</b> Your company and how to reach you</li><li><b>Step 2.</b> The training you are looking for</li><li><b>Step 3.</b> What is happening in the team now</li><li><b>Step 4.</b> The results and channels that matter</li></ul>
+                <button class="btn btn-lg sna-start" type="button">Start the assessment</button>
+              </div>
+            </div>
+            <form class="sna-form" novalidate hidden>
+              <div class="sna-head">
+                <span class="sna-count sna-step-count">Step 1 of 4</span>
+                <h3 class="sna-title sna-step-title">Your company</h3>
+              </div>
+              <div class="sna-body">
+                <fieldset class="sna-step" data-title="Your company">
+                  <div class="sna-row"><label class="sna-field">Company name<input type="text" name="company_name" data-label="Company name" required autocomplete="organization"></label><label class="sna-field">Company industry<input type="text" name="industry" data-label="Company industry" required></label></div>
+                  <label class="sna-field">Company website<input type="url" name="website" data-label="Company website" required inputmode="url" placeholder="https://"></label>
+                  <div class="sna-row"><label class="sna-field">Primary contact name<input type="text" name="name" data-label="Contact name" required autocomplete="name"></label><label class="sna-field">Role or department<input type="text" name="role" data-label="Role or department" required></label></div>
+                  <div class="sna-row"><label class="sna-field">Email address<input type="email" name="email" data-label="Email" required data-lc="email" autocomplete="email"></label><label class="sna-field">Phone number<input type="tel" name="phone" data-label="Phone" required inputmode="tel" autocomplete="tel" data-check="intl" placeholder="+234 812 654 6251"></label></div>
+                </fieldset>
+                <fieldset class="sna-step" data-title="The training">
+                  <div class="sna-field">What type of support are you exploring?<small>Choose all that apply.</small><div class="sna-choice" data-need="support" data-label="Support type" role="group" aria-label="What type of support are you exploring?"><label><input type="checkbox" name="support" value="Corporate training or workshop"> Corporate training or workshop</label><label><input type="checkbox" name="support" value="Capability building for a specific initiative"> Capability building for a specific initiative</label><label><input type="checkbox" name="support" value="Ongoing learning or upskilling"> Ongoing learning or upskilling</label><label><input type="checkbox" name="support" value="Other" data-other> Other</label></div><input class="sna-other" type="text" data-other-for="support" placeholder="Tell us more" aria-label="What type of support are you exploring?: other" hidden></div>
+                  <div class="sna-field">Preferred delivery format<div class="sna-choice" data-need="format" data-label="Delivery format" role="group" aria-label="Preferred delivery format"><label><input type="radio" name="format" value="Virtual"> Virtual</label><label><input type="radio" name="format" value="In-person"> In-person</label><label><input type="radio" name="format" value="Hybrid"> Hybrid</label></div></div>
+                  <div class="sna-field">Preferred duration<small>Choose all that apply.</small><div class="sna-choice" data-need="duration" data-label="Duration" role="group" aria-label="Preferred duration"><label><input type="checkbox" name="duration" value="1-day session"> 1-day session</label><label><input type="checkbox" name="duration" value="2-day session"> 2-day session</label><label><input type="checkbox" name="duration" value="3-day session"> 3-day session</label><label><input type="checkbox" name="duration" value="5-day session"> 5-day session</label><label><input type="checkbox" name="duration" value="2 weeks"> 2 weeks</label><label><input type="checkbox" name="duration" value="1 month"> 1 month</label><label><input type="checkbox" name="duration" value="3 months"> 3 months</label><label><input type="checkbox" name="duration" value="Other" data-other> Other</label></div><input class="sna-other" type="text" data-other-for="duration" placeholder="Tell us more" aria-label="Preferred duration: other" hidden></div>
+                  <label class="sna-field">How many team members will participate?<input type="number" name="team_size" data-label="Team size" required min="1" inputmode="numeric"></label>
+                  <div class="sna-field">Which functions will be represented?<small>Choose all that apply.</small><div class="sna-choice" data-need="functions" data-label="Functions" role="group" aria-label="Which functions will be represented?"><label><input type="checkbox" name="functions" value="Product marketing"> Product marketing</label><label><input type="checkbox" name="functions" value="Performance or growth marketing"> Performance or growth marketing</label><label><input type="checkbox" name="functions" value="Digital marketing"> Digital marketing</label><label><input type="checkbox" name="functions" value="Brand or corporate communications"> Brand or corporate communications</label><label><input type="checkbox" name="functions" value="CRM or lifecycle marketing"> CRM or lifecycle marketing</label><label><input type="checkbox" name="functions" value="Content or social media"> Content or social media</label><label><input type="checkbox" name="functions" value="Partnerships"> Partnerships</label><label><input type="checkbox" name="functions" value="Other" data-other> Other</label></div><input class="sna-other" type="text" data-other-for="functions" placeholder="Tell us more" aria-label="Which functions will be represented?: other" hidden></div>
+                  <div class="sna-field">What is the seniority mix of participants?<small>Choose all that apply.</small><div class="sna-choice" data-need="seniority" data-label="Seniority" role="group" aria-label="What is the seniority mix of participants?"><label><input type="checkbox" name="seniority" value="Junior team members"> Junior team members</label><label><input type="checkbox" name="seniority" value="Mid-level managers"> Mid-level managers</label><label><input type="checkbox" name="seniority" value="Team leads or heads of function"> Team leads or heads of function</label><label><input type="checkbox" name="seniority" value="Mixed levels"> Mixed levels</label><label><input type="checkbox" name="seniority" value="C-level or executives"> C-level or executives</label></div></div>
+                </fieldset>
+                <fieldset class="sna-step" data-title="Your team today">
+                  <label class="sna-field">What prompted this request for training at this time?<small>Write N/A if it doesn&#x27;t apply.</small><textarea name="prompt" data-label="What prompted it" required rows="3"></textarea></label>
+                  <label class="sna-field">What is currently not working as expected within the team?<small>Write N/A if it doesn&#x27;t apply.</small><textarea name="not_working" data-label="Not working" required rows="3"></textarea></label>
+                  <label class="sna-field">If nothing changes in the next 3 to 6 months, what is the likely impact on performance or outcomes?<small>Write N/A if it doesn&#x27;t apply.</small><textarea name="impact" data-label="Impact if nothing changes" required rows="3"></textarea></label>
+                  <label class="sna-field">At the end of this engagement, what would success look like for you?<small>Write N/A if it doesn&#x27;t apply.</small><textarea name="success" data-label="Success" required rows="3"></textarea></label>
+                </fieldset>
+                <fieldset class="sna-step" data-title="Goals and channels">
+                  <div class="sna-field">Which areas should this training support improve?<small>Choose all that apply.</small><div class="sna-choice" data-need="areas" data-label="Areas to improve" role="group" aria-label="Which areas should this training support improve?"><label><input type="checkbox" name="areas" value="Customer acquisition"> Customer acquisition</label><label><input type="checkbox" name="areas" value="Campaign planning and execution"> Campaign planning and execution</label><label><input type="checkbox" name="areas" value="Lead quality or conversion"> Lead quality or conversion</label><label><input type="checkbox" name="areas" value="Activation or onboarding"> Activation or onboarding</label><label><input type="checkbox" name="areas" value="Retention or lifecycle engagement"> Retention or lifecycle engagement</label><label><input type="checkbox" name="areas" value="AI and marketing automation"> AI and marketing automation</label><label><input type="checkbox" name="areas" value="Internal capability and confidence"> Internal capability and confidence</label><label><input type="checkbox" name="areas" value="Other" data-other> Other</label></div><input class="sna-other" type="text" data-other-for="areas" placeholder="Tell us more" aria-label="Which areas should this training support improve?: other" hidden></div>
+                  <label class="sna-field">Are there specific business metrics or outcomes this engagement should support?<small>Write N/A if it doesn&#x27;t apply.</small><textarea name="metrics" data-label="Metrics" required rows="3"></textarea></label>
+                  <div class="sna-field">What are your primary marketing or growth channels today?<small>Choose all that apply.</small><div class="sna-choice" data-need="channels" data-label="Channels" role="group" aria-label="What are your primary marketing or growth channels today?"><label><input type="checkbox" name="channels" value="Paid ads (Google, Meta, LinkedIn, others)"> Paid ads (Google, Meta, LinkedIn, others)</label><label><input type="checkbox" name="channels" value="Organic social media"> Organic social media</label><label><input type="checkbox" name="channels" value="Content and SEO"> Content and SEO</label><label><input type="checkbox" name="channels" value="Email marketing or newsletters"> Email marketing or newsletters</label><label><input type="checkbox" name="channels" value="Partnerships, influencers or affiliates"> Partnerships, influencers or affiliates</label><label><input type="checkbox" name="channels" value="Sales-led outbound"> Sales-led outbound</label><label><input type="checkbox" name="channels" value="Events or community-led growth"> Events or community-led growth</label><label><input type="checkbox" name="channels" value="App or product-led channels"> App or product-led channels</label><label><input type="checkbox" name="channels" value="Other" data-other> Other</label></div><input class="sna-other" type="text" data-other-for="channels" placeholder="Tell us more" aria-label="What are your primary marketing or growth channels today?: other" hidden></div>
+                  <div class="sna-field">Where does the team feel most uncertain or inconsistent?<small>Choose all that apply.</small><div class="sna-choice" data-need="uncertain" data-label="Most uncertain" role="group" aria-label="Where does the team feel most uncertain or inconsistent?"><label><input type="checkbox" name="uncertain" value="Channel strategy and allocation"> Channel strategy and allocation</label><label><input type="checkbox" name="uncertain" value="Measurement and attribution"> Measurement and attribution</label><label><input type="checkbox" name="uncertain" value="Lifecycle or retention programs"> Lifecycle or retention programs</label><label><input type="checkbox" name="uncertain" value="Using tools effectively"> Using tools effectively</label><label><input type="checkbox" name="uncertain" value="Using AI and automation tools"> Using AI and automation tools</label><label><input type="checkbox" name="uncertain" value="Experimentation and testing"> Experimentation and testing</label><label><input type="checkbox" name="uncertain" value="Aligning execution across the team"> Aligning execution across the team</label><label><input type="checkbox" name="uncertain" value="Not sure"> Not sure</label><label><input type="checkbox" name="uncertain" value="Other" data-other> Other</label></div><input class="sna-other" type="text" data-other-for="uncertain" placeholder="Tell us more" aria-label="Where does the team feel most uncertain or inconsistent?: other" hidden></div>
+                  <label class="sna-hp" aria-hidden="true">Leave this empty<input name="hp_field" tabindex="-1" autocomplete="off"></label>
+                </fieldset>
+                <p class="sna-error" role="alert" hidden></p>
+                <div class="sna-actions">
+                  <button class="btn btn-ghost sna-back" type="button">Back</button>
+                  <button class="btn sna-next" type="button">Next</button>
+                  <button class="btn sna-submit" type="submit" hidden>Send the assessment</button>
+                </div>
+              </div>
+            </form>
+            <div class="sna-done" hidden>
+              <div class="sna-head">
+                <span class="sna-count">Done</span>
+                <h3 class="sna-title">Thank you</h3>
+              </div>
+              <div class="sna-body">
+                <p class="sna-done-msg">We have your answers. We will review them and come back to you with a recommended training path for your team.</p>
+                <p class="sna-note">Questions in the meantime? Email hello@marketinginaction.xyz.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <link rel="stylesheet" href="/assets/needs-assessment.css?v=20261227">
+      <script src="/assets/lead-checks.js" defer></script>
+      <script src="/assets/needs-assessment.js?v=20261227" defer></script>
+      <!-- assessment:end -->
+
       <!-- Final CTA -->
       <section class="final">
         <div class="wrap">
           <div class="card">
             <h2>Ready to <span class="band">upskill your team</span>?</h2>
             <p>Complete a short Learning Needs Assessment to help us understand your team's context, identify execution gaps, and recommend the most relevant training path.</p>
-            <a class="btn btn-lg" href="https://forms.gle/PB1P3mX7BeZd4mrr9" target="_blank" rel="noreferrer">Complete Learning Needs Assessment</a>
+            <a class="btn btn-lg" href="#assessment">Complete Learning Needs Assessment</a>
           </div>
         </div>
       </section>
