@@ -22,23 +22,25 @@
   var SHEET = 'https://script.google.com/macros/s/AKfycbxLVrPk0NzVImYcPVo5X_IONzaGzEmwLUpANs-OD2hMCUfMNNZ_WK6QmdSEd0venQc/exec';
   var SELAR_ONLY_PARAM = /(^|&)(coupon|ref|aff|affiliate|discount|promo)=/i;
 
-  /* Christmas half price. Until OFFER_END every buy link for these programs carries its Selar coupon, so the buyer pays half on
-   * Selar, and a strip at the top of the page says so. From OFFER_END the script does nothing here and the links go back to Bachs
-   * at list price on their own. OFFER_END is 10:59 PM Lagos on 27 December, the end time the Selar dashboard shows for the coupons. */
-  var OFFER_END = Date.parse('2026-12-27T22:59:00+01:00');
+  /* Christmas half price. Until its program's end time every buy link carries its Selar coupon, so the buyer pays half on Selar,
+   * and a strip at the top of the page says so. After that the script does nothing here and the links go back to Bachs at list
+   * price on their own. Each end is 10:59 PM Lagos, the end time the Selar dashboard shows for that coupon, so a page never offers
+   * a coupon Selar has stopped accepting. */
+  var DEC27 = { at: Date.parse('2026-12-27T22:59:00+01:00'), label: '27 December' };
+  var DEC31 = { at: Date.parse('2026-12-31T22:59:00+01:00'), label: '31 December' };
   var OFFER = {
-    digitalincomemadeeasy: { code: 'DIME50', now: '₦22,500', was: '₦45,000' },
-    dimemasterclass: { code: 'MASTERCLASS50', now: '₦5,000', was: '₦10,000' },
-    dollarblueprint: { code: 'BLUEPRINT50', now: '₦10,000', was: '₦20,000' },
-    marketingprogram: { code: 'BOOTCAMP50', now: '₦37,500', was: '₦75,000', note: 'Bootcamp Pro' },
-    onlinemarketingbundle: { code: 'MENTORSHIP50', now: '₦22,500', was: '₦45,000' }
+    digitalincomemadeeasy: { code: 'DIME50', now: '₦22,500', was: '₦45,000', end: DEC31 },
+    dimemasterclass: { code: 'MASTERCLASS50', now: '₦5,000', was: '₦10,000', end: DEC27 },
+    dollarblueprint: { code: 'BLUEPRINT50', now: '₦10,000', was: '₦20,000', end: DEC31 },
+    marketingprogram: { code: 'BOOTCAMP50', now: '₦37,500', was: '₦75,000', note: 'Bootcamp Pro', end: DEC27 },
+    onlinemarketingbundle: { code: 'MENTORSHIP50', now: '₦22,500', was: '₦45,000', end: DEC27 }
   };
   function offerFor(href) {
     var m = /selar\.(?:com|co)\/([^/?#]+)/i.exec(href || '');
-    return m && OFFER[m[1].toLowerCase()];
+    var o = m && OFFER[m[1].toLowerCase()];
+    return o && Date.now() < o.end.at ? o : null;
   }
   function applyOffer() {
-    if (!(Date.now() < OFFER_END)) return;
     var shown = null;
     Array.prototype.forEach.call(document.querySelectorAll('a[href*="selar.com"][href*="add_to_cart"]'), function (a) {
       var o = offerFor(a.href);
@@ -61,7 +63,7 @@
     }
     s.id = 'miaXmasStrip';
     s.textContent = 'Christmas half price: ' + (shown.note ? shown.note + ' is ' : '') + shown.now + ' instead of ' + shown.was +
-      ' until 27 December. The discount is applied at checkout.';
+      ' until ' + shown.end.label + '. The discount is applied at checkout.';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyOffer); else applyOffer();
 
