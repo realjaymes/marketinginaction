@@ -26,14 +26,13 @@
    * and a strip at the top of the page says so. After that the script does nothing here and the links go back to Bachs at list
    * price on their own. Each end is 10:59 PM Lagos, the end time the Selar dashboard shows for that coupon, so a page never offers
    * a coupon Selar has stopped accepting. */
-  var DEC27 = { at: Date.parse('2026-12-27T22:59:00+01:00'), label: '27 December' };
   var DEC31 = { at: Date.parse('2026-12-31T22:59:00+01:00'), label: '31 December' };
   var OFFER = {
     digitalincomemadeeasy: { code: 'DIME50', now: '₦22,500', was: '₦45,000', end: DEC31 },
-    dimemasterclass: { code: 'MASTERCLASS50', now: '₦5,000', was: '₦10,000', end: DEC27 },
+    dimemasterclass: { code: 'MASTERCLASS50', now: '₦5,000', was: '₦10,000', end: DEC31 },
     dollarblueprint: { code: 'BLUEPRINT50', now: '₦10,000', was: '₦20,000', end: DEC31 },
-    marketingprogram: { code: 'BOOTCAMP50', now: '₦37,500', was: '₦75,000', note: 'Bootcamp Pro', end: DEC27 },
-    onlinemarketingbundle: { code: 'MENTORSHIP50', now: '₦22,500', was: '₦45,000', end: DEC27 }
+    marketingprogram: { code: 'BOOTCAMP50', now: '₦37,500', was: '₦75,000', note: 'Bootcamp Pro', end: DEC31 },
+    onlinemarketingbundle: { code: 'MENTORSHIP50', now: '₦22,500', was: '₦45,000', end: DEC31 }
   };
   function offerFor(href) {
     var m = /selar\.(?:com|co)\/([^/?#]+)/i.exec(href || '');
