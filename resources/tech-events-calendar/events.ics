@@ -185,6 +185,16 @@ DESCRIPTION:A marketing and branding exhibition showcasing advertising technolog
 URL:https://www.modernmarketingexpo.co.za/cape-town-expo-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:applied-machine-learning-days-africa-2027-2027-03-22@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270326
+SUMMARY:Applied Machine Learning Days Africa 2027
+LOCATION:To be announced\, Accra\, Ghana
+DESCRIPTION:An applied artificial intelligence and machine learning conference featuring researchers\, technology entrepreneurs\, practical workshops and a startup founders bootcamp. Applied Machine Learning Days in Africa+1 https://mlafrica.org/
+URL:https://mlafrica.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:nigeria-energy-technology-conference-2027-2027-03-24@marketinginaction.xyz
 DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270324
@@ -425,6 +435,16 @@ DESCRIPTION:A European marketing technology summit connecting marketing\, CRM\, 
 URL:https://themartechsummit.com/summit-dates/
 END:VEVENT
 BEGIN:VEVENT
+UID:deep-learning-indaba-2027-2027-07-11@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270717
+SUMMARY:Deep Learning Indaba 2027
+LOCATION:University of the Witwatersrand\, Johannesburg\, South Africa
+DESCRIPTION:The tenth-anniversary gathering of Africa's AI and machine learning community featuring research presentations\, practical sessions\, startup participation and professional networking. Deep Learning Indaba 2027+1 https://deeplearningindaba.com/2027/
+URL:https://deeplearningindaba.com/2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:africa-technology-show-kenya-2027-2027-07-25@marketinginaction.xyz
 DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270725
@@ -563,6 +583,26 @@ SUMMARY:Slush
 LOCATION:Helsinki\, Finland
 DESCRIPTION:Founder-focused startup event in Helsinki. https://slush.org/
 URL:https://slush.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:african-startup-expo-2027-2027-12-02@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271205
+SUMMARY:African Startup Expo 2027
+LOCATION:Casablanca International Fair (OFEC)\, Casablanca\, Morocco
+DESCRIPTION:A pan-African startup exhibition connecting founders\, venture capital firms\, angel investors and technology companies through pitch sessions\, workshops and investment networking. African Stratup Expo+1 https://africanstartupexpo.com/
+URL:https://africanstartupexpo.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bridge-summit-2027-2027-12-04@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271209
+SUMMARY:BRIDGE Summit 2027
+LOCATION:Yas Island\, Abu Dhabi\, United Arab Emirates
+DESCRIPTION:A major international creator economy and media summit covering marketing\, artificial intelligence\, technology\, content creation\, entertainment and investment. bridgesummit.com+1 https://bridgesummit.com/en
+URL:https://bridgesummit.com/en
 END:VEVENT
 BEGIN:VEVENT
 UID:gitex-global-2026-2027-12-06@marketinginaction.xyz

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Applied Machine Learning Days Africa 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:applied-machine-learning-days-africa-2027-2027-03-22@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270326
+SUMMARY:Applied Machine Learning Days Africa 2027
+LOCATION:To be announced\, Accra\, Ghana
+DESCRIPTION:An applied artificial intelligence and machine learning conference featuring researchers\, technology entrepreneurs\, practical workshops and a startup founders bootcamp. Applied Machine Learning Days in Africa+1 https://mlafrica.org/
+URL:https://mlafrica.org/
+END:VEVENT
+END:VCALENDAR

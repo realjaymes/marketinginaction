@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:African Startup Expo 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:african-startup-expo-2027-2027-12-02@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271205
+SUMMARY:African Startup Expo 2027
+LOCATION:Casablanca International Fair (OFEC)\, Casablanca\, Morocco
+DESCRIPTION:A pan-African startup exhibition connecting founders\, venture capital firms\, angel investors and technology companies through pitch sessions\, workshops and investment networking. African Stratup Expo+1 https://africanstartupexpo.com/
+URL:https://africanstartupexpo.com/
+END:VEVENT
+END:VCALENDAR

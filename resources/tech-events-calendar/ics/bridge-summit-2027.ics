@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:BRIDGE Summit 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:bridge-summit-2027-2027-12-04@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271209
+SUMMARY:BRIDGE Summit 2027
+LOCATION:Yas Island\, Abu Dhabi\, United Arab Emirates
+DESCRIPTION:A major international creator economy and media summit covering marketing\, artificial intelligence\, technology\, content creation\, entertainment and investment. bridgesummit.com+1 https://bridgesummit.com/en
+URL:https://bridgesummit.com/en
+END:VEVENT
+END:VCALENDAR

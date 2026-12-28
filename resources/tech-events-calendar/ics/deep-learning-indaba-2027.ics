@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marketing In Action//Tech Events Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Deep Learning Indaba 2027
+X-WR-TIMEZONE:Africa/Lagos
+BEGIN:VEVENT
+UID:deep-learning-indaba-2027-2027-07-11@marketinginaction.xyz
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270717
+SUMMARY:Deep Learning Indaba 2027
+LOCATION:University of the Witwatersrand\, Johannesburg\, South Africa
+DESCRIPTION:The tenth-anniversary gathering of Africa's AI and machine learning community featuring research presentations\, practical sessions\, startup participation and professional networking. Deep Learning Indaba 2027+1 https://deeplearningindaba.com/2027/
+URL:https://deeplearningindaba.com/2027/
+END:VEVENT
+END:VCALENDAR
