@@ -420,6 +420,7 @@
                         <button type="button" class="book-btn book-btn--secondary" onclick="recBack()">← Back</button>
                         <a class="book-btn book-btn--primary" id="recBtn" href="#">Continue →</a>
                     </div>
+                    <p id="recMore" style="display:none;text-align:center;margin:14px 0 0;font-size:.95rem;"><a href="#" style="color:inherit;text-decoration:underline;">Read about the program first</a></p>
                 </div>
             </section>
 
@@ -607,11 +608,19 @@
             showRec('dollar', 'step2dollar');
         };
 
-        // Giveaway winners arrive with ?gift=MIAGIFT (read by bachs-pay.js). Every route then ends on a program sales page,
-        // where the gift coupon makes the place free: business owners go to the Mentorship, DIME goes to its sales page
-        // instead of the free class, and each button carries the code in case the browser keeps no storage.
+        // Giveaway winners arrive with ?gift=MIAGIFT (read by bachs-pay.js). Every route then ends on a button that opens the
+        // program's Selar checkout with the store-wide gift coupon, so the place is free and the winner types their details once.
         var GIFT = (window.miaGift && window.miaGift()) || '';
         if (GIFT) {
+            // Each program route opens its Selar checkout straight away with the gift code, so a winner types their
+            // details once, on Selar. The sales page stays one tap away under the button.
+            var GIFT_CHECKOUT = { bootcamp: 'marketingprogram', dime: 'digitalincomemadeeasy', bundle: 'onlinemarketingbundle', dollar: 'dollarblueprint' };
+            Object.keys(GIFT_CHECKOUT).forEach(function (k) {
+                REC[k] = Object.assign({}, REC[k], {
+                    checkout: 'https://selar.com/' + GIFT_CHECKOUT[k] + '?add_to_cart=1&coupon=' + encodeURIComponent(GIFT),
+                    bullets: (REC[k].bullets || []).map(function (b) { return b.replace(/\s*₦[\d,]+\.?$/, ''); })
+                });
+            });
             REC.adsetup = REC.bundle;
             // Winners see only the four program routes: no "just exploring" answer, and business owners skip the
             // budget and done-for-you questions and go straight to the Mentorship.
@@ -642,11 +651,20 @@
                 }
             }
             var btn = document.getElementById('recBtn');
-            btn.textContent = r.btn;
-            btn.setAttribute('href', r.href);
+            var more = document.getElementById('recMore');
+            if (GIFT && r.checkout) {
+                btn.textContent = 'Claim your free place →';
+                btn.setAttribute('href', r.checkout);
+                more.querySelector('a').setAttribute('href', r.href);
+                more.style.display = 'block';
+            } else {
+                btn.textContent = r.btn;
+                btn.setAttribute('href', r.href);
+                more.style.display = 'none';
+            }
             currentRecBack = backOverride || r.back;
             window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ event: 'router_route_selected', route: type, destination: r.href });
+            window.dataLayer.push({ event: 'router_route_selected', route: type, destination: (GIFT && r.checkout) || r.href });
             show('stepRec');
         }
         window.recBack = function() { show(currentRecBack); };
