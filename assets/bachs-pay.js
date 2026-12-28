@@ -39,7 +39,61 @@
     var o = m && OFFER[m[1].toLowerCase()];
     return o && Date.now() < o.end.at ? o : null;
   }
+
+  /* Giveaway places. A winner's link (marketinginaction.xyz/book/?gift=MIAGIFT) turns the gift on in that browser until the
+   * Selar coupon ends. While it is on, every program buy link carries the one store-wide 100% coupon MIAGIFT in place of the
+   * half price one, so the place costs nothing on Selar, and the book page sends the winner to the program sales pages. The
+   * coupon ends 10:59 PM Lagos on 4 January. Only the five program links get it. */
+  var GIFT = {
+    code: 'MIAGIFT', until: Date.parse('2027-01-04T22:59:00+01:00'),
+    programs: ['digitalincomemadeeasy', 'dimemasterclass', 'dollarblueprint', 'marketingprogram', 'onlinemarketingbundle']
+  };
+  function giftOn() {
+    if (Date.now() >= GIFT.until) return false;
+    var q = '';
+    try { q = new URLSearchParams(window.location.search).get('gift') || ''; } catch (err) {}
+    if (q.toUpperCase() === GIFT.code) { try { window.localStorage.setItem('miaGift', GIFT.code); } catch (err) {} return true; }
+    try { return window.localStorage.getItem('miaGift') === GIFT.code; } catch (err) { return false; }
+  }
+  window.miaGift = function () { return giftOn() ? GIFT.code : ''; };
+  function useCoupon(href, code) {
+    return /[?&]coupon=/i.test(href) ? href.replace(/([?&])coupon=[^&#]*/i, '$1coupon=' + code) : href.replace(/add_to_cart=1/i, 'add_to_cart=1&coupon=' + code);
+  }
+  function sayCheckoutOnSelar() {
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), t;
+    while ((t = walk.nextNode())) {
+      if (t.nodeValue.indexOf('checkout on Bachs') > -1) t.nodeValue = t.nodeValue.split('checkout on Bachs').join('checkout on Selar');
+    }
+  }
+  function topBar() {
+    var s = document.querySelector('.announcement-bar');
+    if (!s) {
+      s = document.createElement('div');
+      s.style.cssText = 'background:#1C1C1C;color:#fff;text-align:center;font-weight:700;font-size:.9rem;line-height:1.4;padding:10px 16px;';
+      document.body.insertBefore(s, document.body.firstChild);
+    }
+    s.id = 'miaXmasStrip';
+    return s;
+  }
+  function applyGift() {
+    var given = false;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="selar.com"][href*="add_to_cart"]'), function (a) {
+      var m = /selar\.(?:com|co)\/([^/?#]+)/i.exec(a.href);
+      if (!m || GIFT.programs.indexOf(m[1].toLowerCase()) < 0) return;
+      a.href = useCoupon(a.href, GIFT.code);
+      given = true;
+    });
+    if (!given) return;
+    // A winner came to claim a free place, so nothing pops up over the page: no exit-intent popup, no purchase notifications.
+    var calm = document.createElement('style');
+    calm.textContent = '#exitOverlay,.exit-overlay,#purchaseNotification,.purchase-notification{display:none!important}';
+    document.head.appendChild(calm);
+    sayCheckoutOnSelar();
+    topBar().textContent = 'Your free place from the Christmas giveaway: your gift code is applied at checkout on Selar, so you pay nothing.';
+  }
+
   function applyOffer() {
+    if (giftOn()) { applyGift(); return; }
     var shown = null;
     Array.prototype.forEach.call(document.querySelectorAll('a[href*="selar.com"][href*="add_to_cart"]'), function (a) {
       var o = offerFor(a.href);
@@ -48,20 +102,10 @@
       shown = shown || o;
     });
     if (!shown || byId('miaXmasStrip')) return;
-    /* The coupon checkout is on Selar, so the page's trust lines say Selar while the offer runs. */
-    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), t;
-    while ((t = walk.nextNode())) {
-      if (t.nodeValue.indexOf('checkout on Bachs') > -1) t.nodeValue = t.nodeValue.split('checkout on Bachs').join('checkout on Selar');
-    }
-    /* The page's own announcement bar names the list price, so its text is replaced for the offer, or a bar is added when none exists. */
-    var s = document.querySelector('.announcement-bar');
-    if (!s) {
-      s = document.createElement('div');
-      s.style.cssText = 'background:#1C1C1C;color:#fff;text-align:center;font-weight:700;font-size:.9rem;line-height:1.4;padding:10px 16px;';
-      document.body.insertBefore(s, document.body.firstChild);
-    }
-    s.id = 'miaXmasStrip';
-    s.textContent = 'Christmas half price: ' + (shown.note ? shown.note + ' is ' : '') + shown.now + ' instead of ' + shown.was +
+    /* The coupon checkout is on Selar, so the page's trust lines say Selar while the offer runs. The page's own announcement bar
+     * names the list price, so its text is replaced for the offer, or a bar is added when none exists. */
+    sayCheckoutOnSelar();
+    topBar().textContent = 'Christmas half price: ' + (shown.note ? shown.note + ' is ' : '') + shown.now + ' instead of ' + shown.was +
       ' until ' + shown.end.label + '. The discount is applied at checkout.';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyOffer); else applyOffer();

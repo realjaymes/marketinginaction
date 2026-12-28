@@ -426,6 +426,7 @@
         </div>
     </main>
 
+    <script src="/assets/bachs-pay.js?v=20261228b"></script>
     <script>
     (function() {
         var CALENDAR_URL = 'https://calendar.app.google/HZ9KVJw85E6C2cb19';
@@ -553,7 +554,7 @@
             if (!v) { showError('step1Error'); return; }
             hideError('step1Error');
             captured.intent = v;
-            if (v === 'business-owner') { show('step2biz'); }
+            if (v === 'business-owner') { if (GIFT) { showRec('bundle'); return; } show('step2biz'); }
             else if (v === 'make-money-online') { showRec('dime'); }
             else if (v === 'dollar') { show('step2dollar'); }
             else if (v === 'marketer') { showRec('bootcamp'); }
@@ -579,6 +580,7 @@
             if (!v) { showError('step3Error'); return; }
             hideError('step3Error');
             captured.retainer = retainerLabels[v] || v;
+            if (GIFT) { showRec('bundle'); return; }
             if (v === 'ready' || v === 'learn-more') {
                 show('step4contact');
                 setTimeout(function() {
@@ -605,10 +607,28 @@
             showRec('dollar', 'step2dollar');
         };
 
+        // Giveaway winners arrive with ?gift=MIAGIFT (read by bachs-pay.js). Every route then ends on a program sales page,
+        // where the gift coupon makes the place free: business owners go to the Mentorship, DIME goes to its sales page
+        // instead of the free class, and each button carries the code in case the browser keeps no storage.
+        var GIFT = (window.miaGift && window.miaGift()) || '';
+        if (GIFT) {
+            REC.adsetup = REC.bundle;
+            // Winners see only the four program routes: no "just exploring" answer, and business owners skip the
+            // budget and done-for-you questions and go straight to the Mentorship.
+            var explore = document.querySelector('input[name="intent"][value="exploring"]');
+            if (explore) explore.closest('label').style.display = 'none';
+            REC.dime = Object.assign({}, REC.dime, { href: '/academy/dime/', btn: 'Explore DIME →', bullets: REC.dime.bullets.slice(0, 2) });
+            var giftNote = document.createElement('div');
+            giftNote.style.cssText = 'background:#1C1C1C;color:#fff;text-align:center;font-weight:700;font-size:.9rem;line-height:1.4;padding:10px 16px;';
+            giftNote.textContent = 'Your free place from the Christmas giveaway: answer a few questions, pick the program that fits, and your gift code is applied at checkout.';
+            document.body.insertBefore(giftNote, document.body.firstChild);
+        }
+
         // Recommendation card
         var currentRecBack = 'step1';
         function showRec(type, backOverride) {
             var r = REC[type];
+            if (GIFT && r.href.indexOf('/academy/') === 0) r = Object.assign({}, r, { href: r.href + '?gift=' + encodeURIComponent(GIFT) });
             document.getElementById('recTitle').textContent = r.title;
             document.getElementById('recBody').textContent = r.body;
             var bl = document.getElementById('recBullets');
