@@ -2,9 +2,15 @@
   "events": [
     {
       "kind": "event-site-down",
+      "slug": "growth-africa-summit",
+      "name": "Growth Africa Summit",
+      "message": "Its site has failed 2 runs in a row (404). Mark it discontinued or give a new link."
+    },
+    {
+      "kind": "event-site-down",
       "slug": "tech-unite-africa",
       "name": "Tech Unite Africa",
-      "message": "Its site has failed 2 runs in a row (down). Mark it discontinued or give a new link."
+      "message": "Its site has failed 3 runs in a row (down). Mark it discontinued or give a new link."
     },
     {
       "kind": "event-date-unconfirmed",
@@ -20,9 +26,27 @@
     },
     {
       "kind": "event-date-unconfirmed",
+      "slug": "digimarcon-africa",
+      "name": "DigiMarCon Africa",
+      "message": "Its page no longer shows 2027-10-06. Check whether the date moved: https://digimarconafrica.com/"
+    },
+    {
+      "kind": "event-date-unconfirmed",
+      "slug": "nigeria-energy-technology-conference-2027",
+      "name": "Nigeria Energy Technology Conference 2027",
+      "message": "Its page no longer shows 2027-03-24. Check whether the date moved: https://www.netcon.ng/"
+    },
+    {
+      "kind": "event-date-unconfirmed",
       "slug": "west-africa-gaming-convention-2027",
       "name": "West Africa Gaming Convention 2027",
       "message": "Its page no longer shows 2027-04-28. Check whether the date moved: https://wagconvention.com/"
+    },
+    {
+      "kind": "event-date-unconfirmed",
+      "slug": "africa-energy-technology-conference-2027",
+      "name": "Africa Energy Technology Conference 2027",
+      "message": "Its page no longer shows 2027-05-18. Check whether the date moved: https://www.aetconference.com/"
     },
     {
       "kind": "event-date-unconfirmed",
@@ -35,6 +59,12 @@
       "slug": "techcon-2027",
       "name": "TechCon 2027",
       "message": "Its page no longer shows 2027-02-28. Check whether the date moved: https://www.techcon.tech/"
+    },
+    {
+      "kind": "event-date-unconfirmed",
+      "slug": "africa-fintech-expo-2027",
+      "name": "Africa Fintech Expo 2027",
+      "message": "Its page no longer shows 2027-05-25. Check whether the date moved: https://africafintechexpo.com/"
     }
   ],
   "tools": [
@@ -261,6 +291,6 @@
       "message": "Possible pivot or acquisition: its homepage title and description changed. Was \"Zoho CRM | Built-in AI Agents\", now \"Zoho CRM | Top-rated Sales CRM Software by Customers\". Keep, rewrite or remove it."
     }
   ],
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-28",
   "leaders": []
 }
