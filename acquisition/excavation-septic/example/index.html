@@ -158,7 +158,7 @@
   <div class="inner">
     <div class="eyebrow">Free site estimate · <span data-city>your area</span></div>
     <h1>Get the right equipment and plan for your property work.</h1>
-    <p class="lead">Tell us about the site and the work you need. We'll call to review access, timing and the next step for an estimate.</p>
+    <p class="lead" data-bk-lead>Tell us about the site and the work you need. We'll call to review access, timing and the next step for an estimate.</p>
     <div data-form></div>
     <div class="trust"><span>✓ Homes, lots and acreage</span><span>✓ Site access reviewed</span><span>✓ Written estimate</span></div>
   </div>
@@ -183,7 +183,7 @@
       <div class="eyebrow">How it works</div>
       <h2>Start with the site and the job.</h2>
     </div>
-    <div class="steps"><div class="step"><h3>Describe the work</h3><p>Tell us the service, property type and timing.</p></div><div class="step"><h3>We call to review access</h3><p>We ask about the site, equipment access and any existing plans.</p></div><div class="step"><h3>We visit or schedule service</h3><p>We arrange the appropriate site review, pumping visit or project estimate.</p></div></div>
+    <div class="steps"><div class="step"><h3>Describe the work</h3><p>Tell us the service, property type and timing.</p></div><div class="step"><h3 data-bk-step2h>We call to review access</h3><p data-bk-step2p>We ask about the site, equipment access and any existing plans.</p></div><div class="step"><h3>We visit or schedule service</h3><p>We arrange the appropriate site review, pumping visit or project estimate.</p></div></div>
   </div>
 </section>
 
@@ -211,7 +211,7 @@
 
 <section class="pad" id="book">
   <div class="wrap">
-    <div class="center" style="margin-bottom:24px"><div class="eyebrow">Free site estimate</div><h2>Request your site estimate</h2><p>Tell us what the property needs and we'll call to review it.</p></div>
+    <div class="center" style="margin-bottom:24px"><div class="eyebrow">Free site estimate</div><h2>Request your site estimate</h2><p data-bk-bookp>Tell us what the property needs and we'll call to review it.</p></div>
     <div style="max-width:520px;margin:0 auto" data-form></div>
   </div>
 </section>
@@ -229,7 +229,7 @@
 <template id="form-tpl">
   <form class="formcard msform" novalidate>
     <h3>Request your site estimate</h3>
-    <div class="sub">Share the project basics. Three quick steps.</div>
+    <div class="sub" data-bk-sub>Share the project basics. Three quick steps.</div>
     <div class="msbar"><span></span><span></span><span></span></div>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
 
@@ -254,11 +254,17 @@
         <div><span class="q">Mobile number</span><input type="tel" name="phone" data-lc="phone" autocomplete="tel-national" placeholder="(555) 123-4567" required></div>
         <div><span class="q">Email</span><input type="email" name="email" data-lc="email" autocomplete="email" placeholder="you@email.com" required></div>
       </div>
+      <div data-bk-address hidden>
+        <span class="q">Street address for the visit</span>
+        <input type="text" name="address" autocomplete="street-address" placeholder="House number and street">
+      </div>
+      <div data-bk-hide>
       <span class="q">Best time to call you</span>
       <div class="taps three">
         <label class="tap"><input type="radio" name="bestTime" value="Morning" required><span>Morning</span></label>
         <label class="tap"><input type="radio" name="bestTime" value="Afternoon"><span>Afternoon</span></label>
         <label class="tap"><input type="radio" name="bestTime" value="Evening"><span>Evening</span></label>
+      </div>
       </div>
       <div class="err"></div>
       <div class="msnav"><button type="button" class="btn ghost back">← Back</button><button type="submit" class="btn">Request my estimate →</button></div>
@@ -269,6 +275,8 @@
 </template>
 
 <script src="/assets/lead-checks.js"></script>
+<script>window.BOOKING = {"slug": "excavation-septic", "tz_label": "Eastern Time", "visit": "in-home", "form_sub": "Answer a few questions, then pick a time for your site assessment.", "lead": "Tell us about the site and the work you need, then pick a time for an on-site site assessment.", "book_p": "Tell us what the property needs, then pick a time for the site assessment.", "submit": "See open times", "step2_h": "Pick your time", "step2_p": "Choose a time that suits you. A site specialist comes to the property.", "disqualify": []};</script>
+<script src="/assets/example-booking.js?v=00c2730ca7"></script>
 <script>
   // Demo backend: the Apps Script web app behind the "Demo submissions" tab of the
   // MIA Acquisition View Leads sheet (tools/example-pages-apps-script.gs).
@@ -281,6 +289,7 @@
   if (city) document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = city; });
 
   var tpl = document.getElementById('form-tpl');
+  if (window.ExampleBooking) ExampleBooking.prepare(tpl, window.BOOKING, ENDPOINT);
   document.querySelectorAll('[data-form]').forEach(function(slot){ slot.appendChild(tpl.content.cloneNode(true)); });
 
   if (window.LeadChecks) LeadChecks.attach();
@@ -293,6 +302,7 @@
       dots.forEach(function(d, idx){ d.classList.toggle('on', idx <= i); });
       cur = i;
     }
+    form._show = show;
     var FIELD_MSG = {zip: 'Please enter a 5-digit ZIP code.', name: 'Please enter your name.', phone: 'Please enter your mobile number.', email: 'Please enter your email address.'};
     function validPanel(){
       var p = panels[cur], err = p.querySelector('.err'), seen = {};
@@ -330,6 +340,7 @@
       data.utmSource = q.get('utm_source') || '';
       data.utmMedium = q.get('utm_medium') || '';
       data.utmCampaign = q.get('utm_campaign') || '';
+      if (window.ExampleBooking && ExampleBooking.active && !data.company) return ExampleBooking.onLead(form, data, btn);
       var done = function(){ thanks(form, data.name); };
       if (!ENDPOINT || data.company) return done();
       fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
@@ -337,6 +348,7 @@
     });
     show(0);
   });
+  if (window.ExampleBooking) ExampleBooking.start();
 
   function thanks(form, name){
     var first = name ? name.trim().split(' ')[0].replace(/[<>&"']/g, '') : '';

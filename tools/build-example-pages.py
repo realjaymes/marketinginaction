@@ -29,6 +29,7 @@ The three-layout comparison page for water treatment
 reference. This script does not touch it.
 """
 import argparse
+import hashlib
 import html
 import json
 import pathlib
@@ -37,6 +38,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "example-pages.json"
+# Booking step (on by default, ?book=0 shows the old form) for the niches listed in data/booking.json.
+BOOKING_DATA = ROOT / "data" / "booking.json"
+BOOKING = json.loads(BOOKING_DATA.read_text()) if BOOKING_DATA.exists() else {"niches": {}}
 SITE = "https://marketinginaction.xyz"
 
 # Apps Script web app for the "Demo submissions" tab. Empty means the form shows
@@ -80,6 +84,26 @@ def question(i, q):
     )
 
 
+def address_block(p):
+    """Street address field for in-home visits. Hidden until the booking step switches it on."""
+    if BOOKING["niches"].get(p["slug"], {}).get("visit") != "in-home":
+        return ""
+    return """      <div data-bk-address hidden>
+        <span class="q">Street address for the visit</span>
+        <input type="text" name="address" autocomplete="street-address" placeholder="House number and street">
+      </div>
+"""
+
+
+def booking_config(p):
+    """The slice of data/booking.json the page needs, or None for niches without booking."""
+    b = BOOKING["niches"].get(p["slug"])
+    if not b:
+        return None
+    keys = ["visit", "form_sub", "lead", "book_p", "submit", "step2_h", "step2_p", "disqualify"]
+    return {"slug": p["slug"], "tz_label": BOOKING["tz_label"], **{k: b[k] for k in keys}}
+
+
 def form(p):
     qs = p["questions"]
     first, rest = qs[:2], qs[2:]
@@ -89,7 +113,7 @@ def form(p):
     return f"""<template id="form-tpl">
   <form class="formcard msform" novalidate>
     <h3>{esc(p["form_title"])}</h3>
-    <div class="sub">{esc(p["form_sub"])}</div>
+    <div class="sub" data-bk-sub>{esc(p["form_sub"])}</div>
     <div class="msbar"><span></span><span></span><span></span></div>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
 
@@ -114,11 +138,13 @@ def form(p):
         <div><span class="q">Mobile number</span><input type="tel" name="phone" data-lc="phone" autocomplete="tel-national" placeholder="(555) 123-4567" required></div>
         <div><span class="q">Email</span><input type="email" name="email" data-lc="email" autocomplete="email" placeholder="you@email.com"{" required" if EMAIL_REQUIRED else ""}></div>
       </div>
+{address_block(p)}      <div data-bk-hide>
       <span class="q">Best time to call you</span>
       <div class="taps three">
         <label class="tap"><input type="radio" name="bestTime" value="Morning" required><span>Morning</span></label>
         <label class="tap"><input type="radio" name="bestTime" value="Afternoon"><span>Afternoon</span></label>
         <label class="tap"><input type="radio" name="bestTime" value="Evening"><span>Evening</span></label>
+      </div>
       </div>
       <div class="err"></div>
       <div class="msnav"><button type="button" class="btn ghost back">← Back</button><button type="submit" class="btn">{esc(p["submit"])} →</button></div>
@@ -164,7 +190,10 @@ def checks(c):
 
 
 def steps(s, tinted):
-    items = "".join(f'<div class="step"><h3>{esc(i["h"])}</h3><p>{esc(i["p"])}</p></div>' for i in s["items"])
+    items = "".join(
+        f'<div class="step"><h3{" data-bk-step2h" if n == 1 else ""}>{esc(i["h"])}</h3>'
+        f'<p{" data-bk-step2p" if n == 1 else ""}>{esc(i["p"])}</p></div>'
+        for n, i in enumerate(s["items"]))
     return f"""<section class="pad{" tint" if tinted else ""}">
   <div class="wrap">
     <div class="center">
@@ -174,6 +203,17 @@ def steps(s, tinted):
     <div class="steps">{items}</div>
   </div>
 </section>"""
+
+
+def booking_script(p):
+    cfg = booking_config(p)
+    if not cfg:
+        return ""
+    # ?v= is a hash of the script, so browsers pick up a changed file straight away.
+    js = (pathlib.Path(__file__).resolve().parent.parent / "assets" / "example-booking.js").read_bytes()
+    v = hashlib.sha256(js).hexdigest()[:10]
+    return (f'<script>window.BOOKING = {json.dumps(cfg)};</script>\n'
+            f'<script src="/assets/example-booking.js?v={v}"></script>\n')
 
 
 def faq(items):
@@ -355,7 +395,7 @@ def page(p):
   <div class="inner">
     <div class="eyebrow">{esc(p["eyebrow"])} · {CITY}</div>
     <h1>{esc(p["h1"])}</h1>
-    <p class="lead">{esc(p["lead"])}</p>
+    <p class="lead" data-bk-lead>{esc(p["lead"])}</p>
     <div data-form></div>
     <div class="trust">{"".join(f"<span>✓ {esc(t)}</span>" for t in p["trust"])}</div>
   </div>
@@ -391,7 +431,7 @@ def page(p):
 
 <section class="pad{"" if tint_faq else " tint"}" id="book">
   <div class="wrap">
-    <div class="center" style="margin-bottom:24px"><div class="eyebrow">{esc(p["eyebrow"])}</div><h2>{esc(p["book"]["h2"])}</h2><p>{esc(p["book"]["p"])}</p></div>
+    <div class="center" style="margin-bottom:24px"><div class="eyebrow">{esc(p["eyebrow"])}</div><h2>{esc(p["book"]["h2"])}</h2><p data-bk-bookp>{esc(p["book"]["p"])}</p></div>
     <div style="max-width:520px;margin:0 auto" data-form></div>
   </div>
 </section>
@@ -409,7 +449,7 @@ def page(p):
 {form(p)}
 
 <script src="/assets/lead-checks.js"></script>
-<script>
+{booking_script(p)}<script>
   // Demo backend: the Apps Script web app behind the "Demo submissions" tab of the
   // MIA Acquisition View Leads sheet (tools/example-pages-apps-script.gs).
   var ENDPOINT = {json.dumps(ENDPOINT)};
@@ -421,6 +461,7 @@ def page(p):
   if (city) document.querySelectorAll('[data-city]').forEach(function(el){{ el.textContent = city; }});
 
   var tpl = document.getElementById('form-tpl');
+  if (window.ExampleBooking) ExampleBooking.prepare(tpl, window.BOOKING, ENDPOINT);
   document.querySelectorAll('[data-form]').forEach(function(slot){{ slot.appendChild(tpl.content.cloneNode(true)); }});
 
   if (window.LeadChecks) LeadChecks.attach();
@@ -433,6 +474,7 @@ def page(p):
       dots.forEach(function(d, idx){{ d.classList.toggle('on', idx <= i); }});
       cur = i;
     }}
+    form._show = show;
     var FIELD_MSG = {{zip: 'Please enter a 5-digit ZIP code.', name: 'Please enter your name.', phone: 'Please enter your mobile number.', email: 'Please enter your email address.'}};
     function validPanel(){{
       var p = panels[cur], err = p.querySelector('.err'), seen = {{}};
@@ -470,6 +512,7 @@ def page(p):
       data.utmSource = q.get('utm_source') || '';
       data.utmMedium = q.get('utm_medium') || '';
       data.utmCampaign = q.get('utm_campaign') || '';
+      if (window.ExampleBooking && ExampleBooking.active && !data.company) return ExampleBooking.onLead(form, data, btn);
       var done = function(){{ thanks(form, data.name); }};
       if (!ENDPOINT || data.company) return done();
       fetch(ENDPOINT, {{method:'POST', mode:'no-cors', headers:{{'Content-Type':'text/plain;charset=utf-8'}}, body: JSON.stringify(data)}})
@@ -477,6 +520,7 @@ def page(p):
     }});
     show(0);
   }});
+  if (window.ExampleBooking) ExampleBooking.start();
 
   function thanks(form, name){{
     var first = name ? name.trim().split(' ')[0].replace(/[<>&"']/g, '') : '';

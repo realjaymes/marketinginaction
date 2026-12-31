@@ -7,7 +7,8 @@ mia-landing-page skill's standard <head> wiring), or loads GA4 directly with a g
 (GA4 G-4HYQTZEZ52 loads through GTM, so a direct snippet counts every visit twice).
 
 Skipped: design option pages (any /options/ folder), the Acquisition example pages
-(acquisition/*/example/, demo sites for prospects under made-up brands) and _lab/.
+(acquisition/*/example/, demo sites for prospects under made-up brands), _lab/ and the
+internal review pages under review/.
 """
 import pathlib, re, sys
 
@@ -17,7 +18,7 @@ GTM, ADS, PIXEL = "GTM-KRT2BT27", "AW-17909542714", "660940561182168"
 
 def skipped(rel: str) -> bool:
     parts = rel.split("/")
-    return (parts[0] in {".git", "node_modules", "_lab"} or "options" in parts[:-1]
+    return (parts[0] in {".git", "node_modules", "_lab", "review"} or "options" in parts[:-1]
             or (parts[0] == "acquisition" and "example" in parts[:-1]))
 
 
