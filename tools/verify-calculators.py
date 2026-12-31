@@ -72,7 +72,7 @@ NICHES_INDEX = "acquisition/niches/index.html"
 NICHES_INDEX_DEFAULTS = {"budget": 1500.0, "slug": "roofing"}
 
 RE_DEFAULTS = re.compile(
-    r"var DEFAULTS = \{ budget: ([\d.]+), ticket: ([\d.]+), close: ([\d.]+) \};")
+    r"var DEFAULTS = \{ budget: ([\d.]+), ticket: ([\d.]+), close: ([\d.]+)(?:, \w+: [\d.]+)* \};")
 RE_CONSTS = re.compile(
     r"var CPL = ([\d.]+), MARGIN = ([\d.]+), SAFETY = ([\d.]+), TARGET_SHARE = ([\d.]+);")
 RE_INDEX_CONSTS = re.compile(r"var SAFETY = ([\d.]+), TARGET_SHARE = ([\d.]+);")
