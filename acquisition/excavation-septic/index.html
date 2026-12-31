@@ -974,6 +974,31 @@
         .acq-calc-cta { text-align: center; margin-top: 14px; }
         .acq-calc-cta .button { margin-top: 0; }
     
+
+        /* ROI calculator: starting tabs, job cost, plain summary */
+        .acq-calc-tabs { display: flex; gap: 6px; background: var(--bg-surface, #f4f1f7); border-radius: 999px; padding: 4px; margin: 0 0 16px; }
+        .acq-calc-tab { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 9px 10px; font: inherit; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; line-height: 1.25; }
+        .acq-calc-tab.is-on { background: #fff; color: var(--color-black); box-shadow: 0 2px 8px rgba(28,20,34,0.12); }
+        html .acq-calc-tab.is-on { border: 2px solid var(--ink); }
+        .acq-calc-cacmode .acq-calc-numeric-row { margin-bottom: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+        .acq-calc-cacmode .acq-calc-input-group label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .acq-calc-card.calc-v .acq-calc-numeric-row--three { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.85fr); align-items: end; }
+        .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-group label { white-space: nowrap; }
+        .acq-calc-card.calc-v .acq-calc-input-wrap input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+        .acq-calc-card.calc-v .acq-calc-input-wrap input[type="number"]::-webkit-inner-spin-button,
+        .acq-calc-card.calc-v .acq-calc-input-wrap input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        @media (max-width: 480px) {
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-wrap { padding: 0 8px; }
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-group label { font-size: 11px; }
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-wrap input[type="number"] { padding: 8px 2px; }
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three label[for="calcTicket"] { white-space: normal; }
+        }
+        .acq-calc-summary { background: #f6f3fa; border: 2px solid #e3dcec; border-radius: 14px; padding: 14px 16px; margin: 12px 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--color-black); }
+        .acq-calc-summary p { margin: 0 0 8px; color: inherit; }
+        .acq-calc-summary p:last-child { margin-bottom: 0; }
+        .acq-calc-summary .is-over { color: #a3361f; font-weight: 700; }
+        .acq-calc-summary .is-under { color: #2e7d4f; font-weight: 700; }
+
         /* even out heading lines so no word is left alone */
         h1,h2,h3{text-wrap:balance}
     </style>
@@ -1534,16 +1559,34 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <span class="acq-calc-card__tag">Project Order</span>
                     </div>
 
+                    <div class="acq-calc-tabs" role="tablist" aria-label="How to start" hidden data-calc-new>
+                        <button type="button" role="tab" class="acq-calc-tab is-on" data-mode="budget" aria-selected="true">Start from your budget</button>
+                        <button type="button" role="tab" class="acq-calc-tab" data-mode="cac" aria-selected="false">Start from what one customer is worth to you</button>
+                    </div>
+
+                    <div class="acq-calc-cacmode" id="calcCacMode" hidden>
+                        <div class="acq-calc-numeric-row">
+                            <div class="acq-calc-input-group">
+                                <label for="calcCeiling" title="All in: ads plus our fee">Max per customer</label>
+                                <div class="acq-calc-input-wrap"><span>$</span><input type="number" id="calcCeiling" value="2000" min="10" step="10" inputmode="numeric"></div>
+                            </div>
+                            <div class="acq-calc-input-group">
+                                <label for="calcWanted">Customers a month</label>
+                                <div class="acq-calc-input-wrap"><input type="number" id="calcWanted" value="5" min="1" step="1" inputmode="numeric"></div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="acq-calc-slider-row">
                         <div class="acq-calc-slider-label">
-                            <span>Monthly ad budget</span>
+                            <span id="calcBudgetName">Monthly ad budget</span>
                             <span class="acq-calc-slider-value" id="calcBudgetLabel">$1,500</span>
                         </div>
                         <input type="range" class="acq-calc-slider" id="calcBudget" min="1200" max="8000" step="100" value="1500" aria-label="Monthly ad budget">
                         <div class="acq-calc-slider-range"><span>$1,200 min</span><span>$8,000</span></div>
                     </div>
 
-                    <div class="acq-calc-numeric-row">
+                    <div class="acq-calc-numeric-row acq-calc-numeric-row--three">
                         <div class="acq-calc-input-group">
                             <label for="calcClose">Close rate %</label>
                             <div class="acq-calc-input-wrap"><input type="number" id="calcClose" value="25" min="1" max="100" step="1" inputmode="numeric"><span>%</span></div>
@@ -1552,8 +1595,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
                             <label for="calcTicket">Avg job size $</label>
                             <div class="acq-calc-input-wrap"><span>$</span><input type="number" id="calcTicket" value="20000" min="1000" step="1000" inputmode="numeric"></div>
                         </div>
+                        <div class="acq-calc-input-group" hidden data-calc-new>
+                            <label for="calcJobCost">Job cost %</label>
+                            <div class="acq-calc-input-wrap"><input type="number" id="calcJobCost" value="75" min="0" max="95" step="1" inputmode="numeric"><span>%</span></div>
+                        </div>
                     </div>
                     <button type="button" class="acq-calc-reset" id="calcReset">Reset to our estimate</button>
+
+                    <div class="acq-calc-summary" id="calcSummary" hidden aria-live="polite"></div>
 
                     <div class="acq-calc-list">
                         <div class="acq-calc-row"><span>Cost per lead (excavation & septic contractor, estimated)</span><strong>$75</strong></div>
@@ -1564,7 +1613,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <div class="acq-calc-row"><span>Our fee (per qualified estimate)</span><strong id="calcFee">$275</strong></div>
                         <div class="acq-calc-row"><span>Total monthly investment</span><strong id="calcTotalCost">$5,625</strong></div>
                         <div class="acq-calc-row acq-calc-row--profit"><span>Net profit (year) <em>before job costs</em></span><strong id="calcProfit">$832,500</strong></div>
+                        <div class="acq-calc-row acq-calc-row--profit" hidden data-calc-new><span>Real profit (year) <em>after job costs</em></span><strong id="calcProfitReal">$0</strong></div>
                         <div class="acq-calc-row acq-calc-row--roi"><span>Return on investment</span><strong id="calcROI">12.3x</strong></div>
+                        <div class="acq-calc-row acq-calc-row--roi" hidden data-calc-new><span>Return after job costs</span><strong id="calcROIReal">0.0x</strong></div>
                     </div>
 
                     <div class="acq-calc-guarantee">
@@ -1581,66 +1632,100 @@ html.lb-open,html.lb-open body{overflow:hidden}
 
         <script>
         (function () {
-            var DEFAULTS = { budget: 1500, ticket: 20000, close: 25 };
+            var DEFAULTS = { budget: 1500, ticket: 20000, close: 25, ceiling: 2000, wanted: 5 };
             var CPL = 75, MARGIN = 0.25, SAFETY = 0.75, TARGET_SHARE = 0.22;
+            var MIN_BUDGET = 1200, OUTCOME = 'site estimates';
             var elBudget = document.getElementById('calcBudget');
             var elTicket = document.getElementById('calcTicket');
             var elClose = document.getElementById('calcClose');
             if (!elBudget || !elTicket || !elClose) return;
-            var elBudgetLabel = document.getElementById('calcBudgetLabel');
-            var elGuarantee = document.getElementById('calcGuarantee');
-            var elRawLeads = document.getElementById('calcRawLeads');
-            var elClosed = document.getElementById('calcClosed');
-            var elCAC = document.getElementById('calcCAC');
-            var elRevenue = document.getElementById('calcRevenue');
-            var elFee = document.getElementById('calcFee');
-            var elTotalCost = document.getElementById('calcTotalCost');
-            var elProfit = document.getElementById('calcProfit');
-            var elROI = document.getElementById('calcROI');
-            var elReset = document.getElementById('calcReset');
+            var card = elBudget.closest('.acq-calc-card');
+            function $(id) { return document.getElementById(id); }
+            var elBudgetLabel = $('calcBudgetLabel'), elBudgetName = $('calcBudgetName'), elGuarantee = $('calcGuarantee');
+            var elRawLeads = $('calcRawLeads'), elClosed = $('calcClosed'), elCAC = $('calcCAC'), elRevenue = $('calcRevenue');
+            var elFee = $('calcFee'), elTotalCost = $('calcTotalCost'), elProfit = $('calcProfit'), elROI = $('calcROI');
+            var elProfitReal = $('calcProfitReal'), elROIReal = $('calcROIReal'), elReset = $('calcReset');
+            var elJobCost = $('calcJobCost'), elCeiling = $('calcCeiling'), elWanted = $('calcWanted');
+            var elCacMode = $('calcCacMode'), elSummary = $('calcSummary');
+            var tabs = card.querySelectorAll('.acq-calc-tab');
+            var DEFAULT_JOB_COST = Math.round((1 - MARGIN) * 100);
+            var mode = 'budget';
 
-            function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+            // The new parts stay hidden in the markup, so the old calculator
+            // still works if this script ever fails.
+            card.classList.add('calc-v');
+            card.querySelectorAll('[data-calc-new]').forEach(function (el) { el.hidden = false; });
+            elSummary.hidden = false;
+            // Pages where one job can't pay for the ads hide the after-job-cost lines.
+            var SHOW_REAL = true;
+            if (!SHOW_REAL) {
+                [elProfitReal, elROIReal].forEach(function (el) { el.closest('.acq-calc-row').hidden = true; });
+                elJobCost.closest('.acq-calc-input-group').hidden = true;
+                elJobCost.closest('.acq-calc-numeric-row').classList.remove('acq-calc-numeric-row--three');
+            }
+
+            function money(n) { return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
             function num(el, fallback) {
+                if (!el) return fallback;
                 var v = parseFloat(el.value);
                 return (isNaN(v) || v <= 0) ? fallback : v;
             }
+            function count(n) { return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1); }
+
+            // The appointments needed for the customers wanted, then the ad
+            // budget whose guaranteed number covers them.
+            function budgetForCustomers(wanted, closeRate) {
+                var appts = Math.ceil(wanted / closeRate);
+                return Math.max(MIN_BUDGET, Math.ceil(appts / SAFETY * CPL / 100) * 100);
+            }
+
+            function setMode(m) {
+                mode = m;
+                tabs.forEach(function (t) {
+                    var on = t.getAttribute('data-mode') === m;
+                    t.classList.toggle('is-on', on);
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                elCacMode.hidden = (m !== 'cac');
+                elBudgetName.textContent = m === 'cac' ? 'Recommended monthly ad budget' : 'Monthly ad budget';
+                update();
+            }
 
             function update() {
-                var budget = num(elBudget, DEFAULTS.budget);
                 var ticket = num(elTicket, DEFAULTS.ticket);
                 var closeRate = num(elClose, DEFAULTS.close) / 100;
+                var jobCostPct = Math.min(95, Math.max(0, parseFloat(elJobCost.value) || 0)) / 100;
 
+                if (mode === 'cac') {
+                    var target = budgetForCustomers(num(elWanted, DEFAULTS.wanted), closeRate);
+                    if (target > parseFloat(elBudget.max)) elBudget.max = Math.ceil(target / 1000) * 1000;
+                    elBudget.value = target;
+                }
+                var budget = num(elBudget, DEFAULTS.budget);
                 elBudgetLabel.textContent = money(budget);
 
                 // The guaranteed number, a 75% safety floor off raw projected
-                // leads, is what the projection below runs on. Closes, cost per
-                // customer, revenue and ROI all follow the count we put in
-                // writing, never the undiscounted raw one.
+                // leads, is what the projection below runs on.
                 var rawLeads = budget / CPL;
                 var guaranteed = Math.max(0, Math.floor(rawLeads * SAFETY));
                 var closed = guaranteed * closeRate;
 
-                // Our fee per qualified estimate, from 06's PPA formula
-                // (ticket x margin x close rate x our target share), rounded
-                // UP to the nearest $5 — a client-facing price should be clean
-                // and quotable, and rounding up (never down) means we never
-                // underquote against what the formula actually supports. Only
-                // visible once inputs move off the defaults, which happen to
-                // land on an already-clean $275.
-                var rawPpa = ticket * MARGIN * closeRate * TARGET_SHARE;
-                var ppa = Math.ceil(rawPpa / 5) * 5;
-                // We bill on the guaranteed count, the same number the projection
-                // above runs on, so the cost side and the revenue side of this
-                // calculator never assume different volumes.
+                // Our fee per qualified appointment (ticket x niche margin x
+                // close rate x our target share), rounded UP to the nearest $5.
+                // It follows the niche margin, never the job cost box, so the
+                // price can't be typed down. We bill on the guaranteed count.
+                var ppa = Math.ceil(ticket * MARGIN * closeRate * TARGET_SHARE / 5) * 5;
                 var totalFee = ppa * guaranteed;
                 var totalMonthlyCost = budget + totalFee;
                 var cac = closed > 0 ? totalMonthlyCost / closed : 0;
                 var annualRevenue = closed * 12 * ticket;
                 var annualCost = totalMonthlyCost * 12;
-                // Net profit = revenue minus total investment, no margin haircut
-                // (we don't have verified per-niche margins to defend one).
+                // Both returns: on revenue (before job costs) and on what the
+                // owner keeps after the job costs.
                 var netProfit = annualRevenue - annualCost;
-                var roiMultiple = annualCost > 0 ? netProfit / annualCost : 0;
+                var realProfit = annualRevenue * (1 - jobCostPct) - annualCost;
+                var roi = annualCost > 0 ? netProfit / annualCost : 0;
+                var roiReal = annualCost > 0 ? realProfit / annualCost : 0;
 
                 elGuarantee.textContent = guaranteed;
                 elRawLeads.textContent = Math.floor(rawLeads);
@@ -1650,19 +1735,57 @@ html.lb-open,html.lb-open body{overflow:hidden}
                 elFee.textContent = money(ppa);
                 elTotalCost.textContent = money(totalMonthlyCost);
                 elProfit.textContent = money(netProfit);
-                elROI.textContent = roiMultiple.toFixed(1) + 'x';
+                elROI.textContent = roi.toFixed(1) + 'x';
+                elProfitReal.textContent = money(realProfit);
+                elROIReal.textContent = roiReal.toFixed(1) + 'x';
+
+                writeSummary(ticket, closeRate, jobCostPct, budget, guaranteed, closed, ppa, cac, totalMonthlyCost);
             }
 
-            elBudget.addEventListener('input', update);
-            [elTicket, elClose].forEach(function (el) {
+            function writeSummary(ticket, closeRate, jobCostPct, budget, guaranteed, closed, ppa, cac, monthCost) {
+                if (closed <= 0) { elSummary.innerHTML = '<p>Add your close rate to see what a customer costs you.</p>'; return; }
+                var adsPer = budget / closed, feePer = (ppa * guaranteed) / closed;
+                var workCost = ticket * jobCostPct, keep = ticket - workCost - cac;
+                var parts = ['<p>For a customer worth ' + money(ticket) + ', you spend about <strong>' + money(cac) +
+                    '</strong> to win them (' + money(adsPer) + ' of ads and ' + money(feePer) + ' of our fee)' + (SHOW_REAL ? ', and you keep <strong>' +
+                    money(keep) + '</strong> after the ' + money(workCost) + ' it costs you to do the work.</p>' : '.</p>')];
+                if (mode === 'cac') {
+                    var ceiling = num(elCeiling, DEFAULTS.ceiling), wanted = num(elWanted, DEFAULTS.wanted);
+                    var appts = Math.ceil(wanted / closeRate);
+                    var line = 'To win ' + wanted + ' customer' + (wanted === 1 ? '' : 's') + ' a month at a ' + Math.round(closeRate * 100) +
+                        '% close rate, you need about ' + appts + ' qualified ' + OUTCOME + ', which takes about <strong>' + money(budget) + '</strong> a month in ads';
+                    line += (budget === MIN_BUDGET && appts * CPL / SAFETY < MIN_BUDGET) ? ' (our $1,200 minimum).' : '.';
+                    parts.push('<p>' + line + '</p>');
+                    if (cac <= ceiling) {
+                        parts.push('<p class="is-under">That’s under the ' + money(ceiling) + ' you said you’d pay for a customer.</p>');
+                    } else {
+                        var need = Math.ceil(monthCost / guaranteed / ceiling * 100);
+                        var over = '<p class="is-over">That’s ' + money(cac - ceiling) + ' over the ' + money(ceiling) + ' you said you’d pay.';
+                        if (need <= 90) over += ' Closing ' + need + '% instead of ' + Math.round(closeRate * 100) + '% brings it under, which is what fast follow-up is for.';
+                        parts.push(over + '</p>');
+                    }
+                } else {
+                    var monthKeep = closed * (ticket - workCost) - monthCost;
+                    parts.push('<p>At ' + money(budget) + ' a month in ads, that’s about ' + count(closed) +
+                        (SHOW_REAL ? ' new customers and <strong>' + money(monthKeep) + '</strong> a month in gross profit after ads, our fee and job costs.</p>' : ' new customers a month.</p>'));
+                }
+                elSummary.innerHTML = parts.join('');
+            }
+
+            elBudget.addEventListener('input', function () { if (mode === 'cac') setMode('budget'); else update(); });
+            [elTicket, elClose, elJobCost, elCeiling, elWanted].forEach(function (el) {
                 el.addEventListener('input', update);
                 el.addEventListener('blur', update);
             });
+            tabs.forEach(function (t) { t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); }); });
             elReset.addEventListener('click', function () {
                 elBudget.value = DEFAULTS.budget;
                 elTicket.value = DEFAULTS.ticket;
                 elClose.value = DEFAULTS.close;
-                update();
+                elJobCost.value = DEFAULT_JOB_COST;
+                elCeiling.value = DEFAULTS.ceiling;
+                elWanted.value = DEFAULTS.wanted;
+                setMode('budget');
             });
 
             update();

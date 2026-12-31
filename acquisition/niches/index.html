@@ -304,6 +304,30 @@
         section.section { padding: 96px 0; }
         .section-white { background: var(--bg-surface); }
     
+        /* ROI calculator: starting tabs, job cost, plain summary */
+        .acq-calc-tabs { display: flex; gap: 6px; background: var(--bg-surface, #f4f1f7); border-radius: 999px; padding: 4px; margin: 0 0 16px; }
+        .acq-calc-tab { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 9px 10px; font: inherit; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; line-height: 1.25; }
+        .acq-calc-tab.is-on { background: #fff; color: var(--color-black); box-shadow: 0 2px 8px rgba(28,20,34,0.12); }
+        html .acq-calc-tab.is-on { border: 2px solid var(--ink); }
+        .acq-calc-cacmode .acq-calc-numeric-row { margin-bottom: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+        .acq-calc-cacmode .acq-calc-input-group label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .acq-calc-card.calc-v .acq-calc-numeric-row--three { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.85fr); align-items: end; }
+        .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-group label { white-space: nowrap; }
+        .acq-calc-card.calc-v .acq-calc-input-wrap input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+        .acq-calc-card.calc-v .acq-calc-input-wrap input[type="number"]::-webkit-inner-spin-button,
+        .acq-calc-card.calc-v .acq-calc-input-wrap input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        @media (max-width: 480px) {
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-wrap { padding: 0 8px; }
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-group label { font-size: 11px; }
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three label[for="calcTicket"] { white-space: normal; }
+            .acq-calc-card.calc-v .acq-calc-numeric-row--three .acq-calc-input-wrap input[type="number"] { padding: 8px 2px; }
+        }
+        .acq-calc-summary { background: #f6f3fa; border: 2px solid #e3dcec; border-radius: 14px; padding: 14px 16px; margin: 12px 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--color-black); }
+        .acq-calc-summary p { margin: 0 0 8px; color: inherit; }
+        .acq-calc-summary p:last-child { margin-bottom: 0; }
+        .acq-calc-summary .is-over { color: #a3361f; font-weight: 700; }
+        .acq-calc-summary .is-under { color: #2e7d4f; font-weight: 700; }
+
         /* even out heading lines so no word is left alone */
         h1,h2,h3{text-wrap:balance}
     </style>
@@ -591,16 +615,34 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <select class="acq-calc-select" id="calcNiche"></select>
                     </div>
 
+                    <div class="acq-calc-tabs" role="tablist" aria-label="How to start" hidden data-calc-new>
+                        <button type="button" role="tab" class="acq-calc-tab is-on" data-mode="budget" aria-selected="true">Start from your budget</button>
+                        <button type="button" role="tab" class="acq-calc-tab" data-mode="cac" aria-selected="false">Start from what one customer is worth to you</button>
+                    </div>
+
+                    <div class="acq-calc-cacmode" id="calcCacMode" hidden>
+                        <div class="acq-calc-numeric-row">
+                            <div class="acq-calc-input-group">
+                                <label for="calcCeiling" title="All in: ads plus our fee">Max per customer</label>
+                                <div class="acq-calc-input-wrap"><span>$</span><input type="number" id="calcCeiling" value="1000" min="10" step="10" inputmode="numeric"></div>
+                            </div>
+                            <div class="acq-calc-input-group">
+                                <label for="calcWanted">Customers a month</label>
+                                <div class="acq-calc-input-wrap"><input type="number" id="calcWanted" value="5" min="1" step="1" inputmode="numeric"></div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="acq-calc-slider-row">
                         <div class="acq-calc-slider-label">
-                            <span>Monthly ad budget</span>
+                            <span id="calcBudgetName">Monthly ad budget</span>
                             <span class="acq-calc-slider-value" id="calcBudgetLabel">$1,500</span>
                         </div>
                         <input type="range" class="acq-calc-slider" id="calcBudget" min="1200" max="8000" step="100" value="1500" aria-label="Monthly ad budget">
                         <div class="acq-calc-slider-range"><span>$1,200 min</span><span>$8,000</span></div>
                     </div>
 
-                    <div class="acq-calc-numeric-row">
+                    <div class="acq-calc-numeric-row acq-calc-numeric-row--three">
                         <div class="acq-calc-input-group">
                             <label for="calcClose">Close rate %</label>
                             <div class="acq-calc-input-wrap"><input type="number" id="calcClose" value="25" min="1" max="100" step="1" inputmode="numeric"><span>%</span></div>
@@ -609,8 +651,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
                             <label for="calcTicket" id="calcTicketLabel">Avg job size $</label>
                             <div class="acq-calc-input-wrap"><span>$</span><input type="number" id="calcTicket" value="15000" min="100" step="50" inputmode="numeric"></div>
                         </div>
+                        <div class="acq-calc-input-group" hidden data-calc-new>
+                            <label for="calcJobCost">Job cost %</label>
+                            <div class="acq-calc-input-wrap"><input type="number" id="calcJobCost" value="72" min="0" max="95" step="1" inputmode="numeric"><span>%</span></div>
+                        </div>
                     </div>
                     <button type="button" class="acq-calc-reset" id="calcReset">Reset to our estimate</button>
+
+                    <div class="acq-calc-summary" id="calcSummary" hidden aria-live="polite"></div>
 
                     <div class="acq-calc-list">
                         <div class="acq-calc-row"><span id="calcCplLabel">Cost per lead (estimated, fixed)</span><strong id="calcCplValue">$85</strong></div>
@@ -621,7 +669,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
                         <div class="acq-calc-row"><span>Our fee (per qualified appointment)</span><strong id="calcFee">$290</strong></div>
                         <div class="acq-calc-row"><span>Total monthly investment</span><strong id="calcTotalCost">$5,270</strong></div>
                         <div class="acq-calc-row acq-calc-row--profit"><span>Net profit (year) <em>before job costs</em></span><strong id="calcProfit">$521,760</strong></div>
+                        <div class="acq-calc-row acq-calc-row--profit" hidden data-calc-new><span>Real profit (year) <em>after job costs</em></span><strong id="calcProfitReal">$0</strong></div>
                         <div class="acq-calc-row acq-calc-row--roi"><span>Return on investment</span><strong id="calcROI">8.3x</strong></div>
+                        <div class="acq-calc-row acq-calc-row--roi" hidden data-calc-new><span>Return after job costs</span><strong id="calcROIReal">0.0x</strong></div>
                     </div>
 
                     <div class="acq-calc-guarantee">
@@ -786,14 +836,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
         var SAFETY = 0.75, TARGET_SHARE = 0.22;
 
         var NICHES = [
-            { slug: "pet-waste-removal", name: "Pet Waste Removal", ticket: 180, ticketLabel: "2-month value $", cpl: 18, margin: 0.55, close: 30, outcome: "new sign-ups", metaLabel: "2-month value · new sign-ups" },
-            { slug: "junk-removal", name: "Junk Removal", ticket: 250, ticketLabel: "Avg job $", cpl: 30, margin: 0.35, close: 30, outcome: "pickup requests", metaLabel: "avg job · pickup requests", flag: true },
-            { slug: "pressure-washing", name: "Pressure Washing", ticket: 350, ticketLabel: "Avg job $", cpl: 30, margin: 0.50, close: 25, outcome: "quote requests", metaLabel: "avg job · quote requests" },
-            { slug: "pool-service", name: "Pool Service", ticket: 360, ticketLabel: "2-month value $", cpl: 28, margin: 0.45, close: 30, outcome: "new sign-ups", metaLabel: "2-month value · new sign-ups" },
-            { slug: "handyman", name: "Handyman", ticket: 390, ticketLabel: "Avg job $", cpl: 28, margin: 0.35, close: 30, outcome: "job requests", metaLabel: "avg job · job requests" },
-            { slug: "waste-management", name: "Waste Management", ticket: 400, ticketLabel: "Avg job $", cpl: 35, margin: 0.40, close: 30, outcome: "rental inquiries", metaLabel: "avg job · rental inquiries" },
-            { slug: "pest-control", name: "Pest Control", ticket: 400, ticketLabel: "Annual contract value $", cpl: 40, margin: 0.55, close: 25, outcome: "appointments", metaLabel: "annual contract · appointments" },
-            { slug: "home-cleaning", name: "Home Cleaning", ticket: 480, ticketLabel: "2-month value $", cpl: 22, margin: 0.55, close: 30, outcome: "new sign-ups", metaLabel: "2-month value · new sign-ups" },
+            { slug: "pet-waste-removal", name: "Pet Waste Removal", ticket: 900, ticketLabel: "1-year value $", cpl: 18, margin: 0.55, close: 30, outcome: "new sign-ups", metaLabel: "1-year value · new sign-ups" },
+            { slug: "junk-removal", name: "Junk Removal", ticket: 250, ticketLabel: "Avg job $", cpl: 30, margin: 0.35, close: 40, outcome: "pickup requests", metaLabel: "avg job · pickup requests", flag: true, showReal: false },
+            { slug: "pressure-washing", name: "Pressure Washing", ticket: 350, ticketLabel: "Avg job $", cpl: 30, margin: 0.50, close: 30, outcome: "quote requests", metaLabel: "avg job · quote requests", showReal: false },
+            { slug: "pool-service", name: "Pool Service", ticket: 1800, ticketLabel: "1-year value $", cpl: 28, margin: 0.45, close: 30, outcome: "new sign-ups", metaLabel: "1-year value · new sign-ups" },
+            { slug: "handyman", name: "Handyman", ticket: 390, ticketLabel: "Avg job $", cpl: 28, margin: 0.35, close: 40, outcome: "job requests", metaLabel: "avg job · job requests", showReal: false },
+            { slug: "waste-management", name: "Waste Management", ticket: 400, ticketLabel: "Avg job $", cpl: 35, margin: 0.40, close: 25, outcome: "rental inquiries", metaLabel: "avg job · rental inquiries", showReal: false },
+            { slug: "pest-control", name: "Pest Control", ticket: 400, ticketLabel: "Annual contract value $", cpl: 40, margin: 0.55, close: 35, outcome: "appointments", metaLabel: "annual contract · appointments", showReal: false },
+            { slug: "home-cleaning", name: "Home Cleaning", ticket: 2400, ticketLabel: "1-year value $", cpl: 22, margin: 0.55, close: 30, outcome: "new sign-ups", metaLabel: "1-year value · new sign-ups" },
             { slug: "moving", name: "Moving Services", ticket: 1250, ticketLabel: "Avg local move $", cpl: 45, margin: 0.35, close: 20, outcome: "move-quote requests", metaLabel: "local move · move-quote requests", flag: true },
             { slug: "garage-door", name: "Garage Door", ticket: 3500, ticketLabel: "Avg job $", cpl: 45, margin: 0.40, close: 25, outcome: "estimates", metaLabel: "avg job · estimates" },
             { slug: "water-treatment", name: "Water Treatment", ticket: 3500, ticketLabel: "Avg install price $", cpl: 70, margin: 0.40, close: 25, outcome: "test appointments", metaLabel: "avg install · test appointments" },
@@ -878,6 +928,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         var elTicket = document.getElementById('calcTicket');
         var elClose = document.getElementById('calcClose');
         var elBudgetLabel = document.getElementById('calcBudgetLabel');
+        var elBudgetName = document.getElementById('calcBudgetName');
         var elGuarantee = document.getElementById('calcGuarantee');
         var elGuaranteeLabel = document.getElementById('calcGuaranteeLabel');
         var elRawLeads = document.getElementById('calcRawLeads');
@@ -894,26 +945,71 @@ html.lb-open,html.lb-open body{overflow:hidden}
         var elCplLabel = document.getElementById('calcCplLabel');
         var elCplValue = document.getElementById('calcCplValue');
         var elVisitLink = document.getElementById('calcVisitLink');
+        var elJobCost = document.getElementById('calcJobCost');
+        var elCeiling = document.getElementById('calcCeiling');
+        var elWanted = document.getElementById('calcWanted');
+        var elCacMode = document.getElementById('calcCacMode');
+        var elSummary = document.getElementById('calcSummary');
+        var card = elBudget.closest('.acq-calc-card');
+        var tabs = card.querySelectorAll('.acq-calc-tab');
+        var MIN_BUDGET = 1200;
+
+        // The new parts stay hidden in the markup, so the old calculator
+        // still works if this script ever fails.
+        var version = 'a';
+        var mode = 'budget';
+        card.classList.add('calc-v');
+        card.querySelectorAll('[data-calc-new]').forEach(function (el) { el.hidden = false; });
+        elSummary.hidden = false;
 
         var current = BY_SLUG['general-contracting'];
 
-        function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+        function money(n) { return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
         function num(el, fallback) {
+            if (!el) return fallback;
             var v = parseFloat(el.value);
             return (isNaN(v) || v <= 0) ? fallback : v;
         }
+        function count(n) { return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1); }
+
+        // The tests (appointments) needed for the customers wanted, then the
+        // ad budget whose guaranteed number covers them.
+        function budgetForCustomers(wanted, closeRate) {
+            var appts = Math.ceil(wanted / closeRate);
+            return Math.max(MIN_BUDGET, Math.ceil(appts / SAFETY * current.cpl / 100) * 100);
+        }
+
+        function setMode(m) {
+            mode = m;
+            tabs.forEach(function (t) {
+                var on = t.getAttribute('data-mode') === m;
+                t.classList.toggle('is-on', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            elCacMode.hidden = (m !== 'cac');
+            elBudgetName.textContent = m === 'cac' ? 'Recommended monthly ad budget' : 'Monthly ad budget';
+            update();
+        }
 
         function update() {
-            var budget = num(elBudget, 1500);
             var ticket = num(elTicket, current.ticket);
             var closeRate = num(elClose, current.close) / 100;
+            var jobCostPct = version ? Math.min(95, Math.max(0, parseFloat(elJobCost.value) || 0)) / 100 : 0;
 
+            if (version && mode === 'cac') {
+                var target = budgetForCustomers(num(elWanted, 5), closeRate);
+                if (target > parseFloat(elBudget.max)) elBudget.max = Math.ceil(target / 1000) * 1000;
+                elBudget.value = target;
+            }
+            var budget = num(elBudget, 1500);
             elBudgetLabel.textContent = money(budget);
 
             var rawLeads = budget / current.cpl;
             var guaranteed = Math.max(0, Math.floor(rawLeads * SAFETY));
             var closed = guaranteed * closeRate;
 
+            // Our fee follows the niche margin, never the job cost box, so
+            // the price can't be typed down. The box only changes the profit.
             var rawPpa = ticket * current.margin * closeRate * TARGET_SHARE;
             var ppa = Math.ceil(rawPpa / 5) * 5;
             // We bill on the guaranteed count, the same number the
@@ -924,8 +1020,12 @@ html.lb-open,html.lb-open body{overflow:hidden}
             var cac = closed > 0 ? totalMonthlyCost / closed : 0;
             var annualRevenue = closed * 12 * ticket;
             var annualCost = totalMonthlyCost * 12;
+            // Both returns: on revenue (before job costs) and on what the
+            // owner keeps after the job costs.
             var netProfit = annualRevenue - annualCost;
+            var realProfit = annualRevenue * (1 - jobCostPct) - annualCost;
             var roiMultiple = annualCost > 0 ? netProfit / annualCost : 0;
+            var roiReal = annualCost > 0 ? realProfit / annualCost : 0;
 
             elGuarantee.textContent = guaranteed;
             elGuaranteeLabel.textContent = 'qualified ' + current.outcome + ' a month';
@@ -937,6 +1037,40 @@ html.lb-open,html.lb-open body{overflow:hidden}
             elTotalCost.textContent = money(totalMonthlyCost);
             elProfit.textContent = money(netProfit);
             elROI.textContent = roiMultiple.toFixed(1) + 'x';
+            document.getElementById('calcProfitReal').textContent = money(realProfit);
+            document.getElementById('calcROIReal').textContent = roiReal.toFixed(1) + 'x';
+
+            if (version) writeSummary(ticket, closeRate, jobCostPct, budget, guaranteed, closed, ppa, cac, totalMonthlyCost);
+        }
+
+        function writeSummary(ticket, closeRate, jobCostPct, budget, guaranteed, closed, ppa, cac, monthCost) {
+            if (closed <= 0) { elSummary.innerHTML = '<p>Add your close rate to see what a customer costs you.</p>'; return; }
+            var adsPer = budget / closed, feePer = (ppa * guaranteed) / closed;
+            var workCost = ticket * jobCostPct, keep = ticket - workCost - cac;
+            var parts = ['<p>For a customer worth ' + money(ticket) + ', you spend about <strong>' + money(cac) +
+                '</strong> to win them (' + money(adsPer) + ' of ads and ' + money(feePer) + ' of our fee)' + (current.showReal !== false ? ', and you keep <strong>' +
+                money(keep) + '</strong> after the ' + money(workCost) + ' it costs you to do the work.</p>' : '.</p>')];
+            if (mode === 'cac') {
+                var ceiling = num(elCeiling, 1000), wanted = num(elWanted, 5);
+                var appts = Math.ceil(wanted / closeRate);
+                var line = 'To win ' + wanted + ' customer' + (wanted === 1 ? '' : 's') + ' a month at a ' + Math.round(closeRate * 100) +
+                    '% close rate, you need about ' + appts + ' qualified ' + current.outcome + ', which takes about <strong>' + money(budget) + '</strong> a month in ads';
+                line += (budget === MIN_BUDGET && appts * current.cpl / SAFETY < MIN_BUDGET) ? ' (our $1,200 minimum).' : '.';
+                parts.push('<p>' + line + '</p>');
+                if (cac <= ceiling) {
+                    parts.push('<p class="is-under">That’s under the ' + money(ceiling) + ' you said you’d pay for a customer.</p>');
+                } else {
+                    var need = Math.ceil(monthCost / guaranteed / ceiling * 100);
+                    var over = '<p class="is-over">That’s ' + money(cac - ceiling) + ' over the ' + money(ceiling) + ' you said you’d pay.';
+                    if (need <= 90) over += ' Closing ' + need + '% instead of ' + Math.round(closeRate * 100) + '% brings it under, which is what fast follow-up is for.';
+                    parts.push(over + '</p>');
+                }
+            } else {
+                var monthKeep = closed * (ticket - workCost) - monthCost;
+                parts.push('<p>At ' + money(budget) + ' a month in ads, that’s about ' + count(closed) +
+                    (current.showReal !== false ? ' new customers and <strong>' + money(monthKeep) + '</strong> a month in gross profit after ads, our fee and job costs.</p>' : ' new customers a month.</p>'));
+            }
+            elSummary.innerHTML = parts.join('');
         }
 
         function loadNiche(slug) {
@@ -946,19 +1080,33 @@ html.lb-open,html.lb-open body{overflow:hidden}
             elTicketLabel.textContent = current.ticketLabel;
             elTicket.value = current.ticket;
             elClose.value = current.close;
+            if (elJobCost) elJobCost.value = Math.round((1 - current.margin) * 100);
+            if (elCeiling) elCeiling.value = Math.max(10, Math.round(current.ticket * current.margin * 0.4 / 10) * 10);
             elCplLabel.textContent = 'Cost per lead (' + current.name + ', estimated)';
             elCplValue.textContent = money(current.cpl);
             elVisitLink.href = '/acquisition/' + current.slug + '/';
             elVisitLink.textContent = 'See the ' + current.name + ' page →';
+            // Niches where one job can't pay for the ads hide the after-job-cost lines.
+            var showReal = current.showReal !== false;
+            ['calcProfitReal', 'calcROIReal'].forEach(function (id) { document.getElementById(id).closest('.acq-calc-row').hidden = !showReal; });
+            if (elJobCost) {
+                elJobCost.closest('.acq-calc-input-group').hidden = !showReal;
+                elJobCost.closest('.acq-calc-numeric-row').classList.toggle('acq-calc-numeric-row--three', showReal);
+            }
             update();
         }
 
-        elBudget.addEventListener('input', update);
-        [elTicket, elClose].forEach(function (el) {
+        elBudget.addEventListener('input', function () { if (mode === 'cac') setMode('budget'); else update(); });
+        [elTicket, elClose, elJobCost, elCeiling, elWanted].forEach(function (el) {
+            if (!el) return;
             el.addEventListener('input', update);
             el.addEventListener('blur', update);
         });
-        elReset.addEventListener('click', function () { loadNiche(current.slug); });
+        tabs.forEach(function (t) { t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); }); });
+        elReset.addEventListener('click', function () {
+            if (elWanted) elWanted.value = 5;
+            loadNiche(current.slug);
+        });
         elNicheSelect.addEventListener('change', function () { loadNiche(this.value); });
 
         document.querySelectorAll('.tile-main').forEach(function (btn) {
