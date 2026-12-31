@@ -3,3 +3,6 @@ assets/James 2025 Headshot Yellow.png
 assets/Measurement Service Large.jpeg
 assets/measurement-service.webp
 __pycache__/
+
+# Internal review pages (call scripts, sample messages): local preview only
+review/

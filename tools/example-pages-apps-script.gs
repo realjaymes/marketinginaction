@@ -63,6 +63,7 @@ function text_(v) {
 function doPost(e) {
   var d = {};
   try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return out_({ ok: false }); }
+  if (d.action) return bookingPost_(d); // booking step (example-pages-booking.gs)
   if (d.company) return out_({ ok: true }); // honeypot field filled: a bot
   if (!d.name || !d.phone) return out_({ ok: false });
   var lock = LockService.getScriptLock();
@@ -80,7 +81,8 @@ function doPost(e) {
   return out_({ ok: true });
 }
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action) return bookingGet_(e); // booking step
   return out_({ ok: true, tab: TAB });
 }
 
